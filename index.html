@@ -160,7 +160,7 @@ h3{font-size:17px;margin:18px 0 8px}
 .tog2 input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--acc)}
 </style>
 <div class="chips" id="ccq"></div>
-<label>Keluhan utama<input id="cc" placeholder="mis. Nyeri dada"></label>
+<label>Keluhan utama<span style="display:flex;gap:6px;margin-top:4px"><input id="cc" placeholder="mis. Nyeri dada" style="margin-top:0"><button type="button" class="btn o" id="ccx" aria-label="Hapus keluhan utama" style="flex:none">Hapus</button></span></label>
 <ol class="s7">
 <li><b>Lokasi</b><div class="g2" style="margin-top:0"><label>Lokasi<input id="loc"></label><label>Penjalaran<input id="rad"></label></div></li>
 <li><b>Onset &amp; kronologis</b>
@@ -581,6 +581,7 @@ addLok();
 $('addlok').addEventListener('click',()=>{addLok();gen()});
 $('adddx').addEventListener('click',()=>{addDx();gen()});
 $('addsym').addEventListener('click',addSym);
+$('ccx').addEventListener('click',e=>{e.preventDefault();$('cc').value='';$('cc').focus();gen()});
 $('symx').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSym()}});
 $('dxl').addEventListener('click',e=>{const b=e.target.closest('.dxdel');if(!b)return;b.parentElement.remove();gen()});
 $('lokl').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;b.closest('.lok').remove();if(!$('lokl').children.length)addLok();gen()});
