@@ -5,7 +5,7 @@ Isi paket
 - index.html            : aplikasi
 - manifest.webmanifest  : nama, ikon, dan warna aplikasi
 - sw.js                 : service worker supaya aplikasi bisa dibuka offline
-- icons/                : ikon aplikasi (biarkan di dalam folder icons)
+- 5 berkas ikon .png    : icon-192, icon-512, icon-maskable-512, apple-touch-icon, favicon-32
 
 Kode tidak berisi data pasien. Riwayat SOAP hanya tersimpan di perangkat masing-masing.
 
@@ -15,7 +15,7 @@ Kode tidak berisi data pasien. Riwayat SOAP hanya tersimpan di perangkat masing-
 1) Masuk ke github.com dengan akun bruceedbert10.
 2) Buat repository baru, misalnya bernama "soap" (Public).
 3) Klik "Add file" > "Upload files", lalu seret SEMUA isi paket ini
-   (index.html, manifest.webmanifest, sw.js, README.txt, dan folder icons).
+   (index.html, manifest.webmanifest, sw.js, README.txt, dan kelima berkas .png).
    Klik "Commit changes".
 4) Buka Settings > Pages. Di "Build and deployment", pilih:
    Source: Deploy from a branch | Branch: main | Folder: / (root) > Save.
@@ -55,7 +55,7 @@ Kode tidak berisi data pasien. Riwayat SOAP hanya tersimpan di perangkat masing-
 5. MEMPERBARUI APLIKASI
 -----------------------
 1) Ganti index.html di repository dengan versi baru.
-2) Di sw.js, ubah baris  const CACHE='edsoap-v1';  menjadi 'edsoap-v2'
+2) Di sw.js, ubah baris  const CACHE='edsoap-v2';  menjadi 'edsoap-v3'
    (naikkan angkanya setiap kali memperbarui).
 3) Commit. Aplikasi di perangkat akan memakai versi baru setelah dibuka
    ulang 1–2 kali dengan internet.

@@ -1,7 +1,8 @@
 // ED SOAP Builder — service worker (cache offline)
-const CACHE='edsoap-v1';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png','./icons/favicon-32.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+const CACHE='edsoap-v2';
+const CORE=['./','./index.html','./manifest.webmanifest'];
+const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await Promise.all(ICONS.map(u=>c.add(u).catch(()=>null)))}).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 // Tampilkan dari cache dulu (cepat & offline), lalu perbarui cache di latar belakang bila ada internet.
 self.addEventListener('fetch',e=>{
