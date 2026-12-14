@@ -101,13 +101,7 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 <label>TB / PB (cm) — opsional<input id="ht" type="number" inputmode="decimal" step="0.1"></label>
 <label>Waktu<input id="time" type="datetime-local"></label>
 </div>
-<p class="hint">Triase</p>
-<div class="seg" id="tri">
-<label><input type="radio" name="tri" value="Merah"><span class="dot" style="background:#d7263d"></span>Merah</label>
-<label><input type="radio" name="tri" value="Kuning"><span class="dot" style="background:#f2b705"></span>Kuning</label>
-<label><input type="radio" name="tri" value="Hijau"><span class="dot" style="background:#1f9d55"></span>Hijau</label>
-<label><input type="radio" name="tri" value="Hitam"><span class="dot" style="background:#111;border:1px solid #888"></span>Hitam</label>
-</div>
+
 <label class="tog"><input type="checkbox" id="trm"> <span><b>Pasien trauma</b> — tampilkan mekanisme, primary survey, status lokalis, dan kelas perdarahan ATLS</span></label>
 </section>
 
@@ -182,6 +176,7 @@ h3{font-size:17px;margin:18px 0 8px}
 <style>
 .son{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;align-items:end;padding:8px 0;border-top:1px dashed var(--line)}
 .son b{align-self:center;font-size:15px;grid-column:1/-1}
+.sdx summary{cursor:pointer;font-weight:600;color:var(--ink);padding:6px 0;font-size:14px}
 .son.miss input.sd{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}
 @media(max-width:600px){.son{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.son b{grid-column:1/-1}.son .sw{grid-column:1/-1}}
 </style>
@@ -197,6 +192,16 @@ h3{font-size:17px;margin:18px 0 8px}
 <label>Demam lebih sering<select id="fpt"><option value="">–</option><option>pagi hari</option><option>siang hari</option><option>malam hari</option><option>tidak menentu</option></select></label>
 </div>
 <div class="tile" id="fday" style="margin-top:10px"></div>
+</div>
+<div id="cgh" class="sbx" hidden><h3>Khusus batuk</h3>
+<div class="g">
+<label>Dahak<select id="cdh"><option value="">–</option><option value="y">berdahak</option><option value="n">tidak berdahak</option></select></label>
+<label class="cdy">Bercak darah<select id="cbl"><option value="">–</option><option value="y">ada</option><option value="n">tidak ada</option></select></label>
+<label class="cdy">Dahak berbau?<select id="cbu"><option value="">–</option><option value="y">ya</option><option value="n">tidak</option></select></label>
+<label class="cdy">Sulit dikeluarkan?<select id="csl"><option value="">–</option><option value="y">ya</option><option value="n">tidak</option></select></label>
+</div>
+<div class="g2 cdy"><label>Warna dahak<input id="cwr" placeholder="pilih atau ketik"></label><label id="cbuw" hidden>Bau seperti apa<input id="cbx" placeholder="mis. busuk, amis"></label></div>
+<div class="cdy"><div class="chips" data-fill="cwr" data-m="set"><button type="button" class="chip fill">putih</button><button type="button" class="chip fill">bening</button><button type="button" class="chip fill">kuning</button><button type="button" class="chip fill">kehijauan</button><button type="button" class="chip fill">kecokelatan</button><button type="button" class="chip fill">berbuih</button></div></div>
 </div>
 <div id="vom" class="sbx" hidden><h3>Khusus muntah</h3>
 <div class="g">
@@ -1006,7 +1011,7 @@ function renderOn(list){
   const k=list.join('|');
   if(k!==onKey){onKey=k;
     $('symon').innerHTML=list.length?'<p class="hint" style="margin-top:8px">Onset & durasi tiap gejala penyerta (+) — semua opsional. Kosongkan atau ketik <b>-</b> bila onset tidak perlu dicantumkan; pilih satuan "pagi/siang/sore/malam ini" tanpa perlu angka.</p>'+list.map(s=>{const o=symOn[s]||{};const U=['menit','jam','hari','minggu','bulan','pagi ini','siang ini','sore ini','malam ini'].map(u=>`<option${(o.u||'jam')===u?' selected':''}>${u}</option>`).join('');const R=['SMRS','yang lalu'].map(r=>`<option${(o.r||'SMRS')===r?' selected':''}>${r}</option>`).join('');
-      return `<div class="son" data-s="${esc(s)}"><b>${esc(s)}</b><label>Sejak ±<input class="sd" data-f="d" placeholder="angka / -" value="${esc(o.d??'')}"></label><label>Satuan<select data-f="u">${U}</select></label><label>Acuan<select data-f="r">${R}</select></label><label>Durasi ±<input data-f="dd" type="number" inputmode="decimal" placeholder="opsional" value="${esc(o.dd??'')}"></label><label>Satuan durasi<select data-f="du2">${['detik','menit','jam','hari'].map(u=>`<option${(o.du2||'menit')===u?' selected':''}>${u}</option>`).join('')}</select></label><label class="sw">Memberat<input data-f="w" placeholder="mis. 2 hari ini" value="${esc(o.w||'')}"></label></div>`}).join(''):'';
+      return `<div class="son" data-s="${esc(s)}"><b>${esc(s)}</b><label>Sejak ±<input class="sd" data-f="d" placeholder="angka / -" value="${esc(o.d??'')}"></label><label>Satuan<select data-f="u">${U}</select></label><label>Acuan<select data-f="r">${R}</select></label><label>Durasi ±<input data-f="dd" type="number" inputmode="decimal" placeholder="opsional" value="${esc(o.dd??'')}"></label><label>Satuan durasi<select data-f="du2">${['detik','menit','jam','hari'].map(u=>`<option${(o.du2||'menit')===u?' selected':''}>${u}</option>`).join('')}</select></label><label class="sw">Memberat sejak<input data-f="w" placeholder="mis. 2 hari ini" value="${esc(o.w||'')}"></label><details class="sw sdx"${[o.q,o.n,o.ag,o.rl,o.x].some(Boolean)?' open':''}><summary>Kualitas, kuantitas, faktor &amp; penjelasan</summary><div class="g2" style="margin-top:6px"><label>Kualitas<input data-f="q" placeholder="mis. berdahak, seperti ditusuk" value="${esc(o.q||'')}"></label><label>Kuantitas<input data-f="n" placeholder="mis. 5x/hari, skala 6/10" value="${esc(o.n||'')}"></label><label>Memberat dengan<input data-f="ag" value="${esc(o.ag||'')}"></label><label>Membaik dengan<input data-f="rl" value="${esc(o.rl||'')}"></label></div><label style="margin-top:6px">Penjelasan<input data-f="x" placeholder="mis. setiap batuk, dada terasa nyeri" value="${esc(o.x||'')}"></label></details></div>`}).join(''):'';
   }
   
 }
@@ -1108,13 +1113,16 @@ function gen(){
   const L=[];
   const tri=document.querySelector('input[name=tri]:checked');
   const tm=v('time').replace('T',' ');
-  L.push(`CATATAN IGD${tm?' — '+tm:''}${tri?' | Triase: '+tri.value:''}`);
   const ag=n('age'),wReq=ag!=null&&ag<20;
   ['age','sex'].forEach(k=>$(k).classList.toggle('ab',!v(k)));$('wt').classList.toggle('ab',wReq&&!v('wt'));$('wreq').hidden=!wReq;$('ht').classList.remove('ab');
   const wq=n('wt'),hq=n('ht'),imt=wq&&hq?wq/((hq/100)**2):null;
-  const id=[v('name'),v('age')&&v('age')+' th',v('sex')&&{L:'Lk',P:'Pr'}[v('sex')],wq&&`BB ${dc(wq)} kg`,hq&&`TB ${dc(hq)} cm`,imt&&n('age')>=18&&`IMT ${dc(Math.round(imt*10)/10)} kg/m²`,v('bed')&&'Bed '+v('bed')].filter(Boolean);
-  const miss=[!v('age')&&'usia',!v('sex')&&'JK',wReq&&!wq&&'BB'].filter(Boolean);
-  L.push(`Pasien: ${id.join(', ')||'-'}${miss.length?` (${miss.join('/')} belum diisi)`:''}`);
+  L.push([v('name')||'…',{L:'Lk',P:'Pr'}[v('sex')]||'…',v('age')?v('age')+' th':'…','Bed '+(v('bed')||'…')].join(' / '));
+  L.push(`Jam periksa: ${v('time')?v('time').slice(11,16).replace(':','.'):'…'}`);
+  const DXh=[v('dx'),...[...$('dxl').querySelectorAll('input')].map(i=>i.value.trim())].filter(Boolean);
+  L.push(`Dx: ${DXh[0]||'…'}`);DXh.slice(1).forEach(d=>L.push(d));
+  if(v('ddx'))L.push('DD: '+v('ddx'));
+  const antro=[wq&&`BB ${dc(wq)} kg`,hq&&`TB ${dc(hq)} cm`,imt&&n('age')>=18&&`IMT ${dc(Math.round(imt*10)/10)} kg/m²`].filter(Boolean);
+  const bbMiss=wReq&&!wq;
   L.push('');
   // S
   L.push('S:');
@@ -1151,6 +1159,11 @@ function gen(){
     if(v('fab'))febS.push(v('fab')==='belum minum obat penurun demam'?'Pasien belum minum obat penurun demam.':`Setelah minum obat penurun demam, ${v('fab')}.`);
     if(v('fpt'))febS.push(v('fpt')==='tidak menentu'?'Waktu demam tidak menentu.':`Demam lebih sering dirasakan pada ${v('fpt')}.`);
   }
+  const isCgh=/batuk/i.test(cc)||picked('sym',1).includes('Batuk'),ccCgh=/batuk/i.test(cc);
+  $('cgh').hidden=!isCgh;let cghD='';
+  if(isCgh){const dy=v('cdh')==='y';document.querySelectorAll('#cgh .cdy').forEach(x=>x.hidden=!dy);$('cbuw').hidden=!(dy&&v('cbu')==='y');
+    $('cdh').classList.toggle('ab',!v('cdh'));['cbl','cbu','csl','cwr'].forEach(k=>$(k).classList.toggle('ab',dy&&!v(k)));$('cbx').classList.toggle('ab',dy&&v('cbu')==='y'&&!v('cbx'));
+    cghD=v('cdh')==='n'?'tidak berdahak':dy?[`berdahak${v('cwr')?' berwarna '+v('cwr'):''}`,v('cbl')&&(v('cbl')==='y'?'disertai bercak darah':'tanpa bercak darah'),v('cbu')&&(v('cbu')==='y'?`dahak berbau${v('cbx')?' '+v('cbx'):''}`:'dahak tidak berbau'),v('csl')&&(v('csl')==='y'?'dahak sulit dikeluarkan':'dahak mudah dikeluarkan')].filter(Boolean).join(', '):'';}
   $('vom').hidden=!isVom;let vomD='';
   if(isVom){['vfr','vis','vbl'].forEach(k=>$(k).classList.toggle('ab',!v(k)));
     vomD=[v('vfr')&&`${v('vfr')}x/hari`,v('vis')&&`berisi ${and(v('vis').split(/,\s*/))}`,v('vbl')&&(v('vbl')==='ada'?'disertai darah segar':'tanpa darah segar')].filter(Boolean).join(', ');}
@@ -1158,7 +1171,7 @@ function gen(){
   if(isDia){['dfr','dam','ddar','dlen'].forEach(k=>$(k).classList.toggle('ab',!v(k)));
     diaD=[v('dfr')&&`${v('dfr')}x/hari`,v('dam')&&(v('dam')==='ada'?'berampas':'tidak berampas'),v('ddar')&&(v('ddar')==='ada'?'berdarah':'tidak berdarah'),v('dlen')&&(v('dlen')==='ada'?'berlendir':'tidak berlendir')].filter(Boolean).join(', ');}
   const Sx=[];
-  if(cc)Sx.push(`${who} datang dengan keluhan ${ccl}${dur||noOn}${ccVom&&vomD?', '+vomD:''}${ccDia&&diaD?', '+diaD:''}${v('cw')?', memberat '+v('cw'):''}.`);
+  if(cc)Sx.push(`${who} datang dengan keluhan ${ccl}${dur||noOn}${ccCgh&&cghD?', '+cghD:''}${ccVom&&vomD?', '+vomD:''}${ccDia&&diaD?', '+diaD:''}${v('cw')?', memberat '+v('cw'):''}.`);
   if(ccFeb)Sx.push(...febS);
   if(v('loc'))Sx.push(`Keluhan dirasakan di ${v('loc')}${v('rad')?' dan menjalar ke '+v('rad'):''}.`);
   else if(v('rad'))Sx.push(`Keluhan menjalar ke ${v('rad')}.`);
@@ -1174,9 +1187,12 @@ function gen(){
   const FI=fInfo();const symTxt=sym.p.map(s=>{const o=symOn[s]||{};const d=(o.d||'').trim();
     const on=s==='Demam'?(FI?` sejak hari ${FI.txt}${FI.N?` (demam hari ke-${FI.N})`:''}`:''):/ ini$/.test(o.u||'')&&d!=='-'?` sejak ${o.u}`:(!d||d==='-')?'':/^\d+([.,]\d+)?$/.test(d)?` sejak ± ${dc(d)} ${o.u||'jam'} ${o.r||'SMRS'}`:` sejak ${d}`;
     const dr=o.dd?`, berlangsung ± ${dc(o.dd)} ${o.du2||'menit'}`:'';
-    const det=dr+(s==='Muntah'&&!ccVom&&vomD?', '+vomD:s==='BAB cair'&&!ccDia&&diaD?', '+diaD:'');
-    return low1(s)+on+det+(o.w?`, memberat ${o.w}`:'')});
-  if(symTxt.length)Sx.push(`Pasien juga mengeluhkan ${symTxt.length<3?symTxt.join(' dan '):symTxt.slice(0,-1).join('; ')+'; dan '+symTxt[symTxt.length-1]}.`);
+    const det=dr+(s==='Batuk'&&!ccCgh&&cghD?', '+cghD:s==='Muntah'&&!ccVom&&vomD?', '+vomD:s==='BAB cair'&&!ccDia&&diaD?', '+diaD:'');
+    const ex=[o.q&&`dirasakan ${o.q}`,o.n,o.ag&&`memberat dengan ${o.ag}`,o.rl&&`membaik dengan ${o.rl}`].filter(Boolean).map(t=>', '+t).join('');
+    return low1(s)+on+det+(o.w?`, memberat ${o.w}`:'')+ex});
+  const symX=sym.p.map(s=>(symOn[s]||{}).x).filter(Boolean).map(t=>cap(t).replace(/\.?$/,'.'));
+  if(symTxt.length)Sx.push(`Pasien juga mengeluhkan ${symTxt.length<3&&!symTxt.some(t=>t.includes(','))?symTxt.join(' dan '):symTxt.slice(0,-1).join('; ')+'; dan '+symTxt[symTxt.length-1]}.`);
+  Sx.push(...symX);
   if(!ccFeb&&sym.p.includes('Demam'))Sx.push(...febS);
   if(isDia&&!ccDia&&!sym.p.includes('BAB cair')&&diaD)Sx.push(`BAB cair ${diaD}.`);
   if(sym.n.length)Sx.push(`Pasien menyangkal ${and(lc(sym.n))}.`);
@@ -1252,6 +1268,7 @@ function gen(){
   if(v('pain'))vs.push(`skala nyeri ${v('pain')}/10`);
   if(v('rbg'))vs.push(`GDS ${v('rbg')} mg/dL`);
   if(vs.length)L.push('TTV: '+vs.join(', '));
+  if(antro.length||bbMiss)L.push('Antropometri: '+(antro.join(', ')||'-')+(bbMiss?' (BB belum diisi)':''));
   if(r.miss<5)L.push(`Skor: NEWS2 ${r.news} (risiko ${RISK[r.risk]}${r.miss?', data belum lengkap':''}) | qSOFA ${r.q}/3${r.si!=null?' | Shock index '+dc(r.si):''}`);
   if(TR){
     L.push('Primary survey:');
@@ -1278,11 +1295,6 @@ function gen(){
   if(v('res'))L.push('Pemeriksaan penunjang awal: '+v('res'));
   L.push('');
   // A
-  L.push('A:');
-  const DX=[v('dx'),...[...$('dxl').querySelectorAll('input')].map(i=>i.value.trim())].filter(Boolean);
-  if(DX.length>1)DX.forEach((d,i)=>L.push(`${i+1}. ${d}`));else L.push(DX[0]||'…');
-  if(v('ddx'))L.push('DD: '+v('ddx'));
-  L.push('');
   // P
   L.push('P:');
   picked('plan').forEach(x=>L.push('- '+x));
