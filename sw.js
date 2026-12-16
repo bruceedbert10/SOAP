@@ -1,5 +1,5 @@
 // ED SOAP Builder — service worker (cache offline)
-const CACHE='edsoap-v3';
+const CACHE='edsoap-v11';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await Promise.all(ICONS.map(u=>c.add(u).catch(()=>null)))}).then(()=>self.skipWaiting()))});
