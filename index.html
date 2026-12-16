@@ -54,6 +54,18 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .pre{border:1.5px solid var(--ink);font-weight:600}
 .pre.on{background:var(--ink);color:var(--bg)}
 .elrem{margin:6px 0;padding:8px 10px;border-radius:10px;border:1.5px solid var(--acc);color:var(--acc);font-weight:600;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.skc{border:1.5px solid color-mix(in srgb,var(--mut) 45%,transparent);border-radius:12px;margin:8px 0}
+.skc summary{cursor:pointer;padding:10px 12px;font-size:15px;line-height:1.35}
+.skc summary small{display:block;color:var(--mut);font-size:12.5px}
+.skr{color:var(--acc);font-weight:700}
+.skb{padding:0 12px 12px;display:grid;gap:10px}
+.skp{color:var(--mut);font-weight:400}
+.skon{border-top:1px dashed var(--mut);padding-top:8px}
+.cons{border:2px solid var(--acc);border-radius:12px;padding:10px 12px;margin:0 0 10px;color:var(--ink);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.cons b{color:var(--acc);display:block}
+.cons span{font-size:12px;color:var(--mut)}
+.cons ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.45}
+.cons li{margin:3px 0}
 .chip.ask{box-shadow:inset 0 0 0 2px var(--acc)}
 .chip.ask[data-s="0"]::after{content:" ?";color:var(--acc);font-weight:800}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -92,7 +104,7 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 </details>
 <p class="hint" style="margin-top:12px">Data pasien tersimpan tanpa enkripsi di browser perangkat ini dan bisa dibuka siapa pun yang memakai perangkat ini. Pertimbangkan memakai inisial.</p>
 </div></div>
-<nav><div class="scroll"><a href="#pt">Pasien</a><a href="#tr" class="tn" hidden>Trauma</a><a href="#s">Keluhan</a><a href="#hx">Riwayat</a><a href="#vs">TTV</a><a href="#pe">Pemeriksaan</a><a href="#lok" class="tn" hidden>Lokalis &amp; perdarahan</a><a href="#rx" class="tn" hidden>Cairan</a><a href="#rs">Resusitasi</a><a href="#cair">Rumatan</a><a href="#gz" class="gn" hidden>Gizi anak</a><a href="#ap">A / P</a><a href="#out">SOAP</a></div></nav>
+<nav><div class="scroll"><a href="#pt">Pasien</a><a href="#tr" class="tn" hidden>Trauma</a><a href="#s">Keluhan</a><a href="#hx">Riwayat</a><a href="#vs">TTV</a><a href="#pe">Pemeriksaan</a><a href="#lok" class="tn" hidden>Lokalis &amp; perdarahan</a><a href="#rx" class="tn" hidden>Cairan</a><a href="#rs">Resusitasi</a><a href="#cair">Rumatan</a><a href="#gz" class="gn" hidden>Gizi anak</a><a href="#sk">Skor</a><a href="#ap">A / P</a><a href="#out">SOAP</a></div></nav>
 
 <div class="lay">
 <form id="f" autocomplete="off" onsubmit="return false">
@@ -448,6 +460,11 @@ td.k{font-weight:700}
 <p class="hint">Garis hijau = median, oranye = ±2 SD, merah = ±3 SD; titik = pasien.</p>
 </section>
 
+<section id="sk"><h2>Skor klinis</h2>
+<p class="hint">Ketuk nama skor untuk membuka. Usia, JK, BB, TTV, GCS, dan GDS terisi otomatis bila sudah ada. Skor yang Anda isi otomatis dicentang "Cantumkan di SOAP" dan tampil di bagian O. Untuk NEXUS/PECARN dengan semua kriteria negatif, cukup centang "Cantumkan di SOAP".</p>
+<div id="skw"></div>
+</section>
+
 <section id="ap"><h2>Assessment &amp; plan</h2>
 <div class="g2">
 <div><label>Diagnosis kerja<input id="dx" placeholder="ketik diagnosis"></label><div id="dxl"></div><button type="button" class="btn o" id="adddx" style="margin-top:8px">+ Tambah diagnosis</button></div>
@@ -487,6 +504,7 @@ td.k{font-weight:700}
 </style>
 <section style="border-top-color:var(--acc)"><h2>Catatan SOAP <span class="hb"><button type="button" class="btn o" id="keep1">Bagikan ke Keep</button><button type="button" class="btn o" id="saveas">Simpan sebagai baru</button><button type="button" class="btn r" id="copy1">Salin</button></span></h2>
 <p class="hint" id="keephint" hidden>Menu bagikan tidak tersedia di tampilan ini. SOAP sudah disalin — buka <a href="https://keep.google.com/" target="_blank" rel="noopener">Google Keep</a>, buat catatan baru, lalu tempel. Di aplikasi yang sudah dipasang, tombol ini langsung membuka menu bagikan.</p>
+<div id="cons" class="cons" hidden></div>
 <textarea id="soap" readonly></textarea>
 <p class="hint">Diperbarui otomatis saat formulir diisi. Periksa setiap baris sebelum ditempel ke rekam medis.</p>
 </section>
@@ -539,28 +557,235 @@ const PE=[
 ];
 
 const PRE={
-'Nyeri dada':{du:'jam',ask:['Sesak napas','Keringat dingin','Mual','Muntah','Berdebar','Pingsan','Batuk','Demam'],lab:['EKG','DL','troponin','GDS'],hint:['CK-MB','Ur/Cr','elektrolit','ro thorax','D-dimer']},
+'Nyeri dada':{sk:['heart','grace'],du:'jam',ask:['Sesak napas','Keringat dingin','Mual','Muntah','Berdebar','Pingsan','Batuk','Demam'],lab:['EKG','DL','troponin','GDS'],hint:['CK-MB','Ur/Cr','elektrolit','ro thorax','D-dimer']},
 'Sesak napas':{du:'jam',ask:['Batuk','Demam','Nyeri dada','Berdebar','Keringat dingin','Pingsan'],lab:['DL','GDS','ro thorax','EKG'],hint:['AGD','elektrolit','Ur/Cr','troponin']},
-'Nyeri perut':{du:'jam',ask:['Mual','Muntah','Demam','BAB cair','BAB hitam','Muntah darah','Nyeri BAK','BAK berdarah'],lab:['DL','urinalisis'],hint:['SGOT/SGPT','Ur/Cr','GDS','elektrolit','USG abdomen','ro abdomen 3 posisi']},
+'Nyeri perut':{sk:['alv'],du:'jam',ask:['Mual','Muntah','Demam','BAB cair','BAB hitam','Muntah darah','Nyeri BAK','BAK berdarah'],lab:['DL','urinalisis'],hint:['SGOT/SGPT','Ur/Cr','GDS','elektrolit','USG abdomen','ro abdomen 3 posisi']},
 'Demam':{ask:['Batuk','Sesak napas','Nyeri kepala','Mual','Muntah','BAB cair','Nyeri perut','Nyeri BAK','Ruam','Gusi berdarah','Mimisan','Kejang'],lab:['DL'],hint:['NS1','IgG/IgM dengue','tubex','widal','urinalisis','ro thorax']},
 'Suspek DBD':{cc:'Demam',ask:['Nyeri perut','Muntah','Gusi berdarah','Mimisan','BAB hitam','Muntah darah','Ruam','Nyeri kepala'],lab:['DL'],hint:['NS1','IgG/IgM dengue','albumin','SGOT/SGPT'],rsc:'dengue'},
 'BAB cair':{du:'hari',ask:['Muntah','Demam','Nyeri perut','Mual'],lab:['DL','elektrolit'],hint:['feses rutin','Ur/Cr','GDS']},
 'Muntah':{du:'hari',ask:['Mual','Nyeri perut','BAB cair','Demam','Nyeri kepala','Pusing','Muntah darah'],lab:['DL','elektrolit'],hint:['GDS','Ur/Cr','SGOT/SGPT']},
-'Batuk':{du:'hari',ask:['Demam','Sesak napas','Nyeri dada','Muntah'],lab:['DL'],hint:['ro thorax']},
+'Batuk':{sk:['psi'],du:'hari',ask:['Demam','Sesak napas','Nyeri dada','Muntah'],lab:['DL'],hint:['ro thorax']},
 'Nyeri kepala':{du:'jam',ask:['Muntah','Mual','Demam','Kejang','Kelemahan sesisi','Kebas','Penurunan kesadaran','Pusing','Riwayat trauma'],lab:['GDS'],hint:['DL','CT scan kepala']},
-'Kelemahan sesisi':{du:'jam',ask:['Nyeri kepala','Muntah','Kejang','Penurunan kesadaran','Kebas','Pusing','Riwayat trauma'],lab:['GDS','DL','EKG'],hint:['Ur/Cr','elektrolit','PT/APTT','CT scan kepala']},
+'Kelemahan sesisi':{sk:['nihss'],du:'jam',ask:['Nyeri kepala','Muntah','Kejang','Penurunan kesadaran','Kebas','Pusing','Riwayat trauma'],lab:['GDS','DL','EKG'],hint:['Ur/Cr','elektrolit','PT/APTT','CT scan kepala']},
 'Penurunan kesadaran':{du:'jam',ask:['Demam','Kejang','Muntah','Nyeri kepala','Kelemahan sesisi','Riwayat trauma'],lab:['GDS','DL','elektrolit'],hint:['Ur/Cr','AGD','SGOT/SGPT','CT scan kepala']},
 'Kejang':{du:'jam',ask:['Demam','Penurunan kesadaran','Muntah','Nyeri kepala','Kelemahan sesisi','Riwayat trauma'],lab:['GDS','DL','elektrolit'],hint:['Ur/Cr','CT scan kepala']},
 'Pingsan':{du:'jam',ask:['Berdebar','Nyeri dada','Sesak napas','Pusing','Kejang','Keringat dingin','BAB hitam','Riwayat trauma'],lab:['GDS','EKG','DL'],hint:['elektrolit','troponin']},
-'Berdebar':{du:'jam',ask:['Nyeri dada','Sesak napas','Pusing','Pingsan','Keringat dingin'],lab:['EKG','DL','elektrolit'],hint:['troponin','GDS']},
+'Berdebar':{sk:['cha','hb'],du:'jam',ask:['Nyeri dada','Sesak napas','Pusing','Pingsan','Keringat dingin'],lab:['EKG','DL','elektrolit'],hint:['troponin','GDS']},
 'Pusing':{du:'jam',ask:['Nyeri kepala','Mual','Muntah','Pingsan','Berdebar','Kelemahan sesisi','Kebas'],lab:['GDS'],hint:['DL','EKG','elektrolit']},
 'Lemas':{du:'hari',ask:['Demam','Mual','Muntah','BAB cair','BAB hitam','Pusing','Sesak napas','Kelemahan sesisi'],lab:['DL','GDS'],hint:['elektrolit','Ur/Cr','EKG']},
 'Trauma / KLL':{cc:'Trauma',du:'jam',ask:[],lab:['DL','golongan darah'],hint:['PT/APTT','ro thorax','CT scan kepala','USG abdomen'],trm:1},
 'Luka bakar':{du:'jam',ask:[],lab:['DL'],hint:['elektrolit','Ur/Cr','AGD','golongan darah'],trm:1,brn:1}};
+const YN=(k,s,l,p,a)=>({k,s,l,p,a});
+const ab=(x,arr)=>{if(x==null)return null;for(let i=0;i<arr.length;i++)if(x<arr[i])return i;return arr.length};
+const SKC=[
+{g:'Kardiovaskular',k:'heart',n:'HEART score',d:'Nyeri dada — risiko MACE 6 minggu',it:[
+ {k:'h',s:'H',l:'History (anamnesis)',o:[['Sedikit mencurigakan',0],['Cukup mencurigakan',1],['Sangat mencurigakan',2]]},
+ {k:'e',s:'E',l:'EKG',o:[['Normal',0],['Gangguan repolarisasi nonspesifik (LBBB, LVH, efek digoksin, dll.)',1],['Deviasi ST signifikan',2]]},
+ {k:'a',s:'A',l:'Age (usia)',o:[['< 45 th',0],['45–64 th',1],['≥ 65 th',2]],a:c=>ab(c.age,[45,65])},
+ {k:'r',s:'R',l:'Risk factors (HT, DM, dislipidemia, obesitas IMT >30, merokok, riwayat keluarga)',o:[['Tidak ada',0],['1–2 faktor',1],['≥ 3 faktor atau riwayat penyakit aterosklerotik',2]]},
+ {k:'t',s:'T',l:'Troponin awal',o:[['≤ batas normal',0],['1–3× batas normal',1],['> 3× batas normal',2]]}],
+ f:e=>{const s=e.tot;const r=s<=3?['rendah','0,9–1,7%']:s<=6?['sedang','12–16,6%']:['tinggi','50–65%'];return `${s} — risiko ${r[0]} (MACE 6 minggu ${r[1]})`}},
+{g:'Kardiovaskular',k:'timi',n:'TIMI score STEMI',d:'Mortalitas 30 hari pada STEMI',it:[
+ {k:'a',s:'usia',l:'Usia',o:[['< 65 th',0],['65–74 th',2],['≥ 75 th',3]],a:c=>ab(c.age,[65,75])},
+ YN('dm','DM/HT/angina','Riwayat DM, hipertensi, atau angina',1),
+ YN('sb','TDS <100','TD sistolik < 100 mmHg',3,c=>c.r.sbp==null?null:c.r.sbp<100),
+ YN('hr','HR >100','Nadi > 100 x/menit',2,c=>c.r.hr==null?null:c.r.hr>100),
+ YN('ki','Killip II–IV','Killip II–IV',2,()=>{const x=$('sk_killip_k').value;return x===''?null:+x>=1}),
+ YN('bb','BB <67','BB < 67 kg',1,c=>c.wt==null?null:c.wt<67),
+ YN('an','STE anterior/LBBB','ST elevasi anterior atau LBBB',1),
+ YN('tt','waktu >4 jam','Waktu ke terapi reperfusi > 4 jam',1)],
+ f:e=>{const m=['0,8','1,6','2,2','4,4','7,3','12,4','16,1','23,4','26,8','35,9'][Math.min(e.tot,9)];return `${e.tot} — mortalitas 30 hari ± ${m}%`}},
+{g:'Kardiovaskular',k:'grace',n:'GRACE (SKA)',d:'Mortalitas intra-RS (Granger 2003); >140 = risiko tinggi',it:[
+ {k:'a',s:'usia',l:'Usia',o:[['< 30',0],['30–39',8],['40–49',25],['50–59',41],['60–69',58],['70–79',75],['80–89',91],['≥ 90',100]],a:c=>ab(c.age,[30,40,50,60,70,80,90])},
+ {k:'h',s:'HR',l:'Nadi (x/menit)',o:[['< 50',0],['50–69',3],['70–89',9],['90–109',15],['110–149',24],['150–199',38],['≥ 200',46]],a:c=>ab(c.r.hr,[50,70,90,110,150,200])},
+ {k:'s',s:'TDS',l:'TD sistolik (mmHg)',o:[['< 80',58],['80–99',53],['100–119',43],['120–139',34],['140–159',24],['160–199',10],['≥ 200',0]],a:c=>ab(c.r.sbp,[80,100,120,140,160,200])},
+ {k:'c',s:'Cr',l:'Kreatinin (mg/dL)',o:[['0–0,39',1],['0,40–0,79',4],['0,80–1,19',7],['1,20–1,59',10],['1,60–1,99',13],['2,00–3,99',21],['≥ 4,0',28]]},
+ {k:'k',s:'Killip',l:'Kelas Killip',o:[['I',0],['II',20],['III',39],['IV',59]],a:()=>{const x=$('sk_killip_k').value;return x===''?null:+x}},
+ YN('ca','henti jantung','Henti jantung saat masuk',39),
+ YN('st','deviasi ST','Deviasi segmen ST',28),
+ YN('en','enzim ↑','Enzim jantung meningkat',14)],
+ f:e=>{const s=e.tot;return `${s} — `+(s<=108?'risiko rendah (mortalitas intra-RS < 1%)':s<=140?'risiko sedang (1–3%)':'risiko tinggi (> 3%), pertimbangkan strategi invasif dini < 24 jam')}},
+{g:'Kardiovaskular',k:'killip',n:'Klasifikasi Killip',d:'Gagal jantung pada IMA',it:[
+ {k:'k',s:'',l:'Kelas',o:[['I — tanpa tanda gagal jantung',0],['II — ronki basah, S3, atau JVP meningkat',1],['III — edema paru',2],['IV — syok kardiogenik',3]]}],
+ f:e=>{const i=e.idx.k;return `kelas ${['I','II','III','IV'][i]} (${['tanpa tanda gagal jantung','ronki/S3/JVP ↑','edema paru','syok kardiogenik'][i]}; mortalitas era awal ± ${['6','17','38','81'][i]}%)`}},
+{g:'Kardiovaskular',k:'ccs',n:'CCS angina',d:'Derajat angina stabil',it:[
+ {k:'k',s:'',l:'Kelas',o:[['I — angina hanya pada aktivitas berat/lama',1],['II — sedikit membatasi aktivitas biasa (jalan > 2 blok / naik > 1 lantai)',2],['III — sangat membatasi aktivitas biasa (jalan 1–2 blok / naik 1 lantai)',3],['IV — angina pada aktivitas apa pun atau saat istirahat',4]]}],
+ f:e=>`kelas ${['I','II','III','IV'][e.idx.k]} (${['angina hanya pada aktivitas berat','sedikit membatasi aktivitas biasa','sangat membatasi aktivitas biasa','angina pada aktivitas minimal/istirahat'][e.idx.k]})`},
+{g:'Kardiovaskular',k:'cha',n:'CHA₂DS₂-VA',d:'Risiko stroke pada fibrilasi atrium (ESC 2024)',it:[
+ YN('c','gagal jantung','Gagal jantung kronik',1),YN('h','HT','Hipertensi',1),
+ {k:'a',s:'usia',l:'Usia',o:[['< 65 th',0],['65–74 th',1],['≥ 75 th',2]],a:c=>ab(c.age,[65,75])},
+ YN('d','DM','Diabetes melitus',1),YN('s','stroke/TIA/TE','Riwayat stroke, TIA, atau tromboemboli arteri',2),YN('v','penyakit vaskular','Penyakit vaskular (IMA, PAD, plak aorta)',1)],
+ f:e=>`${e.tot} — `+(e.tot>=2?'antikoagulan oral direkomendasikan':e.tot===1?'pertimbangkan antikoagulan (keputusan klinis)':'antikoagulan tidak direkomendasikan')},
+{g:'Kardiovaskular',k:'hb',n:'HAS-BLED',d:'Risiko perdarahan mayor dengan antikoagulan',it:[
+ YN('h','HT tak terkontrol','Hipertensi tidak terkontrol (TDS > 160)',1),YN('r','fungsi ginjal abnormal','Fungsi ginjal abnormal (dialisis, transplantasi, Cr > 2,26 mg/dL)',1),
+ YN('l','fungsi hati abnormal','Fungsi hati abnormal (sirosis, bilirubin > 2×, SGOT/SGPT > 3×)',1),YN('s','stroke','Riwayat stroke',1),
+ YN('b','perdarahan','Riwayat atau predisposisi perdarahan',1),YN('i','INR labil','INR labil (TTR < 60%)',1),
+ YN('e','usia >65','Usia > 65 th',1,c=>c.age==null?null:c.age>65),YN('d','antiplatelet/OAINS','Obat antiplatelet/OAINS',1),YN('al','alkohol','Alkohol ≥ 8 gelas/minggu',1)],
+ f:e=>`${e.tot} — `+(e.tot>=3?'risiko perdarahan tinggi: koreksi faktor yang dapat diubah, pantau ketat':'risiko perdarahan rendah–sedang')},
+{g:'Neurologi & trauma',k:'nihss',n:'NIHSS',d:'Derajat defisit neurologis stroke',it:[
+ {k:'1a',s:'1a',l:'1a Tingkat kesadaran',o:[['Sadar penuh',0],['Somnolen, bangun dengan stimulus ringan',1],['Perlu stimulus berulang/nyeri',2],['Koma / respons refleks saja',3]]},
+ {k:'1b',s:'1b',l:'1b Pertanyaan (bulan & usia)',o:[['Keduanya benar',0],['Satu benar',1],['Keduanya salah',2]]},
+ {k:'1c',s:'1c',l:'1c Perintah (buka-tutup mata, genggam tangan)',o:[['Keduanya benar',0],['Satu benar',1],['Keduanya salah',2]]},
+ {k:'2',s:'2',l:'2 Gerak bola mata',o:[['Normal',0],['Paresis gaze parsial',1],['Deviasi paksa / paresis total',2]]},
+ {k:'3',s:'3',l:'3 Lapang pandang',o:[['Normal',0],['Hemianopia parsial',1],['Hemianopia komplet',2],['Hemianopia bilateral / buta',3]]},
+ {k:'4',s:'4',l:'4 Paresis wajah',o:[['Normal',0],['Minor',1],['Parsial',2],['Komplet',3]]},
+ ...['5a Motorik lengan kiri','5b Motorik lengan kanan','6a Motorik tungkai kiri','6b Motorik tungkai kanan'].map(t=>({k:t.slice(0,2),s:t.slice(0,2),l:t,o:[['Tidak ada drift',0],['Drift',1],['Ada usaha melawan gravitasi',2],['Tidak mampu melawan gravitasi',3],['Tidak ada gerakan',4],['UN — amputasi/fusi sendi',0]]})),
+ {k:'7',s:'7',l:'7 Ataksia anggota gerak',o:[['Tidak ada',0],['Satu ekstremitas',1],['Dua ekstremitas',2]]},
+ {k:'8',s:'8',l:'8 Sensorik',o:[['Normal',0],['Gangguan ringan–sedang',1],['Gangguan berat / total',2]]},
+ {k:'9',s:'9',l:'9 Bahasa',o:[['Normal',0],['Afasia ringan–sedang',1],['Afasia berat',2],['Bisu / afasia global',3]]},
+ {k:'10',s:'10',l:'10 Disartria',o:[['Normal',0],['Ringan–sedang',1],['Berat',2],['UN — intubasi/hambatan fisik',0]]},
+ {k:'11',s:'11',l:'11 Ekstinsi / inatensi',o:[['Tidak ada',0],['Satu modalitas',1],['> 1 modalitas / hemi-inatensi berat',2]]}],
+ f:e=>{const s=e.tot;return `${s} — `+(s===0?'tidak ada defisit terukur':s<=4?'stroke ringan':s<=15?'stroke sedang':s<=20?'stroke sedang–berat':'stroke berat')}},
+{g:'Neurologi & trauma',k:'nexus',n:'NEXUS C-spine',d:'Indikasi pencitraan servikal pada trauma tumpul',rule:1,it:[
+ YN('t','nyeri tekan garis tengah servikal','Nyeri tekan garis tengah servikal posterior',1),
+ YN('n','defisit neurologis fokal','Defisit neurologis fokal',1),
+ YN('a','penurunan kewaspadaan','Penurunan tingkat kewaspadaan (GCS < 15, disorientasi, dll.)',1,c=>c.r.g==null&&!c.r.aph?null:c.r.alt),
+ YN('i','intoksikasi','Intoksikasi',1),YN('d','cedera distraksi','Cedera lain yang nyeri dan mengalihkan perhatian',1)],
+ f:e=>e.pos.length?`kriteria (+): ${e.pos.join(', ')} → perlu pencitraan servikal`:'semua kriteria (−) → pencitraan servikal tidak diperlukan'},
+{g:'Neurologi & trauma',k:'pecarn',n:'PECARN C-spine (anak)',d:'Trauma tumpul anak < 18 th (Leonard 2024)',rule:1,it:[
+ YN('h1','GCS 3–8/AVPU U','Risiko tinggi: penurunan kesadaran berat (GCS 3–8 atau AVPU unresponsive)',2,c=>c.r.g==null?null:c.r.g<=8),
+ YN('h2','gangguan ABC','Risiko tinggi: gangguan airway, breathing, atau circulation',2),
+ YN('h3','defisit neurologis fokal','Risiko tinggi: defisit neurologis fokal (parestesia, kebas, kelemahan)',2),
+ YN('m1','nyeri leher','Nyeri leher',1),
+ YN('m2','perubahan status mental','Perubahan status mental (GCS 9–14, AVPU V/P, atau tanda lain)',1,c=>c.r.g==null?null:c.r.g>=9&&c.r.g<=14),
+ YN('m3','cedera kepala bermakna','Cedera kepala bermakna',1),YN('m4','cedera torso bermakna','Cedera torso bermakna',1),
+ YN('m5','nyeri tekan garis tengah leher','Nyeri tekan garis tengah leher',1)],
+ pre:c=>c.age!=null&&c.age>=18?'khusus anak < 18 th':null,
+ f:e=>{const hi=e.its.filter(x=>x.p===2&&x.on),md=e.its.filter(x=>x.p===1&&x.on);return hi.length?`risiko tinggi (${hi.map(x=>x.s).join(', ')}; ± 12,7% pada kohort derivasi) → CT servikal`:md.length?`risiko tidak dapat diabaikan (${md.map(x=>x.s).join(', ')}) → pertimbangkan foto polos servikal`:'tidak ada faktor risiko → pencitraan servikal umumnya tidak diperlukan'}},
+{g:'Infeksi & respirasi',k:'centor',n:'Centor (McIsaac)',d:'Faringitis streptokokus',it:[
+ {k:'a',s:'usia',l:'Usia',o:[['3–14 th',1],['15–44 th',0],['≥ 45 th',-1]],a:c=>c.age==null||c.age<3?null:ab(c.age,[15,45])},
+ YN('e','eksudat/bengkak tonsil','Eksudat atau pembengkakan tonsil',1),
+ YN('n','KGB servikal anterior','KGB servikal anterior nyeri/membesar',1),
+ YN('t','suhu >38','Suhu > 38 °C',1,c=>c.r.t==null?null:c.r.t>38),
+ YN('c','tanpa batuk','Tidak ada batuk',1)],
+ f:e=>{const s=e.tot,p=s<=0?'1–2,5%':s===1?'5–10%':s===2?'11–17%':s===3?'28–35%':'51–53%';return `${s} — kemungkinan strep ${p}; `+(s<=1?'tidak perlu tes/antibiotik':s<=3?'rapid antigen test/kultur, antibiotik bila (+)':'tes atau antibiotik empiris')}},
+{g:'Infeksi & respirasi',k:'psi',n:'PSI/PORT',d:'Pneumonia komunitas — kelas risiko & disposisi',it:[
+ YN('nh','panti werdha','Penghuni panti werdha',10),YN('ca','keganasan','Keganasan',30),YN('li','penyakit hati','Penyakit hati',20),
+ YN('hf','gagal jantung','Gagal jantung kongestif',10),YN('cv','serebrovaskular','Penyakit serebrovaskular',10),YN('rn','penyakit ginjal','Penyakit ginjal',10),
+ YN('am','perubahan status mental','Perubahan status mental',20,c=>c.r.g==null&&!c.r.aph?null:c.r.alt),
+ YN('rr','RR ≥30','RR ≥ 30 x/menit',20,c=>c.r.rr==null?null:c.r.rr>=30),
+ YN('sb','TDS <90','TD sistolik < 90 mmHg',20,c=>c.r.sbp==null?null:c.r.sbp<90),
+ YN('tp','suhu <35/≥40','Suhu < 35 °C atau ≥ 40 °C',15,c=>c.r.t==null?null:c.r.t<35||c.r.t>=40),
+ YN('hr','nadi ≥125','Nadi ≥ 125 x/menit',10,c=>c.r.hr==null?null:c.r.hr>=125),
+ YN('ph','pH <7,35','pH arteri < 7,35',30),YN('bun','ureum ≥64','Ureum ≥ 64 mg/dL (BUN ≥ 30)',20),YN('na','Na <130','Natrium < 130 mmol/L',20),
+ YN('gl','GDS ≥250','Glukosa ≥ 250 mg/dL',10,c=>c.rbg==null?null:c.rbg>=250),YN('ht','Ht <30%','Hematokrit < 30%',10),
+ YN('o2','PaO₂ <60/SpO₂ <90%','PaO₂ < 60 mmHg atau SpO₂ < 90%',10,c=>c.r.sp==null?null:c.r.sp<90),YN('ef','efusi pleura','Efusi pleura pada foto toraks',10)],
+ pre:c=>c.age==null?'isi usia pasien':null,
+ f:(e,c)=>{const co=['ca','li','hf','cv','rn'].some(k=>e.on[k]),ex=['am','rr','sb','tp','hr'].some(k=>e.on[k]);
+  if(c.age<=50&&!co&&!ex&&!e.on.nh)return 'kelas I — mortalitas ± 0,1%, rawat jalan';
+  const s=c.age+(c.sex==='P'?-10:0)+e.tot,k=s<=70?2:s<=90?3:s<=130?4:5;
+  return `${s} poin, kelas ${['','I','II','III','IV','V'][k]} — mortalitas ± ${['','0,1','0,6','0,9–2,8','8,2–9,3','27–31'][k]}%, `+(k===2?'rawat jalan':k===3?'rawat jalan atau observasi singkat':'rawat inap'+(k===5?' (pertimbangkan ICU)':''))}},
+{g:'Infeksi & respirasi',k:'mmrc',n:'mMRC dyspnea',d:'Derajat sesak napas kronik',it:[
+ {k:'k',s:'',l:'Derajat',o:[['0 — sesak hanya saat olahraga berat',0],['1 — sesak saat berjalan cepat di jalan datar atau mendaki sedikit',1],['2 — berjalan lebih lambat dari orang seusia atau harus berhenti untuk bernapas',2],['3 — berhenti setelah berjalan ± 100 m atau beberapa menit',3],['4 — terlalu sesak untuk keluar rumah atau saat berpakaian',4]]}],
+ f:e=>`derajat ${e.tot} (${['sesak hanya saat olahraga berat','sesak saat berjalan cepat/mendaki','berjalan lebih lambat atau harus berhenti','berhenti setelah ± 100 m','sesak saat berpakaian/tidak bisa keluar rumah'][e.tot]})`},
+{g:'Abdomen & ginjal',k:'alv',n:'Alvarado (MANTRELS)',d:'Apendisitis akut',it:[
+ YN('m','migrasi nyeri ke RLQ','Migrasi nyeri ke kuadran kanan bawah',1),YN('a','anoreksia','Anoreksia',1),
+ YN('n','mual/muntah','Mual/muntah',1),YN('t','nyeri tekan RLQ','Nyeri tekan kuadran kanan bawah',2),YN('r','nyeri lepas','Nyeri lepas (rebound)',1),
+ YN('e','suhu ≥37,3','Suhu ≥ 37,3 °C',1,c=>c.r.t==null?null:c.r.t>=37.3),YN('l','leukosit >10.000','Leukositosis > 10.000/µL',2),YN('s','shift to the left','Shift to the left (neutrofil > 75%)',1)],
+ f:e=>{const s=e.tot;return `${s} — `+(s<=4?'apendisitis kecil kemungkinan':s<=6?'mungkin apendisitis (observasi/pencitraan)':s<=8?'kemungkinan besar apendisitis — konsul bedah':'sangat mungkin apendisitis — konsul bedah')}},
+{g:'Abdomen & ginjal',k:'rifle',n:'RIFLE (AKI)',d:'Klasifikasi cedera ginjal akut',num:1,it:[
+ {k:'b',l:'Kreatinin baseline (mg/dL)',num:1},{k:'c',l:'Kreatinin saat ini (mg/dL)',num:1},
+ {k:'u',s:'UO',l:'Produksi urin',o:[['≥ 0,5 mL/kg/jam',0],['< 0,5 mL/kg/jam selama ≥ 6 jam',1],['< 0,5 mL/kg/jam selama ≥ 12 jam',2],['< 0,3 mL/kg/jam selama ≥ 24 jam atau anuria ≥ 12 jam',3]]},
+ {k:'d',s:'durasi',l:'Bila Failure menetap',o:[['—',0],['> 4 minggu (Loss)',4],['> 3 bulan (ESKD)',5]],opt:1}],
+ f:e=>{const b=e.num.b,c=e.num.c;let sc=0,rt=null;if(b&&c){rt=c/b;sc=rt>=3||(c>=4&&c-b>=0.5)?3:rt>=2?2:rt>=1.5?1:0}
+  const uo=e.idx.u==null?0:e.idx.u;let k=Math.max(sc,uo);if(k===3&&e.idx.d)k=e.idx.d===1?4:5;
+  const nm=['tidak memenuhi kriteria RIFLE','Risk','Injury','Failure','Loss','ESKD'][k];
+  const det=[rt!=null?`SCr ${dc(b)}→${dc(c)} mg/dL, ${dc(Math.round(rt*10)/10)}× baseline`:'',uo?`UO ${e.its[2].o[uo][0]}`:''].filter(Boolean).join('; ');
+  return nm+(det?` (${det})`:'')}}];
+
+const CLS={killip:1,ccs:1,mmrc:1,rifle:1};
+$('skw').innerHTML=[...new Set(SKC.map(c=>c.g))].map(g=>`<h3>${g}</h3>`+SKC.filter(c=>c.g===g).map(c=>`<details class="skc" id="skd_${c.k}"><summary><b>${c.n}</b> <span class="skr" id="skr_${c.k}">—</span><small>${c.d}</small></summary><div class="skb">`+c.it.map(i=>{const id=`sk_${c.k}_${i.k}`;
+  if(i.num)return `<label>${i.l}<input id="${id}" type="number" inputmode="decimal" step="0.01"></label>`;
+  if(i.o)return `<label>${i.l}<select id="${id}"><option value="">–</option>${i.o.map((x,j)=>`<option value="${j}">${esc(x[0])}${CLS[c.k]?'':` (${x[1]>0?'+':''}${x[1]})`}</option>`).join('')}</select></label>`;
+  return `<label class="tog2"><input type="checkbox" id="${id}"> ${i.l}${c.rule?'':` <span class="skp">+${i.p}</span>`}</label>`}).join('')+`<p class="hint" id="ska_${c.k}" hidden></p><label class="tog2 skon"><input type="checkbox" id="sk_${c.k}_on"> Cantumkan di SOAP</label></div></details>`).join('')).join('');
+const skOpen=k=>{const d=$('skd_'+k);if(d)d.open=true};
+function skEval(c){
+  const e={tot:0,idx:{},on:{},num:{},its:[],pos:[],miss:[],touched:false};
+  c.it.forEach(i=>{const el=$(`sk_${c.k}_${i.k}`);const x={...i};
+    if(i.num){const v_=el.value===''?null:parseFloat(String(el.value).replace(',','.'));e.num[i.k]=v_;if(v_!=null)e.touched=true}
+    else if(i.o){const j=el.value===''?null:+el.value;x.idx=j;e.idx[i.k]=j;x.pts=j==null?0:i.o[j][1];if(j==null){if(!i.opt)e.miss.push(i.l)}else{e.touched=true;e.tot+=x.pts}}
+    else{x.on=el.checked;e.on[i.k]=x.on;x.pts=x.on?i.p:0;e.tot+=x.pts;if(x.on){e.touched=true;e.pos.push(i.s)}}
+    e.its.push(x)});
+  if(c.k==='rifle')e.miss=(e.num.b&&e.num.c)||e.idx.u!=null?[]:['kreatinin atau produksi urin'];
+  return e}
+let consN=0;
+function consCheck(L,pmh,r){
+  const W=[],ln=p=>L.find(x=>x.startsWith(p))||'';
+  const ku=ln('KU:'),neck=ln('- Leher:'),lung=ln('- Thorax – Pulmo:'),cor=ln('- Thorax – Cor:'),abd=ln('- Abdomen:'),ext=ln('- Ekstremitas:'),tht=ln('- THT:');
+  const NEU=$('neuon').checked,neu=NEU?'':ln('- Neurologis:');
+  const weak=NEU?(v('kst')==='diperiksa'?(['kat','kit','kab','kib'].some(x=>/[0-4]/.test(v(x)))||v('klat')!=='tidak ada'):null):(neu?!/kekuatan motorik 5 pada keempat ekstremitas/i.test(neu)||/hemiparesis|lateralisasi \(\+\)/i.test(neu):null);
+  const hx=x=>pmh.p.includes(x);
+  const ctx={age:n('age'),sex:v('sex'),wt:n('wt'),rbg:n('rbg'),r};
+  const A={};SKC.forEach(c=>{const act=c.it.some(x=>$(`sk_${c.k}_${x.k}`).dataset.man)||$(`sk_${c.k}_on`).checked;if(act)A[c.k]=skEval(c)});
+  // isian manual berbeda dengan data pasien
+  SKC.forEach(c=>{if(!A[c.k])return;c.it.forEach(i=>{if(!i.a)return;const el=$(`sk_${c.k}_${i.k}`);if(!el.dataset.man)return;const au=i.a(ctx);if(au==null)return;
+    const cur=el.type==='checkbox'?el.checked:el.value,want=el.type==='checkbox'?!!au:String(au);
+    if(cur!==want)W.push(`${c.n}: "${i.l}" diisi manual${el.type==='checkbox'?` (${cur?'ya':'tidak'})`:''}, berbeda dengan data pasien${el.type==='checkbox'?'':` (seharusnya ${i.o[au][0]})`}.`)})});
+  const K=A.killip&&A.killip.idx.k!=null?A.killip.idx.k:null,KR=['I','II','III','IV'][K];
+  if(K>=1&&!/JVP (meningkat|distensi)/i.test(neck)&&!/rh (basah|kasar)/i.test(lung)&&!/S3 \(\+\)/.test(cor))W.push(`Killip ${KR}, tetapi pemeriksaan fisik tidak mencatat ronki, JVP meningkat, atau S3 — tandai di Pulmo/Leher/Cor.`);
+  else if(K===2&&!/rh (basah|kasar)/i.test(lung))W.push('Killip III (edema paru), tetapi ronki tidak tercatat di Pulmo.');
+  if(K===3&&r.sbp!=null&&r.sbp>=90)W.push(`Killip IV (syok kardiogenik), tetapi TD sistolik ${r.sbp} mmHg.`);
+  if(K===3&&/akral hangat/i.test(ext))W.push('Killip IV (syok kardiogenik), tetapi ekstremitas tercatat akral hangat.');
+  const N=A.nihss,nm=N&&!N.miss.length?N:null,nd=k=>nm?nm.its.find(x=>x.k===k).pts:0;
+  const pcHi=A.pecarn&&A.pecarn.its.some(x=>x.p===2&&x.on);
+  const berat=[K>=2&&`Killip ${KR}`,nm&&nm.tot>=16&&`NIHSS ${nm.tot}`,pcHi&&'PECARN risiko tinggi',r.g!=null&&r.g<13&&`GCS ${r.g}`,r.sbp!=null&&r.sbp<90&&`TD sistolik ${r.sbp}`].filter(Boolean);
+  if(berat.length&&/sakit ringan/i.test(ku))W.push(`KU "Tampak sakit ringan" tidak sesuai dengan ${berat.join(', ')} — ubah keadaan umum.`);
+  if(nm){
+    const mot=['5a','5b','6a','6b'].reduce((s,k)=>s+nd(k),0);
+    if(mot>0&&weak===false)W.push('NIHSS mencatat kelemahan motorik, tetapi pemeriksaan neurologis tercatat kekuatan 5 pada keempat ekstremitas.');
+    if(mot===0&&weak===true)W.push('Pemeriksaan neurologis mencatat kelemahan, tetapi item motorik NIHSS (5a–6b) bernilai 0.');
+    if(nd('1a')>0&&r.g===15)W.push('NIHSS 1a menunjukkan penurunan kesadaran, tetapi GCS 15.');
+    if(!NEU&&nd('4')>0&&/nervus kranialis dalam batas normal/i.test(neu))W.push('NIHSS paresis wajah > 0, tetapi nervus kranialis tercatat dalam batas normal.');
+    if(!NEU&&nd('9')>0&&!/afasia/i.test(neu)&&!r.aph)W.push('NIHSS mencatat afasia, tetapi afasia tidak tercatat di pemeriksaan neurologis.');
+    if(!NEU&&nd('10')>0&&!/disartria/i.test(neu))W.push('NIHSS mencatat disartria, tetapi disartria tidak tercatat di pemeriksaan neurologis.');
+  }
+  [['nexus','n','NEXUS'],['pecarn','h3','PECARN']].forEach(([k,i,nmK])=>{if(!A[k]||(k==='pecarn'&&ctx.age>=18))return;const on=A[k].on[i];
+    if(on&&weak===false)W.push(`${nmK}: "defisit neurologis fokal" dicentang, tetapi pemeriksaan neurologis tercatat normal.`);
+    if(!on&&weak===true)W.push(`Pemeriksaan neurologis mencatat kelemahan, tetapi ${nmK} "defisit neurologis fokal" tidak dicentang.`)});
+  if(A.alv){if(A.alv.on.t&&/nyeri tekan \(-\)/i.test(abd))W.push('Alvarado: nyeri tekan kanan bawah dicentang, tetapi Abdomen tercatat nyeri tekan (-).');
+    if(A.alv.on.r&&!/rebound|blumberg/i.test(abd))W.push('Alvarado: nyeri lepas dicentang, tetapi rebound/Blumberg tidak tercatat di Abdomen.');}
+  if(A.centor){if(A.centor.on.e&&!/detritus|eksudat|T[2-4]-T[2-4]|tonsil hiperemis/i.test(tht))W.push('Centor: eksudat/pembengkakan tonsil dicentang, tetapi THT tercatat T1-T1 tanpa detritus.');
+    if(A.centor.on.n&&/KGB tidak teraba membesar/i.test(neck))W.push('Centor: KGB servikal dicentang, tetapi Leher tercatat KGB tidak teraba membesar.');}
+  const rpd=(k,i,label,h,c)=>{if(!A[k])return;const on=A[k].on[i];if(on&&!hx(h))W.push(`${c}: "${label}" dicentang, tetapi tidak tercatat di riwayat penyakit dahulu.`);if(!on&&hx(h))W.push(`Riwayat ${h.toLowerCase()} (+) di RPD, tetapi "${label}" di ${c} tidak dicentang.`)};
+  rpd('cha','h','hipertensi','Hipertensi','CHA₂DS₂-VA');rpd('cha','d','diabetes melitus','Diabetes melitus','CHA₂DS₂-VA');rpd('cha','c','gagal jantung','Gagal jantung','CHA₂DS₂-VA');rpd('cha','s','stroke/TIA','Stroke','CHA₂DS₂-VA');
+  rpd('hb','s','riwayat stroke','Stroke','HAS-BLED');
+  rpd('psi','hf','gagal jantung','Gagal jantung','PSI');rpd('psi','ca','keganasan','Keganasan','PSI');rpd('psi','li','penyakit hati','Penyakit hati','PSI');rpd('psi','rn','penyakit ginjal','PGK','PSI');rpd('psi','cv','serebrovaskular','Stroke','PSI');
+  if(A.heart&&A.heart.idx.r!=null){const f=['Hipertensi','Diabetes melitus'].filter(hx),ath=['PJK','Stroke'].filter(hx);
+    if(A.heart.idx.r===0&&(f.length||ath.length))W.push(`HEART: faktor risiko "tidak ada", tetapi RPD mencatat ${[...f,...ath].join(', ').toLowerCase()}.`);
+    else if(A.heart.idx.r<2&&ath.length)W.push(`HEART: RPD mencatat ${ath.join('/')} (penyakit aterosklerotik) — faktor risiko seharusnya bernilai 2.`);}
+  if(A.timi&&!A.timi.on.dm&&(hx('Hipertensi')||hx('Diabetes melitus')))W.push('TIMI: RPD mencatat hipertensi/DM, tetapi "Riwayat DM, hipertensi, atau angina" tidak dicentang.');
+  consN=W.length;
+  $('cons').hidden=!W.length;
+  $('cons').innerHTML=W.length?`<b>⚠ Periksa konsistensi (${W.length})</b><span>Tidak ikut tercetak di SOAP.</span><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+}
+
+function skRun(ctx){
+  const out=[];
+  SKC.forEach(c=>{const au=[];
+    c.it.forEach(i=>{if(!i.a)return;const el=$(`sk_${c.k}_${i.k}`);if(el.dataset.man)return;const val=i.a(ctx);
+      if(val==null){if(el.dataset.auto){if(el.type==='checkbox')el.checked=false;else el.value='';delete el.dataset.auto}return}
+      if(el.type==='checkbox')el.checked=!!val;else el.value=String(val);el.dataset.auto=1;au.push(i.l.replace(/^Risiko tinggi: /,'').toLowerCase())});
+    const ha=$('ska_'+c.k);ha.hidden=!au.length;ha.textContent=au.length?'Terisi otomatis dari data pasien: '+au.join(', ')+'. Ketuk untuk mengubah.':'';
+    const e=skEval(c),pre=c.pre&&c.pre(ctx);let res;
+    if(!c.it.some(x=>$(`sk_${c.k}_${x.k}`).dataset.man)&&!$(`sk_${c.k}_on`).checked)res=null;
+    else if(pre)res='tidak berlaku — '+pre;
+    else if(e.miss.length)res=`belum lengkap (${e.miss.length} item)`;
+    else res=c.f(e,ctx);
+    $('skr_'+c.k).textContent=res||'—';
+    if(res&&!/^(belum lengkap|tidak berlaku)/.test(res)&&$(`sk_${c.k}_on`).checked){
+      let br='';
+      if(!c.rule&&!CLS[c.k]){const pt=e.its.filter(x=>c.k==='heart'||x.pts);br=c.k==='psi'?e.pos.join(', '):pt.map(x=>x.o?(c.k==='heart'?x.s+x.pts:`${x.s} ${x.pts>0?'+':''}${x.pts}`):x.s).join(', ')}
+      out.push(`${c.n}: ${res}${br?` [${br}]`:''}`)}
+  });
+  return out}
+$('skw').addEventListener('input',skMan,true);$('skw').addEventListener('change',skMan,true);
+function skMan(e){const t=e.target;if(!t.id||!t.id.startsWith('sk_')||t.id.endsWith('_on'))return;t.dataset.man=1;delete t.dataset.auto;const on=$(t.id.replace(/_[^_]+$/,'_on'));if(on&&!on.dataset.man){on.checked=true}}
+$('skw').addEventListener('change',e=>{if(e.target.id&&e.target.id.endsWith('_on'))e.target.dataset.man=1},true);
+
 $('ccq').innerHTML=Object.keys(PRE).map(k=>`<button type="button" class="chip pre" data-k="${esc(k)}">${esc(k)}</button>`).join('');
 let preLabs=[];
 const labBtn=t=>[...$('labq').querySelectorAll('.chip')].find(x=>x.textContent===t);
-function clearPre(){document.querySelectorAll('.chip.ask').forEach(b=>b.classList.remove('ask'));document.querySelectorAll('#ccq .pre.on').forEach(b=>b.classList.remove('on'));preLabs=[]}
+function clearPre(){document.querySelectorAll('#skw [data-man],#skw [data-auto]').forEach(x=>{delete x.dataset.man;delete x.dataset.auto});document.querySelectorAll('.chip.ask').forEach(b=>b.classList.remove('ask'));document.querySelectorAll('#ccq .pre.on').forEach(b=>b.classList.remove('on'));preLabs=[]}
 function applyPre(k){
   const P=PRE[k];if(!P)return;
   $('cc').value=P.cc||k;if(P.du)$('du').value=P.du;
@@ -569,6 +794,7 @@ function applyPre(k){
   P.ask.forEach(t=>{const b=[...$('sym').querySelectorAll('.chip')].find(x=>x.textContent===t);if(b)b.classList.add('ask')});
   P.lab.forEach(t=>{const b=labBtn(t);if(b&&b.dataset.s==='0'){b.dataset.s=1;preLabs.push(t)}});
   P.hint.forEach(t=>{const b=labBtn(t);if(b)b.classList.add('ask')});
+  (P.sk||[]).forEach(skOpen);if(P.trm&&!P.brn)skOpen(n('age')!=null&&n('age')<18?'pecarn':'nexus');
   if(P.trm)$('trm').checked=true;if(P.brn)$('brn').checked=true;if(P.rsc)$('rsc').value=P.rsc;
   document.querySelectorAll('#ccq .pre').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
   gen();toast(`Preset ${k}: tanyakan gejala bertanda ?`);
@@ -1122,7 +1348,7 @@ const CF={'Tampak sakit sedang':['tampak sakit'],'Tampak sakit berat':['tampak s
 'JVP meningkat':['jvp'],'Pembesaran KGB':['kgb'],'Deviasi trakea':['trakea'],
 'Retraksi interkostal':['retraksi'],'Gerak dada asimetris':['gerak dada'],'Suara napas menurun kanan':['vesikuler'],'Suara napas menurun kiri':['vesikuler'],'Rhonki basah kanan':['rhonki'],'Rhonki basah kiri':['rhonki'],'Rhonki basah bilateral':['rhonki'],'Rhonki kering':['rhonki'],'Wheezing +/+':['wheezing'],
 'BJ I-II ireguler':['bj i-ii'],'m (+) sistolik':['m ('],'m (+) diastolik':['m ('],'g (+)':['g ('],'Vesikuler menurun di paru kanan':['vesikuler'],'Vesikuler menurun di paru kiri':['vesikuler'],'Rh basah halus (+/+) di kedua basal paru':['rh ('],'Rh basah halus (+/-) di basal paru kanan':['rh ('],'Rh basah halus (-/+) di basal paru kiri':['rh ('],'Rh basah kasar (+/+)':['rh ('],'Rh kasar (+/+) di kedua lapang paru':['rh ('],'Wheezing (+/+) ekspirasi memanjang':['wheezing'],'Wheezing (+/+)':['wheezing'],
-'Distensi':['datar'],'Defans muskular':['supel'],'Faring hiperemis (+)':['faring'],'BU meningkat':['bu ('],'BU menurun':['bu ('],'Hepatomegali':['hepar'],
+'Distensi':['datar'],'Defans muskular':['supel','nyeri tekan'],'Rebound tenderness (+)':['nyeri tekan'],'Blumberg sign (+)':['nyeri tekan'],'Rovsing sign (+)':['nyeri tekan'],'Psoas sign (+)':['nyeri tekan'],'Obturator sign (+)':['nyeri tekan'],'Murphy sign (+)':['nyeri tekan'],'McBurney sign (+)':['nyeri tekan'],'Faring hiperemis (+)':['faring'],'BU meningkat':['bu ('],'BU menurun':['bu ('],'Hepatomegali':['hepar'],
 'Akral dingin':['akral'],'CRT > 2 detik':['crt'],'Edema pitting':['edema'],'Nadi perifer lemah':['nadi perifer'],
 'Rangsang meningeal +':['rangsang meningeal'],'Paresis nervus fasialis':['nervus kranialis'],'Hemiparesis dekstra':['kekuatan motorik','lateralisasi'],'Hemiparesis sinistra':['kekuatan motorik','lateralisasi'],
 'Ruam':['ruam'],'Turgor menurun':['turgor'],
@@ -1328,6 +1554,7 @@ function gen(){
   if(antro.length||bbMiss)L.push('Antropometri: '+(antro.join(', ')||'-')+(bbMiss?' (BB belum diisi)':''));
   if(r.miss<5)L.push(`Skor: NEWS2 ${r.news} (risiko ${RISK[r.risk]}${r.miss?', data belum lengkap':''}) | qSOFA ${r.q}/3${r.si!=null?' | Shock index '+dc(r.si):''}`);
   if(TR&&hc)L.push(`Kelas perdarahan ATLS: ${ROM[hc]} (± ${PCT[hc]} volume darah)`);
+  {const sk=skRun({age:n('age'),sex:v('sex'),wt:n('wt'),rbg:n('rbg'),r});if(sk.length){L.push('Skor klinis:');sk.forEach(x=>L.push('- '+x))}}
   if(TR){
     L.push('Primary survey:');
     PS.forEach(p=>{
@@ -1368,6 +1595,7 @@ function gen(){
   if(v('disp'))L.push('- Disposisi: '+v('disp'));
   const LL=[];L.forEach(x=>{if(x===''&&(LL.length===0||LL[LL.length-1]===''))return;LL.push(x)});while(LL.length&&LL[LL.length-1]==='')LL.pop();
   $('soap').value=LL.join('\n');
+  try{consCheck(LL,pmh,r)}catch(er){console.error(er)}
 }
 
 document.addEventListener('click',e=>{
@@ -1384,7 +1612,7 @@ $('allok').addEventListener('click',()=>{PE.forEach(p=>{$('sk-'+p.k).checked=fal
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
 async function copy(){
   const a=$('soap');
-  try{await navigator.clipboard.writeText(a.value);toast('SOAP tersalin')}
+  try{await navigator.clipboard.writeText(a.value);toast(consN?`SOAP tersalin — ada ${consN} peringatan konsistensi`:'SOAP tersalin')}
   catch(_){a.focus();a.select();try{document.execCommand('copy');toast('SOAP tersalin')}catch(__){toast('Pilih teks lalu salin manual')}}
 }
 $('copy1').addEventListener('click',copy);
@@ -1414,7 +1642,7 @@ function snap(){
     dx:[...$('dxl').querySelectorAll('input')].map(x=>x.value),
     rx:[...$('rxl').querySelectorAll('.rxr')].map(r=>['.rr','.rn','.rd','.rk'].map(c=>r.querySelector(c).value)),
     lk:[...$('lokl').children].map(d=>['.lr','.ls','.lj','.lu','.ll','.lf','.lm','.ln'].map(c=>d.querySelector(c).value)),
-    symOn:JSON.parse(JSON.stringify(symOn))};
+    symOn:JSON.parse(JSON.stringify(symOn)),skm:[...document.querySelectorAll('#skw [data-man]')].map(x=>x.id)};
 }
 function restore(S){
   loading=true;
@@ -1427,7 +1655,7 @@ function restore(S){
   (S.dx||[]).forEach(t=>{addDx(true);$('dxl').lastElementChild.querySelector('input').value=t});
   (S.rx||[]).forEach(a=>{addRx(-1,true);const r=$('rxl').lastElementChild;['.rr','.rn','.rd','.rk'].forEach((c,i)=>r.querySelector(c).value=a[i]??'')});
   if(S.lk&&S.lk.length)S.lk.forEach(a=>{addLok();const d=$('lokl').lastElementChild;['.lr','.ls','.lj','.lu','.ll','.lf','.lm','.ln'].forEach((c,i)=>d.querySelector(c).value=a[i]??'')});else addLok();
-  symOn=S.symOn||{};onKey='';clearPre();
+  symOn=S.symOn||{};onKey='';clearPre();(S.skm||[]).forEach(id=>{const el=$(id);if(el)el.dataset.man=1});
   gen();loading=false;
 }
 const recs=()=>store.get(SK)||[];

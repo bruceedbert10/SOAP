@@ -55,7 +55,7 @@ Kode tidak berisi data pasien. Riwayat SOAP hanya tersimpan di perangkat masing-
 5. MEMPERBARUI APLIKASI
 -----------------------
 1) Ganti index.html di repository dengan versi baru.
-2) Di sw.js, ubah baris  const CACHE='edsoap-v11';  menjadi 'edsoap-v12'
+2) Di sw.js, ubah baris  const CACHE='edsoap-v13';  menjadi 'edsoap-v14'
    (naikkan angkanya setiap kali memperbarui).
 3) Commit. Aplikasi di perangkat akan memakai versi baru setelah dibuka
    ulang 1–2 kali dengan internet.
