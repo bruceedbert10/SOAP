@@ -2,7 +2,7 @@
   "name": "ED SOAP Builder",
   "short_name": "SOAP IGD",
   "description": "Anamnesis, TTV, dan pemeriksaan fisik IGD menjadi catatan SOAP siap salin.",
-  "id": "./",
+  "id": "/SOAP/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
