@@ -1,15 +1,7 @@
-// ED SOAP Builder — service worker (cache offline)
-const CACHE='edsoap-v3';
-const CORE=['./','./index.html','./manifest.webmanifest'];
-const ICONS=['./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(async c=>{await c.addAll(CORE);await Promise.all(ICONS.map(u=>c.add(u).catch(()=>null)))}).then(()=>self.skipWaiting()))});
+const CACHE='soap-bangsal-v5';
+const CORE=['./','index.html','manifest.webmanifest'];
+const EXTRA=['icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','qrcode.js','jsQR.js','tesseract.min.js','worker.min.js','tesseract-core-simd-lstm.wasm.js','tesseract-core-lstm.wasm.js','eng.traineddata.gz'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE).then(()=>Promise.all(EXTRA.map(i=>c.add(i).catch(()=>{}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
-// Tampilkan dari cache dulu (cepat & offline), lalu perbarui cache di latar belakang bila ada internet.
-self.addEventListener('fetch',e=>{
-  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
-  e.respondWith(caches.open(CACHE).then(async c=>{
-    const hit=await c.match(e.request,{ignoreSearch:true});
-    const net=fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r}).catch(()=>null);
-    return hit||(await net)||c.match('./index.html');
-  }));
-});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(hit=>{const net=fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}return r}).catch(()=>hit||caches.match('index.html'));return hit||net}))});
