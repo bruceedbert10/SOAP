@@ -95,11 +95,41 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .btn.o{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.r{background:var(--acc);color:#fff}
 </style>
-<header><div class="w"><div><h1>Catatan IGD → SOAP</h1><p>Ketuk, isi yang penting, salin catatannya. Tidak ada data yang disimpan atau dikirim.</p></div>
+<header><div class="w"><div><h1>Catatan IGD → SOAP</h1><p>Ketik atau ketuk, lalu salin. Riwayat hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p></div>
 <div class="hb"><button type="button" class="btn" id="inst" hidden style="background:#fff;color:#c8102e">Pasang aplikasi</button><button type="button" class="btn" id="save1" style="background:#fff;color:#c8102e">Simpan</button><button type="button" class="btn o" id="hopen" style="color:#fff;border-color:rgba(255,255,255,.6)">Riwayat</button><button type="button" class="btn o" id="reset" style="color:#fff;border-color:rgba(255,255,255,.6)">Pasien baru</button></div>
 <p id="cur" style="flex-basis:100%;margin:0;font-size:14px;opacity:.95"></p></div></header>
 <style>
 .hb{display:flex;gap:8px;flex-wrap:wrap}
+.imgw{margin:8px 0}
+.imgbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}.imgbar::-webkit-scrollbar{display:none}.imgbar .btn{flex:0 0 auto;white-space:nowrap}
+.imgdz{margin-top:8px;padding:10px 12px;border:2px dashed var(--line);border-radius:10px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.imgdz select{width:auto;min-height:34px;padding:4px 8px;font-size:14px}
+.imgdz.over,.imgdz:focus{border-color:var(--acc);color:var(--ink);outline:none}
+@media (pointer:coarse){.imgdz b{display:none}}
+.imgg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.imgt{position:relative;border:1.5px solid var(--line);border-radius:10px;padding:0;overflow:hidden;background:var(--card);cursor:pointer;aspect-ratio:1/1}
+.imgt img{width:100%;height:100%;object-fit:cover;display:block}
+.imgt span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.62);color:#fff;font-size:11px;line-height:1.25;padding:3px 5px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ivbox{max-height:62vh;overflow:auto;border-radius:10px;background:#000;text-align:center;touch-action:pan-x pan-y pinch-zoom}
+.ivbox img{max-width:100%;max-height:62vh;display:inline-block}
+.ivbox.z img{max-width:none;max-height:none}
+
+.msw{display:flex;gap:8px;max-width:1200px;margin:10px auto 0;padding:0 16px}
+.msw button{flex:1;min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.msw button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.km nav,body.km .lay,body.km .bar{display:none!important}
+#kmw{max-width:900px;margin:0 auto;padding:0 16px 40px}
+.kmsec{border-top:4px solid var(--acc)}
+.kmtop{display:flex;gap:8px;align-items:flex-end}.kmtpl{flex:1;min-width:0}.kmtop .btn{flex:0 0 auto;width:auto;padding:0 14px;min-height:44px}
+.kmbar{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 6px;padding:0 16px;scrollbar-width:none}.kmbar::-webkit-scrollbar,#ksn::-webkit-scrollbar{display:none}.kmbar .btn{flex:0 0 auto;white-space:nowrap}.kb{min-height:38px;padding:6px 12px;font-size:14px;width:auto}.kmsp{flex:1}
+#ksn{margin:4px -16px 8px;padding:0 16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#ksn .chip{flex:0 0 auto;white-space:nowrap}#ksn .chip{min-height:34px;padding:5px 10px;font-size:13px}
+#kt{width:100%;min-height:68vh;font:15px/1.5 inherit;font-family:inherit;background:var(--card);resize:vertical;white-space:pre-wrap;padding:12px;border-radius:10px}
+.kmact{position:sticky;bottom:0;display:flex;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--bg)}.kmact .btn{flex:1}
+.ktp{white-space:pre-wrap;background:var(--card);padding:10px;border-radius:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:2em}
+.ksr{display:grid;grid-template-columns:90px 1fr auto;gap:6px;align-items:start;margin:6px 0}.ksr textarea{min-height:44px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.ksr .lnk{padding-top:10px}
+.kinfo{color:var(--mut)}
+
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:16px}
 .ovb{background:var(--bg);color:var(--ink);border-radius:12px;max-width:680px;width:100%;padding:16px}
 .ovh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
@@ -108,6 +138,36 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .hi p{margin:2px 0;font-size:14px;color:var(--mut)}
 .hi .hb{margin-top:8px}.hi .btn{min-height:40px;padding:8px 12px;font-size:14px}
 </style>
+<div class="msw"><button type="button" id="msk">✍ Mode ketik</button><button type="button" id="msl">☰ Mode lengkap</button></div>
+<div id="kmw" hidden>
+<section class="kmsec">
+<div class="kmtop"><label class="kmtpl">Template<select id="ktpl"></select></label><button type="button" class="btn r" id="knew">+ Baru</button></div>
+<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
+<div class="chips" id="ksn"></div>
+<div id="kcons" class="cons" hidden></div>
+<textarea id="kt" spellcheck="false" autocapitalize="sentences" placeholder="Pilih template lalu ketuk “+ Baru”, atau ketik bebas di sini."></textarea>
+<p class="hint">Singkatan: ketik <b>/kode</b> lalu spasi, mis. <b>/pf</b> → pemeriksaan fisik normal. <b>ttv 120/70 101 20 36,7 95</b> lalu Enter → baris TTV lengkap. <b>…</b> = isian kosong, ketuk ▶ Isian untuk melompat. <button type="button" class="lnk" id="kman">Kelola singkatan &amp; template</button></p>
+<div class="imgw"><div class="imgbar"><button type="button" class="btn o kb" data-icat="Lab">+ Lab</button><button type="button" class="btn o kb" data-icat="Rontgen">+ Ro</button><button type="button" class="btn o kb" data-icat="Foto klinis">+ Foto klinis</button><button type="button" class="btn o kb" data-icat="EKG">+ EKG</button><button type="button" class="btn o kb imgshall">Bagikan semua foto</button></div><div class="imgdz" tabindex="0"><b>Ctrl+V</b> untuk menempel screenshot, atau seret berkas gambar ke sini · tempel sebagai <select class="imgpc" aria-label="Jenis gambar yang ditempel"><option>Lab</option><option>Rontgen</option><option>Foto klinis</option><option>EKG</option><option>Lainnya</option></select></div><div class="imgg"></div><p class="hint imgi"></p></div>
+<div class="kmact"><button type="button" class="btn o" id="kkeep">Bagikan ke Keep</button><button type="button" class="btn o" id="ksave">Simpan</button><button type="button" class="btn r" id="kcopy">Salin</button></div>
+</section>
+</div>
+<div id="ktool" class="ov" hidden role="dialog" aria-modal="true"><div class="ovb"><div class="ovh"><h2 style="margin:0" id="ktt">Alat</h2><span class="hb"><button type="button" class="btn r" id="kins">Sisipkan ke teks</button><button type="button" class="btn o" id="ktc">Tutup</button></span></div>
+<p class="hint" id="kti"></p><div id="ktb"></div><p class="hint" style="margin-top:10px">Yang disisipkan:</p><pre id="ktp" class="ktp"></pre></div></div>
+<div id="kmg" class="ov" hidden role="dialog" aria-modal="true"><div class="ovb"><div class="ovh"><h2 style="margin:0">Singkatan &amp; template</h2><button type="button" class="btn o" id="kmgc">Tutup</button></div>
+<h3>Singkatan</h3><p class="hint">Kode tanpa garis miring (huruf/angka). Pakai <b>…</b> untuk isian, <b>{jam}</b> untuk jam sekarang, <b>{salam}</b> untuk pagi/siang/sore/malam.</p>
+<div id="ksl"></div><button type="button" class="btn o" id="ksadd" style="margin-top:8px">+ Singkatan baru</button>
+<h3 style="margin-top:18px">Template</h3><p class="hint">Template terpilih bisa diganti dengan isi teks yang sedang Anda ketik.</p>
+<div class="hb"><button type="button" class="btn o" id="ktsave">Simpan teks sekarang sebagai template baru</button><button type="button" class="btn o" id="ktover">Timpa template terpilih dengan teks sekarang</button><button type="button" class="btn o" id="ktdel">Hapus template terpilih</button><button type="button" class="btn o" id="ktrst">Kembalikan template & singkatan bawaan</button></div>
+</div></div>
+
+<input type="file" id="imgin" accept="image/*" multiple hidden>
+<div id="imgv" class="ov" hidden role="dialog" aria-modal="true" aria-label="Gambar"><div class="ovb">
+<div class="ovh"><h2 style="margin:0" id="ivt">Gambar</h2><button type="button" class="btn o" id="ivc">Tutup</button></div>
+<div class="ivbox"><img id="ivimg" alt=""></div>
+<div class="g2" style="margin-top:10px"><label>Jenis<select id="ivcat"><option>Lab</option><option>Rontgen</option><option>Foto klinis</option><option>EKG</option><option>Lainnya</option></select></label><label>Keterangan<input id="ivcap" placeholder="mis. pelvis AP, DL 21/12, manus sinistra"></label></div>
+<div class="hb" style="margin-top:10px"><button type="button" class="btn o" id="ivins">Sisipkan “… -terlampir” ke teks</button><button type="button" class="btn o" id="ivsh">Bagikan</button><button type="button" class="btn o" id="ivdl">Unduh</button><button type="button" class="btn o" id="ivzoom">Perbesar</button><button type="button" class="btn o" id="ivdel">Hapus</button></div>
+<p class="hint" id="ivinfo"></p></div></div>
+
 <div id="hist" class="ov" hidden role="dialog" aria-modal="true" aria-label="Riwayat SOAP"><div class="ovb">
 <div class="ovh"><h2 style="margin:0">Riwayat SOAP</h2><button type="button" class="btn o" id="hclose">Tutup</button></div>
 <input id="hq" placeholder="Cari nama, bed, keluhan, atau diagnosis" aria-label="Cari riwayat">
@@ -534,6 +594,8 @@ td.k{font-weight:700}
 <p class="hint" id="keephint" hidden>Menu bagikan tidak tersedia di tampilan ini. SOAP sudah disalin — buka <a href="https://keep.google.com/" target="_blank" rel="noopener">Google Keep</a>, buat catatan baru, lalu tempel. Di aplikasi yang sudah dipasang, tombol ini langsung membuka menu bagikan.</p>
 <div id="cons" class="cons" hidden></div>
 <textarea id="soap" readonly></textarea>
+<div class="imgw"><div class="imgbar"><button type="button" class="btn o kb" data-icat="Lab">+ Lab</button><button type="button" class="btn o kb" data-icat="Rontgen">+ Ro</button><button type="button" class="btn o kb" data-icat="Foto klinis">+ Foto klinis</button><button type="button" class="btn o kb" data-icat="EKG">+ EKG</button><button type="button" class="btn o kb imgshall">Bagikan semua foto</button></div><div class="imgdz" tabindex="0"><b>Ctrl+V</b> untuk menempel screenshot, atau seret berkas gambar ke sini · tempel sebagai <select class="imgpc" aria-label="Jenis gambar yang ditempel"><option>Lab</option><option>Rontgen</option><option>Foto klinis</option><option>EKG</option><option>Lainnya</option></select></div><div class="imgg"></div><p class="hint imgi"></p></div>
+
 <p class="hint">Diperbarui otomatis saat formulir diisi. Periksa setiap baris sebelum ditempel ke rekam medis.</p>
 </section>
 </aside>
@@ -953,6 +1015,12 @@ const DZ=[
  {l:'IV — henti jantung',r:'IV',t:'kg',d:[0.01,0.01],def:0.01,max:1,fr:'ulang bila perlu',f:[['Epinefrin 0,1 mg/mL (1:10.000)',0.1]]}]},
 {k:'d10',n:'Dekstrosa 10%',c:'Emergensi',reg:[
  {l:'IV — hipoglikemia',r:'IV',t:'kg',u:'mL',d:[2.5,2.5],def:2.5,max:250,fr:'IV pelan, lalu naikkan rumatan glukosa',f:[]}],x:'Alternatif: dekstrosa 50% 0,5 mL/kg.'},
+{k:'txa',n:'Asam traneksamat',c:'Emergensi',reg:[
+ {l:'IV',r:'IV',t:'kg',d:[10,15],def:15,max:1000,fr:'tiap 8 jam',f:[['Ampul 100 mg/mL',100],['Ampul 50 mg/mL',50]]},
+ {l:'PO',r:'PO',t:'kg',d:[15,25],def:15,max:1500,fr:'tiap 8 jam selama ≤ 5 hari',f:[['Tablet 500 mg',0,500]]}]},
+{k:'ktr',n:'Ketorolac',c:'Analgesik & antipiretik',reg:[
+ {l:'IV/IM — standar',r:'IV',t:'kg',d:[0.2,0.2],def:0.2,max:10,fr:'tiap 6 jam',f:[['Ampul 30 mg/mL',30]]},
+ {l:'IV/IM — dosis tinggi (maks 5 hari)',r:'IV',t:'kg',d:[0.6,0.6],def:0.6,max:30,fr:'tiap 6 jam (maks 120 mg/hari), lalu 0,2 mg/kg',f:[['Ampul 30 mg/mL',30]]}]},
 {k:'fur',n:'Furosemid',c:'Emergensi',reg:[
  {l:'IV/IM',r:'IV',t:'kg',d:[0.5,1],def:1,max:40,fr:'tiap 6–24 jam, IV selama 20 menit',f:[['Ampul 10 mg/mL',10]]},
  {l:'PO',r:'PO',t:'kg',d:[0.5,1],def:1,max:40,fr:'tiap 6–24 jam',f:[['Tablet 40 mg',0,40]]}]},
@@ -1915,7 +1983,7 @@ rs.addEventListener('click',()=>{
   clearTimeout(armed);armed=null;rs.textContent='Pasien baru';
   $('f').reset();document.querySelectorAll('.chip').forEach(b=>b.dataset.s=0);
   $('lokl').innerHTML='';addLok();
-  symOn={};onKey='';clearPre();$('dxl').innerHTML='';$('dzl').innerHTML='';$('rxl').innerHTML='';document.querySelectorAll('#sym .cust').forEach(b=>b.remove());$('time').value=nowLocal();curId=null;dirty=false;gen();setCur();saveDraft(true);scrollTo(0,0);toast('Formulir dikosongkan');
+  symOn={};onKey='';clearPre();$('dxl').innerHTML='';$('dzl').innerHTML='';$('rxl').innerHTML='';document.querySelectorAll('#sym .cust').forEach(b=>b.remove());$('time').value=nowLocal();const wasD=!curId;curId=null;dirty=false;gen();(wasD?imgDelNote('draft'):Promise.resolve()).then(imgRender);setCur();saveDraft(true);scrollTo(0,0);toast('Formulir dikosongkan');
 });
 
 /* ---------- Riwayat SOAP (localStorage perangkat) ---------- */
@@ -1958,12 +2026,12 @@ function setCur(){
   $('cur').textContent=!store.ok?'Penyimpanan browser tidak tersedia di sini — riwayat tidak bisa disimpan.':r?`Mengedit: ${r.meta.name||'Tanpa nama'}${r.meta.bed?' · Bed '+r.meta.bed:''} · tersimpan ${fmtT(r.updated)}${dirty?' · ada perubahan belum disimpan':''}`:`Catatan baru${dirty?' · belum disimpan':''}`;
 }
 function saveRec(asNew){
-  const all=recs(),now=Date.now(),S=snap(),soap=$('soap').value,meta=metaOf();
+  const ok_=imgKey(),all=recs(),now=Date.now(),S=snap(),soap=$('soap').value,meta=metaOf();
   let r=!asNew&&curId?all.find(x=>x.id===curId):null;
   if(r)Object.assign(r,{state:S,soap,meta,updated:now});
   else{curId='r'+now.toString(36)+Math.random().toString(36).slice(2,6);all.unshift({id:curId,created:now,updated:now,state:S,soap,meta})}
   all.sort((a,b)=>b.updated-a.updated);
-  if(store.set(SK,all)){dirty=false;saveDraft(true);setCur();toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}
+  if(store.set(SK,all)){dirty=false;saveDraft(true);setCur();imgAfterSave(ok_);toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}
   else toast('Gagal menyimpan — penyimpanan browser penuh atau tidak tersedia');
 }
 function saveDraft(now){clearTimeout(dt);const f=()=>store.set(DK,{curId,dirty,state:snap()});if(now)f();else dt=setTimeout(f,500)}
@@ -1975,15 +2043,15 @@ function renderHist(){
 <p>${esc(r.meta.cc||'-')}${r.meta.dx?' → '+esc(r.meta.dx):''}</p><p>Diubah ${fmtT(r.updated)} · dibuat ${fmtT(r.created)}</p>
 <div class="hb"><button type="button" class="btn r hop">${r.id===curId?'Sedang dibuka':'Buka & revisi'}</button><button type="button" class="btn o hkp">Bagikan ke Keep</button><button type="button" class="btn o hcp">Salin SOAP</button><button type="button" class="btn o hdl">Hapus</button></div></div>`).join(''):`<p class="hint" style="margin-top:12px">${all.length?'Tidak ada yang cocok.':'Belum ada SOAP tersimpan. Tekan Simpan setelah mengisi formulir.'}</p>`;
 }
-function openRec(id){const r=recs().find(x=>x.id===id);if(!r)return;restore(r.state);curId=id;dirty=false;saveDraft(true);setCur();$('hist').hidden=true;scrollTo(0,0);toast('SOAP dibuka — silakan revisi lalu Simpan')}
+function openRec(id){const r=recs().find(x=>x.id===id);if(!r)return;if(r.state&&r.state.mode==='ketik'){kOpen(r);return}if(document.body.classList.contains('km')){curId=null;kMode(false)}restore(r.state);curId=id;dirty=false;saveDraft(true);setCur();imgRender();$('hist').hidden=true;scrollTo(0,0);toast('SOAP dibuka — silakan revisi lalu Simpan')}
 $('hl').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const id=b.closest('.hi').dataset.id;
-  if(b.classList.contains('hop')){if(id===curId){$('hist').hidden=true;return}
+  if(b.classList.contains('hop')){if(id===curId&&!(document.body.classList.contains('km')&&dirty)){$('hist').hidden=true;return}
     if(dirty&&armedH.op!==id){armedH.op=id;b.textContent='Ketuk lagi — perubahan belum disimpan akan hilang';return}armedH={};openRec(id)}
-  else if(b.classList.contains('hkp')){const r=recs().find(x=>x.id===id);if(r)shareKeep(keepTitle(r.meta,r.updated),r.soap)}
+  else if(b.classList.contains('hkp')){const r=recs().find(x=>x.id===id);if(r)shareKeep(keepTitle(r.meta,r.updated),r.soap,id)}
   else if(b.classList.contains('hcp')){const r=recs().find(x=>x.id===id);if(r)navigator.clipboard.writeText(r.soap).then(()=>toast('SOAP tersalin'),()=>toast('Gagal menyalin'))}
   else if(b.classList.contains('hdl')){if(armedH.del!==id){armedH.del=id;b.textContent='Ketuk lagi untuk hapus';return}
-    armedH={};store.set(SK,recs().filter(x=>x.id!==id));if(id===curId){curId=null;dirty=true;setCur()}renderHist();toast('Riwayat dihapus')}
+    armedH={};store.set(SK,recs().filter(x=>x.id!==id));imgDelNote(id);if(id===curId){curId=null;dirty=true;setCur()}renderHist();toast('Riwayat dihapus')}
 });
 $('hq').addEventListener('input',renderHist);
 $('hopen').addEventListener('click',()=>{armedH={};renderHist();$('hist').hidden=false;$('hq').focus()});
@@ -1993,7 +2061,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hist').hidden=tru
 ['save1','save2'].forEach(k=>$(k).addEventListener('click',()=>saveRec(false)));
 $('saveas').addEventListener('click',()=>saveRec(true));
 const keepTitle=(m,t)=>['SOAP IGD',m.name||'Tanpa nama',m.bed?'Bed '+m.bed:'',fmtT(t||Date.now())].filter(Boolean).join(' – ');
-async function shareKeep(title,text){
+async function shareKeep(title,text,nid){
+  {const L=await imgAll(nid||imgKey());if(L.length&&await imgShare(L,text,title)){toast('Pilih Keep di menu bagikan — teks & gambar ikut');return}}
   if(navigator.share){try{await navigator.share({title,text});toast('Pilih Keep di menu bagikan');return}catch(e){if(e&&e.name==='AbortError')return}}
   let ok=true;try{await navigator.clipboard.writeText(title+'\n\n'+text)}catch(e){ok=false}
   $('keephint').hidden=false;$('hist').hidden=true;
@@ -2002,7 +2071,7 @@ async function shareKeep(title,text){
 }
 $('keep1').addEventListener('click',()=>shareKeep(keepTitle(metaOf()),$('soap').value));
 const B64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function packBk(){const t=JSON.stringify({app:'edsoap',v:1,records:recs(),forms:UF,plan:UP});
+async function packBk(){const t=JSON.stringify({app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN});
   if(!('CompressionStream' in window))return t;
   const buf=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   return 'EDSOAP1:'+B64(buf)}
@@ -2015,6 +2084,8 @@ async function unpackBk(raw){let t=(raw||'').trim();if(!t)throw 'kosong';
   try{return grab(t.replace(/[“”„]/g,'"').replace(/[‘’]/g,"'"))}catch(e){throw 'terpotong'}}
 function importBk(d,len){
   if(d&&d.forms&&typeof d.forms==='object'){Object.entries(d.forms).forEach(([k,arr])=>{if(!Array.isArray(arr))return;UF[k]=UF[k]||[];arr.forEach(x=>{if(x&&x.l&&!UF[k].some(y=>y.l===x.l&&y.r===x.r))UF[k].push(x)})});ufSave();$('dzl').querySelectorAll('.dzr').forEach(r=>{const o=r.querySelector('.dzf').selectedOptions[0];dzFillF(r,o?o.dataset.l:null)})}
+  if(d&&Array.isArray(d.ktpl)&&d.ktpl.length){d.ktpl.forEach(x=>{if(x&&x.n&&typeof x.t==='string'&&!KTPL.some(y=>y.n===x.n&&y.t===x.t))KTPL.push(x)});kSet(KM.tk,KTPL);kRenderTpl()}
+  if(d&&Array.isArray(d.ksnip)){d.ksnip.forEach(x=>{if(x&&x.k&&!KSN.some(y=>y.k===x.k))KSN.push(x)});kSet(KM.sk,KSN);kRenderSn()}
   if(d&&Array.isArray(d.plan)){d.plan.forEach(t=>{if(typeof t==='string'&&!UP.includes(t))UP.push(t)});upSave();planRender()}
   const inc=Array.isArray(d)?d:d&&d.records;if(!Array.isArray(inc)){toast('Isi cadangan tidak dikenali');return}
   const all=recs();let n_=0;inc.forEach(r=>{if(!r||!r.id||!r.state)return;const ex=all.find(x=>x.id===r.id);if(!ex){all.push(r);n_++}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);n_++}});
@@ -2035,11 +2106,361 @@ $('hfile').addEventListener('click',async()=>{const t=await packBk(),d=new Date(
   catch(e){$('bkinfo').textContent='Berkas tidak bisa disimpan di tampilan ini (mis. di dalam app Claude). Pakai aplikasi terpasang / versi offline, atau Salin cadangan.'}});
 $('hfin').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();e.target.value='';try{importBk(await unpackBk(t),t.length)}catch(er){bkErr(er,t.length)}});
 $('himpb').addEventListener('click',async()=>{const t=$('himp').value;try{importBk(await unpackBk(t),t.length)}catch(er){bkErr(er,t.length)}});
-$('hdelall').addEventListener('click',e=>{const b=e.currentTarget;if(!armedH.all){armedH.all=1;b.textContent='Ketuk lagi untuk hapus SEMUA';return}armedH={};b.textContent='Hapus semua riwayat';store.set(SK,[]);curId=null;dirty=true;setCur();renderHist();toast('Semua riwayat dihapus')});
+$('hdelall').addEventListener('click',e=>{const b=e.currentTarget;if(!armedH.all){armedH.all=1;b.textContent='Ketuk lagi untuk hapus SEMUA';return}armedH={};b.textContent='Hapus semua riwayat';store.set(SK,[]);(async()=>{try{const all=await ireq((await ist('readonly')).getAll());for(const r of all)if(r.note!=='draft')await imgDel(r.id)}catch(e){}})();curId=null;dirty=true;setCur();renderHist();toast('Semua riwayat dihapus')});
 const markDirty=()=>{if(loading)return;dirty=true;setCur();saveDraft()};
 $('f').addEventListener('input',markDirty);$('f').addEventListener('change',markDirty);
 $('f').addEventListener('click',e=>{if(e.target.closest('.chip,.btn'))setTimeout(markDirty,0)});
 {const d=store.get(DK);if(d&&d.state){try{restore(d.state);curId=d.curId&&recs().some(x=>x.id===d.curId)?d.curId:null;dirty=!!d.dirty}catch(e){gen()}}else gen();setCur()}
+/* ================= MODE KETIK ================= */
+const KM={tk:'edsoap.ktpl.v1',sk:'edsoap.ksnip.v1',mk:'edsoap.mode.v1',dk:'edsoap.kdraft.v1'};
+const kGet=(k,d)=>{try{const x=JSON.parse(localStorage.getItem(k)||'null');return x==null?d:x}catch(e){return d}};
+const kSet=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch(e){return false}};
+const PFN=`Kepala: normocephal, tidak ada jejas
+Mata: konjungtiva anemis -/-, sklera ikterik -/-, pupil bulat isokor 3 mm/3 mm, RCL +/+, RCTL +/+
+THT: dalam batas normal, faring tidak hiperemis, tonsil T1-T1
+Leher: JVP tidak meningkat, KGB tidak teraba membesar, trakea di tengah
+Thorax:
+- Paru: gerak dada simetris, vesikuler +/+, ronkhi -/-, wheezing -/-
+- Jantung: BJ I-II reguler, murmur (-), gallop (-)
+Abdomen: datar, bising usus (+) normal, supel, nyeri tekan (-), hepar dan lien tidak teraba, timpani
+Ekstremitas: akral hangat, CRT < 2 detik, edema -/-/-/-
+Neurologis: tidak ada defisit neurologis fokal`;
+const TTVA=`TTV: TD …/… mmHg, 
+N … x/menit reguler kuat angkat, 
+RR … x/menit, 
+S … °C, 
+SpO2 …% RA`;
+const RIW=`RPD: -
+
+RPK: -
+
+R.pengobatan: -
+
+R. alergi: -`;
+const KTPL0=[
+{n:'Umum dewasa',t:`… / … / … / Bed …
+Jam periksa: {jam}
+
+Dx: …
+
+S/
+RPS: …
+
+${RIW}
+
+O/
+KU: tampak …, kesadaran compos mentis, GCS E4M6V5 = 15
+${TTVA}
+
+${PFN}
+
+P/
+Terapi di IGD
+-IVFD asering 20 tpm makro
+-…
+
+obat pulang: …`},
+{n:'Anak',t:`… / … th / … / Bed …
+Jam periksa: {jam}
+
+Dx: …
+
+S/
+RPS: …
+
+${RIW}
+
+O/
+KU: tampak …, kesadaran compos mentis, GCS E4V5M6 = 15
+TTV: TD -, 
+N … x/menit reguler kuat angkat, 
+RR … x/menit, 
+S … °C, 
+SpO2 …% RA
+BB: … kg
+
+${PFN}
+
+P/
+Terapi di IGD
+-…
+
+obat pulang: …`},
+{n:'Trauma / luka',t:`… / … / … / Bed …
+Jam periksa: {jam}
+
+Dx: …
+
+S/
+RPS: post KLL … SMRS, dengan keluhan …
+
+${RIW}
+
+O/
+KU: tampak kesakitan, kesadaran compos mentis, GCS E4M6V5 = 15
+${TTVA}
+
+${PFN}
+
+status lokalis
+-regio …: tampak luka …, tepi …, dasar …, perdarahan aktif (-), nyeri tekan (+)
+Foto klinis -terlampir
+
+P/
+Terapi di IGD
+-wound toilet
+-…
+
+obat pulang: …`},
+{n:'Konsul (pembuka & penutup)',t:`selamat {salam} dr. …, mohon maaf mengganggu waktunya. Izin konsul pasien atas nama: 
+
+… / … / … / Bed …
+Jam periksa: {jam}
+
+Dx: …
+
+S/
+RPS: …
+
+${RIW}
+
+O/
+KU: tampak …, kesadaran compos mentis, GCS E4M6V5 = 15
+${TTVA}
+
+${PFN}
+
+P/
+Terapi di IGD
+-…
+
+mohon advice selanjutnya dokter`}];
+const KSN0=[
+{k:'pf',n:'PF normal',t:PFN},
+{k:'ttv',n:'TTV',t:TTVA},
+{k:'riw',n:'RPD–alergi (-)',t:RIW},
+{k:'lok',n:'Status lokalis',t:`status lokalis
+-regio …: tampak …, perdarahan aktif (-), nyeri tekan (…)`},
+{k:'igd',n:'Terapi IGD',t:`Terapi di IGD
+-IVFD asering 20 tpm makro
+-…`},
+{k:'plg',n:'Obat pulang',t:'obat pulang: …'},
+{k:'kd',n:'Kompres dingin',t:'kompres dingin 4 kali sehari selama 3 hari kedepan, kemudian boleh kompres hangat'},
+{k:'wt',n:'Wound toilet',t:'-wound toilet'},
+{k:'pbj',n:'PBJ',t:'-PBJ'},
+{k:'konsul',n:'Pembuka konsul',t:'selamat {salam} dr. …, mohon maaf mengganggu waktunya. Izin konsul pasien atas nama: '},
+{k:'adv',n:'Penutup konsul',t:'mohon advice selanjutnya dokter'},
+{k:'jam',n:'Jam sekarang',t:'{jam}'}];
+let KTPL=kGet(KM.tk,null)||KTPL0.map(x=>({...x})),KSN=kGet(KM.sk,null)||KSN0.map(x=>({...x}));
+const kNowJ=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};
+const kSalam=()=>{const h=new Date().getHours();return h<11?'pagi':h<15?'siang':h<18?'sore':'malam'};
+const kFill=t=>t.replace(/\{jam\}/g,kNowJ()).replace(/\{salam\}/g,kSalam());
+const KT=()=>$('kt');
+function kRenderTpl(){$('ktpl').innerHTML=KTPL.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('');const s=kGet('edsoap.ktsel',0);if(KTPL[s])$('ktpl').value=s}
+function kRenderSn(){$('ksn').innerHTML=KSN.map((x,i)=>`<button type="button" class="chip" data-i="${i}">/${esc(x.k)} · ${esc(x.n)}</button>`).join('')}
+function kInsert(txt,selPh){const a=KT(),s=a.selectionStart??a.value.length,e=a.selectionEnd??s,v=a.value;
+ const pre=v.slice(0,s),needNL=txt.includes('\n')&&pre&&!pre.endsWith('\n')?'\n':'';
+ a.value=pre+needNL+txt+v.slice(e);const st=s+needNL.length,en=st+txt.length;a.focus();
+ const ph=selPh!==false?a.value.indexOf('…',st):-1;if(ph>=0&&ph<en)a.setSelectionRange(ph,ph+1);else a.setSelectionRange(en,en);kChanged()}
+function kNext(){const a=KT(),v=a.value;let i=v.indexOf('…',a.selectionEnd||0);if(i<0)i=v.indexOf('…');if(i<0){toast('Tidak ada isian … lagi');return}a.focus();a.setSelectionRange(i,i+1);
+ const lines=v.slice(0,i).split('\n').length;a.scrollTop=Math.max(0,(lines-4)*23)}
+// ---- ekspansi singkatan & TTV ----
+function kTTV(m){const [td,n_,rr,s,sp,ox]=m;return `TTV: TD ${td==='-'?'-':td+' mmHg'}, \nN ${n_} x/menit reguler kuat angkat, \nRR ${rr} x/menit, \nS ${String(s).replace('.',',')} °C, \nSpO2 ${sp}% ${ox?ox.trim():'RA'}`}
+function kExpand(){const a=KT(),pos=a.selectionStart,v=a.value,before=v.slice(0,pos);
+ let m=before.match(/(^|[\s(])\/([a-z0-9]+)([ \n])$/i);
+ if(m){const sn=KSN.find(x=>x.k.toLowerCase()===m[2].toLowerCase());if(sn){const st=pos-m[2].length-2,t=kFill(sn.t);a.value=v.slice(0,st)+t+(m[3]===' '&&!t.endsWith('\n')?' ':m[3])+v.slice(pos);const en=st+t.length;const ph=a.value.indexOf('…',st);if(ph>=0&&ph<en)a.setSelectionRange(ph,ph+1);else a.setSelectionRange(en+1,en+1);return true}}
+ m=before.match(/(^|\n)[ \t]*ttv[ :]+(\d{2,3}\/\d{2,3}|-)\s+(\d{2,3})\s+(\d{1,2})\s+(\d{2}(?:[.,]\d)?)\s+(\d{2,3})(\s+(?:RA|O2[^\n]*|NK[^\n]*|NRM[^\n]*))?\n$/i);
+ if(m){const st=pos-m[0].length+m[1].length,t=kTTV([m[2],m[3],m[4],m[5],m[6],m[7]]);a.value=v.slice(0,st)+t+'\n'+v.slice(pos);a.setSelectionRange(st+t.length+1,st+t.length+1);return true}
+ return false}
+// ---- baca teks → data pasien (untuk skor, dosis, cairan) ----
+function kParse(t){const P={};const L=t.split('\n');
+ const hd=L.find(l=>/\/\s*(lk|pr|l|p|laki|perempuan)\b/i.test(l)&&/\//.test(l))||'';
+ if(hd){const parts=hd.split('/').map(x=>x.trim());P.name=parts[0]&&parts[0]!=='…'?parts[0]:'';
+  parts.slice(1).forEach(x=>{if(/^(lk|l|laki(-laki)?)$/i.test(x))P.sex='L';else if(/^(pr|p|perempuan)$/i.test(x))P.sex='P';
+   else{const bl=x.match(/^(\d+(?:[.,]\d+)?)\s*(bl|bln|bulan)\b/i),th=x.match(/^(\d+(?:[.,]\d+)?)\s*(th|thn|tahun)?$/i),bd=x.match(/^bed\s*(.+)$/i);
+    if(bl)P.age=+bl[1].replace(',','.')/12;else if(th)P.age=+th[1].replace(',','.');else if(bd&&bd[1]!=='…')P.bed=bd[1]}})}
+ const g=(re,f=x=>+x.replace(',','.'))=>{const m=t.match(re);return m?f(m[1]):null};
+ const td=t.match(/\bTD\s*:?\s*(\d{2,3})\s*\/\s*(\d{2,3})/i);if(td){P.sbp=+td[1];P.dbp=+td[2]}
+ P.hr=g(/(?:^|[\s,])(?:N|nadi|HR)\s*:?\s*(\d{2,3})\s*x/im);P.rr=g(/\bRR\s*:?\s*(\d{1,2})\s*x/i);P.t=g(/(?:^|[\s,])(?:S|suhu|T)\s*:?\s*(\d{2}(?:[.,]\d)?)\s*(?:°|o|derajat|c\b|celc)/im);
+ P.sp=g(/SpO2\s*:?\s*(\d{2,3})\s*%/i);P.wt=g(/\bBB\s*:?\s*(\d+(?:[.,]\d+)?)\s*kg/i);P.ht=g(/\bTB\s*:?\s*(\d+(?:[.,]\d+)?)\s*cm/i);P.rbg=g(/\bGDS\s*:?\s*(\d{2,3})/i);
+ const gc=t.match(/GCS\s*:?\s*((?:[EVM]\s*\d\s*){3})/i);if(gc){const s=gc[1].replace(/\s/g,'').toUpperCase();['E','V','M'].forEach(k=>{const m=s.match(new RegExp(k+'(\\d)'));if(m)P['g'+k]=+m[1]})}
+ const dx=L.find(l=>/^\s*dx\s*:/i.test(l));P.dx=dx?dx.replace(/^\s*dx\s*:\s*/i,'').trim():'';
+ return P}
+function kSync(){const P=kParse(KT().value);loading=true;
+ const set=(id,x)=>{const el=$(id);if(!el)return;el.value=x==null?'':String(x)};
+ set('age',P.age!=null?Math.round(P.age*100)/100:null);if($('sex'))$('sex').value=P.sex||'';set('wt',P.wt);set('ht',P.ht);set('sbp',P.sbp);set('dbp',P.dbp);set('hr',P.hr);set('rr',P.rr);set('t',P.t);set('sp',P.sp);set('rbg',P.rbg);
+ ['E','V','M'].forEach(k=>{const el=$('g'+k.toLowerCase());if(el&&P['g'+k]!=null)el.value=String(P['g'+k])});
+ set('name',P.name);set('bed',P.bed);
+ try{gen()}catch(e){console.error(e)}loading=false;return P}
+// ---- pemeriksaan konsistensi teks ----
+const KAL=[['pcm',/para?setamol|paracetamol|\bpct\b/],['ibu',/ibuprofen/],['amx',/amo[kx]s?[iy]s?[iy]lin|amoxi/],['cfx',/sefiksim|cefixim/],['cfd',/sefadroksil|cefadroxil/],['azi',/azitromisin|azithromycin/],['mtz',/metronidazol/],['amp',/ampisilin|ampicillin/],['gen',/gentamisin|gentamicin/],['ctr',/seftriakson|ceftriaxon/],['ctx2',/sefotaksim|cefotaxim/],['mer',/meropenem/],['cet',/setirizin|cetirizin/],['ctm',/\bctm\b|klorfeniramin|chlorphen/],['dex',/deksametason|dexamethason|\bdexa\b/],['mp',/metil\s*prednisolon|methylprednisolon/],['pred',/prednison|prednisolon/],['ond',/ondansetron/],['dom',/domperidon/],['ome',/omeprazol/],['znc',/\bzinc\b|\bzink\b/],['alb',/albendazol/],['pyr',/pirantel|pyrantel/],['dzp',/diazepam/],['mdz',/midazolam/],['phn',/fenitoin|phenytoin/],['phb',/fenobarbital|phenobarbit/],['epi',/epinefrin|adrenalin/],['fur',/furosemid/],['txa',/tran[ae]ks?amat|tranexam/],['ktr',/ketorola[ck]/]];
+function kDoseCheck(t,P,W){if(P.age==null||P.age>=18||!P.wt)return;
+ const L=t.split('\n');let pi=L.findIndex(l=>/^\s*P\s*[\/:]/i.test(l));const lines=pi>=0?L.slice(pi+1):L;
+ const bsa=P.ht?Math.sqrt(P.ht*P.wt/3600):(4*P.wt+7)/(P.wt+90);
+ lines.forEach(raw=>{const l=raw.toLowerCase();if(/salep|krim|cream|zalf|tetes mata|tetes telinga|topikal|gel\b/.test(l))return;
+  const hit=KAL.find(([,re])=>re.test(l));
+  if(hit){const d=DZ.find(x=>x.k===hit[0]);const mm=l.slice(l.search(hit[1])).match(/(\d+(?:[.,]\d+)?)\s*(mg|gram|gr|g|mcg|µg)\b/);if(!d||!mm)return;
+   const dose=+mm[1].replace(',','.')*({mg:1,gram:1000,gr:1000,g:1000,mcg:0.001,'µg':0.001}[mm[2]]);const iv=/\binj|\bdrip|\biv\b|\bim\b|intravena|bolus/.test(l);
+   const regs=d.reg.filter(R=>R.t!=='inf'&&(iv?['IV','IM'].includes(R.r):!['IV','IM'].includes(R.r)));if(!regs.length)return;
+   const mk=dose/P.wt,nm=raw.trim().replace(/^-\s*/,'');let hi=0,lo=Infinity,mx=0,fx=[];
+   regs.forEach(R=>{if(R.t==='fix'){const x=R.fn(P.age,P.wt,bsa);if(x&&x.mg)fx.push(x.mg)}else if(R.d){hi=Math.max(hi,R.d[1]);lo=Math.min(lo,R.d[0]);if(R.max)mx=Math.max(mx,R.max)}});
+   if(fx.length&&!hi){const top=Math.max(...fx);if(dose>top*1.1)W.push(`Dosis anak: “${nm}” — ${dc(dose)} mg melebihi dosis Shann untuk BB/usia ini (± ${dc(dzR(top))} mg).`);return}
+   if(!hi)return;
+   if(mx&&dose>mx*1.05)W.push(`Dosis anak: “${nm}” — ${dc(dose)} mg melebihi dosis maksimal Shann (${dc(mx)} mg).`);
+   else if(mk>hi*1.1)W.push(`Dosis anak: “${nm}” — ${dc(Math.round(mk*10)/10)} mg/kg, di atas rentang Shann ${dc(lo)}–${dc(hi)} mg/kg (BB ${dc(P.wt)} kg).`);
+   else if(mk<lo*0.75)W.push(`Dosis anak: “${nm}” — ${dc(Math.round(mk*10)/10)} mg/kg, di bawah rentang Shann ${dc(lo)}–${dc(hi)} mg/kg.`);
+   return}
+  const fm=l.match(/ivfd[^\n]*?(\d+(?:[.,]\d+)?)\s*(?:tpm|tetes\/menit)\s*(makro|mikro)?/);
+  if(fm){const tpm=+fm[1].replace(',','.'),ml=fm[2]==='mikro'?tpm:tpm*3,w=P.wt,hs=(w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20))/24;
+   if(ml<hs*0.5||ml>hs*1.5)W.push(`Cairan anak: “${raw.trim().replace(/^-\s*/,'')}” ≈ ${dc(Math.round(ml*10)/10)} mL/jam${fm[2]?'':' (dianggap makro 20 tts/mL)'}, sedangkan rumatan Holliday-Segar BB ${dc(w)} kg ± ${dc(Math.round(hs))} mL/jam. Abaikan bila memang resusitasi/restriksi.`)}})}
+function kCheck(t,P){const W=[],tl=t.toLowerCase(),L=t.split('\n');
+ const ph=(t.match(/…/g)||[]).length;if(ph)W.push(`Masih ada ${ph} isian kosong (…).`);
+ if(P.sex==='P'&&/\b(penis|skrotum|scrotum|testis|preputium|glans)\b/i.test(t))W.push('Jenis kelamin tercatat perempuan (pr), tetapi ada temuan penis/skrotum/testis — periksa header atau pemeriksaan.');
+ if(P.sex==='L'&&/\b(vagina|vulva|uterus|serviks|hpht|hamil|labia)\b/i.test(t))W.push('Jenis kelamin tercatat laki-laki (lk), tetapi ada istilah vagina/vulva/uterus/kehamilan.');
+ const side=s=>{const o={};(s.match(/([a-z]+)\s+(dextra|sinistra|kanan|kiri)\b/gi)||[]).forEach(x=>{const m=x.toLowerCase().match(/([a-z]+)\s+(dextra|sinistra|kanan|kiri)/);if(['regio','manus','pedis','digiti','os','a','m'].includes(m[1]))return;o[m[1]]=(o[m[1]]||new Set()).add({kanan:'dextra',kiri:'sinistra'}[m[2]]||m[2])});return o};
+ const di=L.findIndex(l=>/^\s*dx\s*:/i.test(l)),dxBlock=di>=0?L.slice(di,L.findIndex((l,i)=>i>di&&/^\s*S\s*[\/:]/i.test(l))>0?L.findIndex((l,i)=>i>di&&/^\s*S\s*[\/:]/i.test(l)):di+4).join(' '):'';
+ const li=L.findIndex(l=>/status\s+lokalis/i.test(l)),lkBlock=li>=0?L.slice(li,L.findIndex((l,i)=>i>li&&/^\s*P\s*[\/:]/i.test(l))>0?L.findIndex((l,i)=>i>li&&/^\s*P\s*[\/:]/i.test(l)):li+8).join(' '):'';
+ if(dxBlock&&lkBlock){const a=side(dxBlock),b=side(lkBlock);Object.keys(a).forEach(k=>{if(b[k]&&![...a[k]].some(x=>b[k].has(x)))W.push(`Sisi berbeda: Dx menulis “${k} ${[...a[k]].join('/')}”, status lokalis menulis “${k} ${[...b[k]].join('/')}”.`)})}
+ const gc=t.match(/GCS\s*:?\s*((?:[EVM]\s*\d\s*){3})\s*=\s*(\d{1,2})/i);if(gc){const s=gc[1].replace(/\s/g,''),sum=[...s.matchAll(/[EVM](\d)/gi)].reduce((x,m)=>x+ +m[1],0);if(sum!==+gc[2])W.push(`GCS ${s} jumlahnya ${sum}, bukan ${gc[2]}.`)}
+ const ku=(L.find(l=>/^\s*KU\s*:/i.test(l))||'').toLowerCase(),bad=[P.sbp!=null&&P.sbp<90&&`TD ${P.sbp}/${P.dbp}`,P.sp!=null&&P.sp<90&&`SpO2 ${P.sp}%`,P.hr!=null&&P.age!=null&&P.age>=12&&P.hr>130&&`nadi ${P.hr}`,P.gE!=null&&(P.gE+(P.gV||0)+(P.gM||0))<13&&'GCS < 13'].filter(Boolean);
+ if(bad.length&&/tenang|sakit ringan|baik/.test(ku))W.push(`KU “${ku.replace(/^\s*ku\s*:\s*/,'').split(',')[0]}” tidak sesuai dengan ${bad.join(', ')}.`);
+ if(/compos mentis/.test(ku)&&P.gE!=null&&(P.gE+(P.gV||0)+(P.gM||0))<14)W.push('Kesadaran tertulis compos mentis, tetapi GCS < 14.');
+ kDoseCheck(t,P,W);
+ if(/\bdx\s*:\s*(…|$)/im.test(t))W.push('Diagnosis belum diisi.');
+ return W}
+let kTimer=null,kN=0;
+function kChanged(){kSave_draft();clearTimeout(kTimer);kTimer=setTimeout(()=>{if(!document.body.classList.contains('km'))return;const P=kSync();const W=kCheck(KT().value,P);kN=W.length;const c=$('kcons');c.hidden=!W.length;c.innerHTML=W.length?`<b>⚠ Periksa (${W.length})</b><span>Tidak ikut tersalin.</span><ul>${W.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''},350)}
+// ---- simpan / riwayat ----
+let kSavedText='';
+function kSave_draft(){kSet(KM.dk,{text:KT().value,curId,saved:kSavedText});dirty=KT().value!==kSavedText;setCur()}
+function kMeta(){const P=kParse(KT().value),cc=(KT().value.match(/RPS\s*:\s*([^\n]{0,60})/i)||[])[1]||'';return {name:P.name||'',age:P.age!=null?String(Math.round(P.age*10)/10).replace('.',','):'',sex:P.sex||'',bed:P.bed||'',cc,dx:P.dx&&P.dx!=='…'?P.dx:''}}
+function kSave(asNew){const ok_=imgKey(),all=recs(),now=Date.now(),text=KT().value;let r=!asNew&&curId?all.find(x=>x.id===curId):null;
+ const S={v:1,mode:'ketik',text},meta=kMeta();
+ if(r)Object.assign(r,{state:S,soap:text,meta,updated:now});else{curId='r'+now.toString(36)+Math.random().toString(36).slice(2,6);all.unshift({id:curId,created:now,updated:now,state:S,soap:text,meta})}
+ all.sort((a,b)=>b.updated-a.updated);if(store.set(SK,all)){kSavedText=text;kSave_draft();imgAfterSave(ok_);toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}else toast('Gagal menyimpan — penyimpanan browser penuh')}
+function kOpen(r){kMode(true);KT().value=r.state.text||r.soap||'';curId=r.id;kSavedText=KT().value;kChanged();imgRender();$('hist').hidden=true;scrollTo(0,0);toast('Catatan dibuka — silakan revisi lalu Simpan')}
+let kArm=null;
+function kNew(){const a=KT();if(a.value.trim()&&a.value!==kSavedText&&!kArm){kArm=setTimeout(()=>{kArm=null;$('knew').textContent='+ Baru'},3000);$('knew').textContent='Ketuk lagi';return}
+ clearTimeout(kArm);kArm=null;$('knew').textContent='+ Baru';const T=KTPL[+$('ktpl').value]||KTPL[0];const wasD=!curId;a.value=kFill(T.t);curId=null;(wasD?imgDelNote('draft'):Promise.resolve()).then(imgRender);kSavedText='';a.focus();a.setSelectionRange(0,0);kNext();kChanged()}
+// ---- mode ----
+let kKeep=null;
+function kMode(on){{const r=curId&&recs().find(x=>x.id===curId);if(r&&((r.state&&r.state.mode==='ketik')!==on)){if(!on)kKeep=curId;curId=null}if(on&&!curId&&kKeep&&recs().some(x=>x.id===kKeep))curId=kKeep}document.body.classList.toggle('km',on);$('kmw').hidden=!on;$('msk').classList.toggle('on',on);$('msl').classList.toggle('on',!on);kSet(KM.mk,on?'ketik':'lengkap');if(window.EDIMG)imgRender();if(on){kChanged()}else{clearTimeout(kTimer);loading=false;gen();setCur()}}
+// ---- alat (skor, dosis, cairan) ----
+let kTool=null,kHome=null;
+const KTOOLS={sk:{n:'Skor klinis',i:'Usia, JK, BB, TTV, dan GCS dibaca dari teks Anda. Isi skor yang perlu; yang dicentang “Cantumkan di SOAP” akan disisipkan.'},dz:{n:'Dosis obat anak (Frank Shann 2017)',i:'BB dan usia dibaca dari teks (baris “BB: … kg” dan header). Obat yang dicentang “Masukkan ke Plan” akan disisipkan.'},rs:{n:'Resusitasi cairan',i:'BB dan usia dibaca dari teks. Pilih kondisi; hasil singkat akan disisipkan.'},cair:{n:'Cairan rumatan (Holliday-Segar)',i:'BB dibaca dari teks.'}};
+function kToolTxt(){const k=kTool;try{gen()}catch(e){}
+ if(k==='sk'){const s=$('soap').value.split('\n'),i=s.indexOf('Skor klinis:');if(i<0)return '';const o=[];for(let j=i;j<s.length&&s[j]!=='';j++)o.push(s[j]);return o.join('\n')}
+ if(k==='dz')return dzRun().map(x=>'-'+x).join('\n');
+ if(k==='rs'){const x=resus(scores());if(!x)return '';return [...(x.O||[]),...(x.P||[]).map(p=>'-'+(typeof p==='string'?p:p.t))].join('\n')}
+ if(k==='cair'){const x=hsCalc();return x?'-IVFD '+x:''}return ''}
+function kToolPrev(){$('ktp').textContent=kToolTxt()||'(belum ada hasil)'}
+function kOpenTool(k){kSync();const sec=$(k);if(!sec)return;kTool=k;kHome={p:sec.parentNode,n:sec.nextSibling};sec.hidden=false;$('ktb').appendChild(sec);$('ktt').textContent=KTOOLS[k].n;$('kti').textContent=KTOOLS[k].i;$('ktool').hidden=false;kToolPrev();if(k==='sk')document.querySelectorAll('.skc').forEach(d=>d.open=false)}
+function kCloseTool(){if(!kTool)return;const sec=$(kTool);kHome.p.insertBefore(sec,kHome.n);kTool=null;$('ktool').hidden=true}
+['input','change','click'].forEach(ev=>$('ktb').addEventListener(ev,()=>setTimeout(kToolPrev,30)));
+$('ktb').addEventListener('input',()=>{try{gen()}catch(e){}});$('ktb').addEventListener('change',()=>{try{gen()}catch(e){}});
+$('ktc').addEventListener('click',kCloseTool);$('ktool').addEventListener('click',e=>{if(e.target.id==='ktool')kCloseTool()});
+$('kins').addEventListener('click',()=>{const t=kToolTxt();if(!t){toast('Belum ada hasil untuk disisipkan');return}kCloseTool();kInsert(t,false);toast('Disisipkan di posisi kursor')});
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>kOpenTool(b.dataset.tool)));
+// ---- kelola singkatan & template ----
+function kRenderMg(){$('ksl').innerHTML=KSN.map((x,i)=>`<div class="ksr" data-i="${i}"><input class="ksk" value="${esc(x.k)}" aria-label="Kode"><div><input class="ksn" value="${esc(x.n)}" aria-label="Nama" style="margin-bottom:4px"><textarea class="kst" aria-label="Isi">${esc(x.t)}</textarea></div><button type="button" class="lnk ksd">Hapus</button></div>`).join('')}
+$('kman').addEventListener('click',()=>{kRenderMg();$('kmg').hidden=false});
+$('kmgc').addEventListener('click',()=>{$('kmg').hidden=true});$('kmg').addEventListener('click',e=>{if(e.target.id==='kmg')$('kmg').hidden=true});
+$('ksl').addEventListener('input',e=>{const r=e.target.closest('.ksr');if(!r)return;const x=KSN[+r.dataset.i];x.k=r.querySelector('.ksk').value.replace(/[^a-z0-9]/gi,'').toLowerCase();x.n=r.querySelector('.ksn').value;x.t=r.querySelector('.kst').value;kSet(KM.sk,KSN);kRenderSn()});
+$('ksl').addEventListener('click',e=>{const b=e.target.closest('.ksd');if(!b)return;KSN.splice(+b.closest('.ksr').dataset.i,1);kSet(KM.sk,KSN);kRenderMg();kRenderSn()});
+$('ksadd').addEventListener('click',()=>{KSN.push({k:'baru'+(KSN.length+1),n:'Singkatan baru',t:'…'});kSet(KM.sk,KSN);kRenderMg();kRenderSn()});
+$('ktsave').addEventListener('click',()=>{const nm='Template '+(KTPL.length+1);KTPL.push({n:nm,t:KT().value});kSet(KM.tk,KTPL);kRenderTpl();$('ktpl').value=KTPL.length-1;kSet('edsoap.ktsel',KTPL.length-1);toast('Template disimpan sebagai “'+nm+'” — ganti namanya di bawah bila perlu');kRenderTplNames()});
+$('ktover').addEventListener('click',()=>{const i=+$('ktpl').value;if(!KTPL[i])return;KTPL[i].t=KT().value;kSet(KM.tk,KTPL);toast('Template “'+KTPL[i].n+'” diperbarui')});
+$('ktdel').addEventListener('click',()=>{const i=+$('ktpl').value;if(KTPL.length<2){toast('Minimal satu template');return}KTPL.splice(i,1);kSet(KM.tk,KTPL);kSet('edsoap.ktsel',0);kRenderTpl();kRenderTplNames();toast('Template dihapus')});
+$('ktrst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi — template & singkatan Anda akan diganti bawaan';return}delete b.dataset.arm;b.textContent='Kembalikan template & singkatan bawaan';KTPL=KTPL0.map(x=>({...x}));KSN=KSN0.map(x=>({...x}));kSet(KM.tk,KTPL);kSet(KM.sk,KSN);kRenderTpl();kRenderSn();kRenderMg();kRenderTplNames();toast('Bawaan dipulihkan')});
+function kRenderTplNames(){let box=$('ktn');if(!box){$('ktsave').parentElement.insertAdjacentHTML('afterend','<div id="ktn" style="margin-top:10px"></div>');box=$('ktn')}box.innerHTML=KTPL.map((x,i)=>`<label>Nama template ${i+1}<input class="ktnm" data-i="${i}" value="${esc(x.n)}"></label>`).join('')}
+document.addEventListener('input',e=>{if(e.target.classList&&e.target.classList.contains('ktnm')){KTPL[+e.target.dataset.i].n=e.target.value;kSet(KM.tk,KTPL);const s=$('ktpl').value;kRenderTpl();$('ktpl').value=s}});
+// ---- event utama ----
+$('kt').addEventListener('input',e=>{if(e.inputType!=='deleteContentBackward'&&e.inputType!=='deleteContentForward')kExpand();kChanged()});
+$('ksn').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.stopPropagation();kInsert(kFill(KSN[+b.dataset.i].t))},true);
+$('knext').addEventListener('click',kNext);
+$('kjam').addEventListener('click',()=>{const a=KT(),j=kNowJ();if(/Jam periksa\s*:/i.test(a.value)){a.value=a.value.replace(/(Jam periksa\s*:\s*)[^\n]*/i,'$1'+j);kChanged();toast('Jam periksa diperbarui: '+j)}else kInsert(j)});
+$('kttv').addEventListener('click',()=>kInsert(TTVA));
+$('ktpl').addEventListener('change',()=>kSet('edsoap.ktsel',+$('ktpl').value));
+$('knew').addEventListener('click',kNew);
+$('ksave').addEventListener('click',()=>kSave(false));
+async function kCopy(){const t=KT().value;try{await navigator.clipboard.writeText(t);const ph=(t.match(/…/g)||[]).length;toast(ph?`Tersalin — masih ada ${ph} isian kosong (…)`:kN?`Tersalin — ada ${kN} hal yang perlu diperiksa`:'Tersalin')}catch(e){KT().focus();KT().select();toast('Pilih semua lalu salin manual')}}
+$('kcopy').addEventListener('click',kCopy);
+$('kkeep').addEventListener('click',()=>{const m=kMeta();shareKeep(keepTitle(m),KT().value)});
+$('msk').addEventListener('click',()=>kMode(true));$('msl').addEventListener('click',()=>{kCloseTool();kMode(false)});
+// tombol header (Simpan / Pasien baru) mengikuti mode
+['save1','save2'].forEach(k=>$(k).addEventListener('click',e=>{if(document.body.classList.contains('km')){e.stopImmediatePropagation();kSave(false)}},true));
+$('reset').addEventListener('click',e=>{if(document.body.classList.contains('km')){e.stopImmediatePropagation();kNew()}},true);
+// init
+kRenderTpl();kRenderSn();
+{const d=kGet(KM.dk,null);if(d&&typeof d.text==='string'){KT().value=d.text;kSavedText=d.saved||'';if(kGet(KM.mk,'ketik')==='ketik'&&d.curId&&recs().some(x=>x.id===d.curId))curId=d.curId}}
+kMode(kGet(KM.mk,'ketik')==='ketik');
+/* ================= GAMBAR (lab, ro, foto klinis) — IndexedDB lokal ================= */
+let IDBc=null;
+const idb=()=>IDBc||(IDBc=new Promise((res,rej)=>{try{const q=indexedDB.open('edsoap',1);q.onupgradeneeded=()=>{const s=q.result.createObjectStore('img',{keyPath:'id'});s.createIndex('note','note')};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}));
+const ireq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const ist=async m=>(await idb()).transaction('img',m).objectStore('img');
+const imgAll=async note=>{try{return (await ireq((await ist('readonly')).index('note').getAll(note))).sort((a,b)=>a.t-b.t)}catch(e){return []}};
+const imgGet=async id=>ireq((await ist('readonly')).get(id));
+const imgPut=async r=>ireq((await ist('readwrite')).put(r));
+const imgDel=async id=>ireq((await ist('readwrite')).delete(id));
+const imgDelNote=async note=>{for(const r of await imgAll(note))await imgDel(r.id)};
+const imgRekey=async(a,b)=>{for(const r of await imgAll(a)){r.note=b;await imgPut(r)}};
+const imgCopy=async(a,b)=>{for(const r of await imgAll(a))await imgPut({...r,id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),note:b})};
+const imgKey=()=>curId||'draft';
+async function imgAfterSave(oldKey){if(oldKey===curId)return;if(oldKey==='draft')await imgRekey('draft',curId);else await imgCopy(oldKey,curId);imgRender()}
+async function shrink(file){let src;try{src=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){src=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=URL.createObjectURL(file)})}
+ const W=src.width,H=src.height,k=Math.min(1,1800/Math.max(W,H)),c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));return {blob,w:c.width,h:c.height}}
+let imgURLs=[],imgCat='Lab';
+const imgPref={Lab:'lab ',Rontgen:'ro ',EKG:'EKG ','Foto klinis':'foto klinis ',Lainnya:''};
+const imgName=(r,i)=>{const m=(document.body.classList.contains('km')?kMeta():metaOf()),d=new Date(r.t);return `${(m.name||'pasien').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_')}_${r.cat.replace(/\s+/g,'_')}${r.cap?'_'+r.cap.replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'_'):''}_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}${i!=null?'_'+(i+1):''}.jpg`};
+async function imgRender(){const L=await imgAll(imgKey());imgURLs.forEach(u=>URL.revokeObjectURL(u));imgURLs=[];
+ const html=L.map(r=>{const u=URL.createObjectURL(r.blob);imgURLs.push(u);return `<button type="button" class="imgt" data-id="${r.id}"><img src="${u}" alt="${esc(r.cat)}"><span>${esc(r.cat)}${r.cap?' · '+esc(r.cap):''}</span></button>`}).join('');
+ const sz=L.reduce((s,r)=>s+(r.blob?r.blob.size:0),0);
+ document.querySelectorAll('.imgw').forEach(w=>{w.querySelector('.imgg').innerHTML=html;w.querySelector('.imgi').textContent=L.length?`${L.length} gambar · ${sz<1048576?dc(Math.max(1,Math.round(sz/1024)))+' KB':dc(Math.round(sz/1048576*10)/10)+' MB'} · hanya tersimpan di perangkat ini${curId?'':' (catatan belum disimpan)'}`:'Lab, rontgen, EKG, atau foto klinis — dari kamera atau galeri. Hanya tersimpan di perangkat ini.';w.querySelector('.imgshall').hidden=!L.length})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-icat]');if(!b)return;e.stopPropagation();imgCat=b.dataset.icat;document.querySelectorAll('.imgpc').forEach(s=>s.value=imgCat);$('imgin').value='';$('imgin').click()},true);
+$('imgin').addEventListener('change',e=>imgAddFiles([...e.target.files],imgCat));
+async function imgAddFiles(fs,cat){fs=fs.filter(f=>f&&f.type&&f.type.startsWith('image/'));if(!fs.length)return;imgCat=cat||imgCat;toast('Memproses gambar…');
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(er){}
+ let n_=0;for(const f of fs){try{const s=await shrink(f);await imgPut({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),note:imgKey(),cat:imgCat,cap:'',t:Date.now(),blob:s.blob,w:s.w,h:s.h});n_++}catch(er){console.error(er)}}
+ await imgRender();toast(n_?`${n_} gambar ${imgCat} tersimpan${curId?'':' — jangan lupa Simpan catatannya'}`:'Gambar gagal dibaca')}
+const imgPasteCat=()=>{const s=[...document.querySelectorAll('.imgpc')].find(x=>x.offsetParent);return s?s.value:'Lab'};
+document.addEventListener('change',e=>{if(e.target.classList&&e.target.classList.contains('imgpc'))document.querySelectorAll('.imgpc').forEach(s=>s.value=e.target.value)});
+document.addEventListener('paste',e=>{const cd=e.clipboardData;if(!cd)return;const fs=[...(cd.files||[])].filter(f=>f.type.startsWith('image/'));if(!fs.length)[...(cd.items||[])].forEach(it=>{if(it.kind==='file'&&it.type.startsWith('image/')){const f=it.getAsFile();if(f)fs.push(f)}});if(!fs.length)return;
+ const t=e.target,typing=t&&(t.tagName==='TEXTAREA'||t.tagName==='INPUT'&&/^(text|search|number|)$/.test(t.type||''));if(typing&&cd.getData('text/plain'))return;
+ e.preventDefault();if(!$('imgv').hidden)$('imgv').hidden=true;imgAddFiles(fs,imgPasteCat())});
+document.addEventListener('dragover',e=>{if([...(e.dataTransfer&&e.dataTransfer.items||[])].some(i=>i.kind==='file')){e.preventDefault();document.querySelectorAll('.imgdz').forEach(z=>z.classList.add('over'))}});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.querySelectorAll('.imgdz').forEach(z=>z.classList.remove('over'))});
+document.addEventListener('drop',e=>{const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(f=>f.type.startsWith('image/'));document.querySelectorAll('.imgdz').forEach(z=>z.classList.remove('over'));if(!fs.length)return;e.preventDefault();imgAddFiles(fs,imgPasteCat())});
+let ivCur=null,ivURL=null;
+async function imgOpen(id){const r=await imgGet(id);if(!r)return;ivCur=r;if(ivURL)URL.revokeObjectURL(ivURL);ivURL=URL.createObjectURL(r.blob);$('ivimg').src=ivURL;$('ivcat').value=r.cat;$('ivcap').value=r.cap||'';$('ivt').textContent=r.cat;
+ $('ivinfo').textContent=`${r.w}×${r.h} px · ${dc(Math.round(r.blob.size/1024))} KB · ${fmtT(r.t)}`;$('ivins').hidden=!document.body.classList.contains('km');$('ivdel').textContent='Hapus';delete $('ivdel').dataset.arm;$('imgv').hidden=false;$('ivimg').parentElement.classList.remove('z');$('ivzoom').textContent='Perbesar'}
+document.addEventListener('click',e=>{const t=e.target.closest('.imgt');if(!t)return;e.stopPropagation();imgOpen(t.dataset.id)},true);
+const ivClose=()=>{$('imgv').hidden=true;ivCur=null};
+$('ivc').addEventListener('click',ivClose);$('imgv').addEventListener('click',e=>{if(e.target.id==='imgv')ivClose()});
+$('ivcat').addEventListener('change',async()=>{if(!ivCur)return;ivCur.cat=$('ivcat').value;$('ivt').textContent=ivCur.cat;await imgPut(ivCur);imgRender()});
+$('ivcap').addEventListener('input',async()=>{if(!ivCur)return;ivCur.cap=$('ivcap').value.trim();await imgPut(ivCur);clearTimeout(imgOpen.t);imgOpen.t=setTimeout(imgRender,400)});
+$('ivins').addEventListener('click',()=>{if(!ivCur)return;const c=ivCur.cap,t=ivCur.cat==='Foto klinis'?`Foto klinis${c?' '+c:''} -terlampir`:`-${imgPref[ivCur.cat]||''}${c||'…'} -terlampir`;ivClose();kInsert(t);toast('Keterangan disisipkan')});
+$('ivzoom').addEventListener('click',()=>{const b=$('ivimg').parentElement;b.classList.toggle('z');$('ivzoom').textContent=b.classList.contains('z')?'Muat layar':'Perbesar'});
+async function imgShare(list,text,title){const files=list.map((r,i)=>new File([r.blob],imgName(r,list.length>1?i:null),{type:'image/jpeg'}));
+ const data={files};if(text)data.text=text;if(title)data.title=title;
+ if(navigator.canShare&&navigator.canShare(data)){try{await navigator.share(data);return true}catch(e){if(e&&e.name==='AbortError')return true}}
+ if(text&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});return true}catch(e){if(e&&e.name==='AbortError')return true}}
+ return false}
+async function imgDownload(r){const nm=imgName(r);
+ if(DLC){try{await DLC.save({filename:nm,data:r.blob});toast('Gambar disimpan');return}catch(e){}}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Gambar diunduh')}catch(e){toast('Unduhan tidak tersedia di tampilan ini — pakai Bagikan atau aplikasi terpasang')}}
+$('ivsh').addEventListener('click',async()=>{if(!ivCur)return;if(!await imgShare([ivCur]))toast('Bagikan berkas tidak tersedia di sini — pakai Unduh')});
+$('ivdl').addEventListener('click',()=>{if(ivCur)imgDownload(ivCur)});
+$('ivdel').addEventListener('click',async e=>{const b=e.currentTarget;if(!ivCur)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi untuk hapus';return}await imgDel(ivCur.id);ivClose();imgRender();toast('Gambar dihapus')});
+document.addEventListener('click',async e=>{const b=e.target.closest('.imgshall');if(!b)return;e.stopPropagation();const L=await imgAll(imgKey());if(!L.length)return;if(!await imgShare(L))toast('Bagikan berkas tidak tersedia di sini — buka gambar lalu Unduh satu per satu')},true);
+// riwayat: tanda jumlah gambar
+const _renderHist=renderHist;renderHist=function(){_renderHist();document.querySelectorAll('#hl .hi').forEach(async d=>{const L=await imgAll(d.dataset.id);if(L.length){const p=d.querySelector('p');if(p&&!p.querySelector('.imgc'))p.insertAdjacentHTML('beforeend',` <b class="imgc">· 📎 ${L.length} gambar</b>`)}})};
+window.EDIMG={all:imgAll,cur:()=>curId};
+imgRender();
+
+
 /* ---------- PWA: service worker & tombol pasang ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 let instEv=null;
