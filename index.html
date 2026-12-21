@@ -83,6 +83,16 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .dznf{margin-top:8px;padding:10px;border:1.5px dashed var(--mut);border-radius:10px}
 .dznf .btn{flex:1}
 .dzfw{grid-column:1/-1}
+.rpsck{border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14px}
+.rpsck.ok{border:1.5px solid var(--line);color:var(--mut)}
+.rpsck.ok b{color:var(--ink)}
+.rpsck.bad{border:2px solid #b07800;background:color-mix(in srgb,#b07800 8%,transparent)}
+.rpsck.bad>b{color:#b07800;display:block}
+.rpsck>span{font-size:12px;color:var(--mut)}
+.rpsck ol{margin:6px 0 0;padding-left:20px;line-height:1.45}
+.rpsck li{margin:5px 0}
+.rpsck i{font-style:normal;font-weight:700}
+.rfx{color:var(--mut)}
 .chip.ask{box-shadow:inset 0 0 0 2px var(--acc)}
 .chip.ask[data-s="0"]::after{content:" ?";color:var(--acc);font-weight:800}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
@@ -339,6 +349,10 @@ h3{font-size:17px;margin:18px 0 8px}
 <label hidden>Pertinent negatif lain<input id="pnx"></label>
 <label>Pengobatan sebelum ke IGD<input id="pre"></label>
 </div>
+<h3>RPS ketik bebas <small style="font-weight:400;color:var(--mut)">opsional</small></h3>
+<p class="hint">Bila diisi, teks ini <b>menggantikan</b> narasi RPS otomatis. Ketuk tombol di bawah untuk mulai dari narasi otomatis lalu edit.</p>
+<textarea id="rpsx" rows="5" placeholder="Ketik RPS dengan kalimat Anda sendiri…"></textarea>
+<div class="hb" style="margin-top:6px"><button type="button" class="btn o" id="rpscp">Salin narasi otomatis ke sini</button><button type="button" class="btn o" id="rpsclr">Kosongkan (pakai otomatis)</button></div>
 </section>
 
 <section id="hx"><h2>Fundamental four</h2>
@@ -346,7 +360,7 @@ h3{font-size:17px;margin:18px 0 8px}
 <h3>Riwayat penyakit dahulu</h3>
 <div class="chips" id="pmh"></div>
 <div class="g2">
-<label>RPD lain / operasi / rawat inap<input id="pmho"></label>
+<label style="grid-column:1/-1">RPD ketik bebas <small style="font-weight:400;color:var(--mut)">— tampil di baris berikutnya; bila tidak ada chip dipilih, menjadi isi RPD</small><textarea id="pmho" rows="2" placeholder="mis. TB sedang dalam pengobatan OAT bulan ke-3"></textarea></label>
 <label>Riwayat pengobatan<input id="med"></label>
 <label>Riwayat alergi<input id="alg" placeholder="Kosong = disangkal"></label>
 <label>HPHT / kehamilan<input id="lmp"></label>
@@ -593,6 +607,7 @@ td.k{font-weight:700}
 <section style="border-top-color:var(--acc)"><h2>Catatan SOAP <span class="hb"><button type="button" class="btn o" id="keep1">Bagikan ke Keep</button><button type="button" class="btn o" id="saveas">Simpan sebagai baru</button><button type="button" class="btn r" id="copy1">Salin</button></span></h2>
 <p class="hint" id="keephint" hidden>Menu bagikan tidak tersedia di tampilan ini. SOAP sudah disalin — buka <a href="https://keep.google.com/" target="_blank" rel="noopener">Google Keep</a>, buat catatan baru, lalu tempel. Di aplikasi yang sudah dipasang, tombol ini langsung membuka menu bagikan.</p>
 <div id="cons" class="cons" hidden></div>
+<div id="rpsck" class="rpsck" hidden></div>
 <textarea id="soap" readonly></textarea>
 <div class="imgw"><div class="imgbar"><button type="button" class="btn o kb" data-icat="Lab">+ Lab</button><button type="button" class="btn o kb" data-icat="Rontgen">+ Ro</button><button type="button" class="btn o kb" data-icat="Foto klinis">+ Foto klinis</button><button type="button" class="btn o kb" data-icat="EKG">+ EKG</button><button type="button" class="btn o kb imgshall">Bagikan semua foto</button></div><div class="imgdz" tabindex="0"><b>Ctrl+V</b> untuk menempel screenshot, atau seret berkas gambar ke sini · tempel sebagai <select class="imgpc" aria-label="Jenis gambar yang ditempel"><option>Lab</option><option>Rontgen</option><option>Foto klinis</option><option>EKG</option><option>Lainnya</option></select></div><div class="imgg"></div><p class="hint imgi"></p></div>
 
@@ -893,6 +908,43 @@ function consCheck(L,pmh,r,sym){
 }
 
 const skCtx=(r,sym,pmh)=>({age:n('age'),sex:v('sex'),wt:n('wt'),rbg:n('rbg'),dbp:n('dbp'),r,sy:sym,pm:pmh,ex:{neck:picked('c-neck'),lung:picked('c-lung'),cor:picked('c-heart'),ext:picked('c-ext'),neu:picked('c-neu')}});
+/* ===== Pemeriksa kalimat RPS (lokal, berbasis aturan) ===== */
+const RPS_DUR={menit:1/60,mnt:1/60,jam:1,hari:24,minggu:168,bulan:720,bln:720,tahun:8760,th:8760,thn:8760};
+function rpsDur(s){const m=s.match(/(\d+(?:[.,]\d+)?)\s*(menit|mnt|jam|hari|minggu|bulan|bln|tahun|thn|th)\b/i);return m?+m[1].replace(',','.')*RPS_DUR[m[2].toLowerCase()]:null}
+function rpsCheck(t,o){o=o||{};const F=[];t=(t||'').replace(/\s+/g,' ').trim();if(!t||t==='-')return F;
+ const S=t.match(/[^.!?]+(?:[.!?]+|$)/g).map(s=>s.trim()).filter(Boolean);const q=s=>s.length>90?s.slice(0,87)+'…':s;
+ const add=(i,msg,fix)=>F.push({i,q:i?q(S[i-1]):'',msg,fix});
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+ if(o.cc&&S[0]&&!norm(S[0]).includes(norm(o.cc).split(' ')[0]))add(1,'Kalimat pertama belum memuat keluhan utama.','Awali RPS dengan keluhan utama beserta onsetnya, mis. “Pasien datang dengan keluhan '+o.cc.toLowerCase()+' sejak … SMRS.”');
+ const seen={};
+ S.forEach((s,k)=>{const i=k+1,w=s.split(/\s+/).length,n=norm(s);
+  if(/onset belum diisi|…|belum lengkap/i.test(s))add(i,'Ada bagian yang belum diisi.','Lengkapi onset/isian yang kosong sebelum disalin.');
+  if(w>38)add(i,`Kalimat terlalu panjang (${w} kata) sehingga sulit diikuti.`,'Pecah menjadi 2–3 kalimat: keluhan utama & onset, lalu sifat keluhan, lalu gejala penyerta.');
+  const dw=s.match(/\b([A-Za-z]{2,})\s+\1\b/i);if(dw)add(i,`Kata ganda “${dw[0]}”.`,`Hapus salah satu “${dw[1]}”.`);
+  if(/,\s*,|\.\s*\.|\s+[,.]|,\s*\.|\(\s*\)/.test(s))add(i,'Tanda baca ganda/salah letak.','Rapikan koma dan titik (tidak ada spasi sebelum tanda baca, tidak ada tanda baca ganda).');
+  if(/^[a-z]/.test(s))add(i,'Kalimat diawali huruf kecil.','Awali kalimat dengan huruf kapital.');
+  if(/^(dan|tetapi|namun|serta|yang)\b/i.test(s))add(i,`Kalimat diawali “${s.split(' ')[0]}” sehingga terputus dari kalimat sebelumnya.`,'Gabungkan dengan kalimat sebelumnya atau ganti dengan subjek, mis. “Pasien juga …”.');
+  if(n.length>12){if(seen[n])add(i,`Kalimat ini mengulang kalimat ${seen[n]}.`,'Hapus salah satu.');else seen[n]=i}
+  const sj=(s.match(/\bsejak\b/gi)||[]).length;if(sj>2)add(i,`Kata “sejak” muncul ${sj}× dalam satu kalimat — urutan waktu jadi rancu.`,'Pisahkan tiap gejala dengan onsetnya ke kalimat sendiri.');
+  const on=s.match(/sejak\s*±?\s*(\d+(?:[.,]\d+)?\s*(?:menit|mnt|jam|hari|minggu|bulan|bln|tahun|thn|th))/i),mb=s.match(/memberat\s*(?:sejak\s*)?±?\s*(\d+(?:[.,]\d+)?\s*(?:menit|mnt|jam|hari|minggu|bulan|bln|tahun|thn|th))/i);
+  if(on&&mb){const a=rpsDur(on[1]),b=rpsDur(mb[1]);if(a!=null&&b!=null&&b>a)add(i,`Kronologi terbalik: keluhan muncul sejak ${on[1]}, tetapi memberat sejak ${mb[1]} (lebih lama dari onsetnya).`,'Periksa lagi onset dan waktu memberat — waktu memberat harus lebih pendek/lebih baru daripada onset.')}
+ });
+ // positif vs disangkal
+ const negI={};S.forEach((s,k)=>{let part=null;const a=s.match(/(?:menyangkal|tidak ada|tidak dikeluhkan)\s*:?\s*(.*)$/i),b=s.match(/^(.*?)\s*\bdisangkal\b/i);
+  if(a)part=a[1];else if(b)part=b[1];if(part==null)return;
+  part.replace(/\b(seperti|keluhan|riwayat|pasien)\b/gi,' ').split(/,|;|\bdan\b|\batau\b|\//).map(x=>norm(x)).filter(x=>x.length>2).forEach(x=>{if(!negI[x])negI[x]=k+1})});
+ const posList=[...(o.pos||[])].map(norm);
+ Object.entries(negI).forEach(([x,ni])=>{let pi=0;S.forEach((s,k)=>{if(pi||k+1===ni)return;const n=norm(s);if(/menyangkal|disangkal|tidak ada|tidak dikeluhkan/i.test(s))return;if(new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(n))pi=k+1});
+  if(!pi&&posList.includes(x))pi=-1;if(pi)add(pi>0?pi:ni,`“${x}” ${pi>0?`disebut ada di kalimat ${pi}`:'dipilih sebagai gejala (+)'} tetapi disangkal di kalimat ${ni}.`,'Pilih salah satu: ada atau disangkal. Untuk chip gejala, ketuk sekali lagi sampai statusnya sesuai.')});
+ const jm=(t.match(/pasien juga mengeluhkan/gi)||[]).length;if(jm>1)add(0,`Frasa “Pasien juga mengeluhkan” muncul ${jm}×.`,'Gabungkan gejala penyerta dalam satu kalimat.');
+ if(/\bSMRS\b/.test(t)&&/\b(yang lalu|yll)\b/i.test(t))add(0,'Penanda waktu bercampur (“SMRS” dan “yang lalu”).','Pakai satu acuan waktu secara konsisten, mis. semuanya “… SMRS”.');
+ return F}
+function rpsRender(box,F){if(!box)return;box.hidden=false;
+ box.className='rpsck '+(F.length?'bad':'ok');
+ const html=F.length?`<b>✎ Cek kalimat RPS (${F.length})</b><span>Tidak ikut tersalin.</span><ol>${F.map(f=>`<li>${f.i?`<i>Kalimat ${f.i}:</i> “${esc(f.q)}”<br>`:''}${esc(f.msg)}<br><span class="rfx">Saran: ${esc(f.fix)}</span></li>`).join('')}</ol>${$('rpsx')&&v('rpsx').trim()?'<button type="button" class="btn o" id="rpsfix" style="margin-top:6px">Rapikan tanda baca, huruf kapital & kata ganda otomatis</button>':''}`:'<b>✓ RPS runtut</b> — tidak ditemukan kalimat rancu.';if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}}
+function rpsTidy(t){return t.replace(/\b([A-Za-z]{2,})\s+\1\b/gi,'$1').replace(/\s+([,.])/g,'$1').replace(/,\s*,+/g,',').replace(/\.\s*\.+/g,'.').replace(/,\s*\./g,'.').replace(/\(\s*\)/g,'').replace(/(^|[.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/[ \t]{2,}/g,' ').trim()}
+document.addEventListener('click',e=>{if(e.target.id==='rpsfix'){$('rpsx').value=rpsTidy($('rpsx').value);gen();toast('RPS dirapikan')}});
+
 function skRun(ctx){
   const out=[];
   SKC.forEach(c=>{const au=[];
@@ -1829,7 +1881,7 @@ function gen(){
     const ex=[QK(s)&&o.q&&`dirasakan ${o.q}`,QK(s)&&o.n,o.ag&&`memberat dengan ${o.ag}`,o.rl&&`membaik dengan ${o.rl}`].filter(Boolean).map(t=>', '+t).join('');
     return low1(s)+on+det+(o.w?`, memberat ${o.w}`:'')+ex});
   const symX=sym.p.map(s=>(symOn[s]||{}).x).filter(Boolean).map(t=>cap(t).replace(/\.?$/,'.'));
-  if(symTxt.length)Sx.push(`Pasien juga mengeluhkan ${symTxt.length<3&&!symTxt.some(t=>t.includes(','))?symTxt.join(' dan '):symTxt.slice(0,-1).join('; ')+'; dan '+symTxt[symTxt.length-1]}.`);
+  if(symTxt.length){const cm=!symTxt.some(t=>t.includes(','));Sx.push(`Pasien juga mengeluhkan ${symTxt.length<2?symTxt[0]:symTxt.length===2&&cm?symTxt.join(' dan '):cm?symTxt.slice(0,-1).join(', ')+', dan '+symTxt[symTxt.length-1]:symTxt.slice(0,-1).join('; ')+'; dan '+symTxt[symTxt.length-1]}.`)}
   if(!ccFeb&&sym.p.includes('Demam'))Sx.push(...febS);
   Sx.push(...symX);
   if(isDia&&!ccDia&&!sym.p.includes('BAB cair')&&diaD)Sx.push(`BAB cair ${diaD}.`);
@@ -1858,10 +1910,19 @@ function gen(){
   else{const bk=[v('bkt')&&`pukul ${hm_('bkt')}`,v('bkj')&&`dengan jumlah ${v('bkj')}`,v('bkw')&&`berwarna ${v('bkw')}`].filter(Boolean);if(bk.length)Sx.push(`BAK terakhir ${bk.join(', ')}.`)}
   if(cc)L.push('');
   L.push('Riwayat penyakit sekarang:');
-  L.push(Sx.length?Sx.join(' '):'-');
+  const rpsAuto=Sx.length?Sx.join(' '):'-',rpsFree=v('rpsx').trim();window.__rpsAuto=rpsAuto;
+  L.push(rpsFree||rpsAuto);
+  try{rpsRender($('rpsck'),rpsCheck(rpsFree||rpsAuto,{cc:rpsFree?'':(cc||''),pos:[...sym.p,cc].filter(Boolean)}))}catch(er){console.error(er)}
   L.push('');
-  const rpd=[pmh.p.length&&lc(pmh.p).map(x=>x+' (+)').join(', '),pmh.n.length&&lc(pmh.n).join(', ')+' disangkal',v('pmho')].filter(Boolean);
-  L.push('Riwayat penyakit dahulu: '+(rpd.join('; ')||'disangkal'));
+  {const kid=n('age')!=null&&n('age')<18,NM={'Diabetes melitus':kid?'DM':'DM tipe 2','Penyakit hati':'hati','Gagal jantung':'jantung','PGK':'ginjal kronik','Keluhan serupa':'keluhan serupa','Trauma sebelumnya':'trauma','Operasi sebelumnya':'operasi'},ORG=['Gagal jantung','Penyakit hati','PGK'];
+   const nm=x=>NM[x]||(/^[A-Z]{2,}/.test(x)?x:x.toLowerCase());
+   const pos=pmh.p.map(x=>`riwayat ${ORG.includes(x)?'penyakit ':''}${nm(x)} (+)`);
+   const gA=pmh.n.filter(x=>!ORG.includes(x)).map(nm),gB=pmh.n.filter(x=>ORG.includes(x)).map(nm);
+   const parts=[...pos,gA.length&&`riwayat ${gA.join('/')} disangkal`,gB.length&&`riwayat penyakit ${gB.join('/')} disangkal`].filter(Boolean);
+   const fr=v('pmho').split('\n').map(x=>x.trim()).filter(Boolean);
+   if(parts.length){L.push('RPD: '+parts.join(', '));fr.forEach(x=>L.push(x))}
+   else if(fr.length){L.push('RPD: '+fr[0]);fr.slice(1).forEach(x=>L.push(x))}
+   else L.push('RPD: disangkal')}
   L.push('Riwayat pengobatan: '+(v('med')||'disangkal'));
   L.push('Riwayat alergi: '+(v('alg')||'disangkal'));
   if(v('lmp'))L.push('HPHT / kehamilan: '+v('lmp'));
@@ -1964,6 +2025,8 @@ document.addEventListener('click',e=>{
   const s=+c.dataset.s;c.dataset.s=(c.classList.contains('tri')||c.classList.contains('r9'))?(s+1)%3:(s?0:1);gen();
 });
 $('f').addEventListener('input',gen);
+$('rpscp').addEventListener('click',()=>{const a=window.__rpsAuto||'';$('rpsx').value=a==='-'?'':a;gen();$('rpsx').focus();toast('Narasi otomatis disalin — silakan edit')});
+$('rpsclr').addEventListener('click',()=>{$('rpsx').value='';gen();toast('Kembali memakai narasi otomatis')});
 $('f').addEventListener('change',gen);
 
 $('allok').addEventListener('click',()=>{PE.forEach(p=>{$('sk-'+p.k).checked=false;$('n-'+p.k).value='';$('ok-'+p.k).value=p.ok;$('c-'+p.k).querySelectorAll('.chip').forEach(b=>b.dataset.s=0)});document.querySelectorAll('#ntr .chip,#rtr .chip').forEach(b=>b.dataset.s=0);$('hepj').value='';$('lsch').value='';gen()});
@@ -2325,6 +2388,8 @@ function kCheck(t,P){const W=[],tl=t.toLowerCase(),L=t.split('\n');
  const ku=(L.find(l=>/^\s*KU\s*:/i.test(l))||'').toLowerCase(),bad=[P.sbp!=null&&P.sbp<90&&`TD ${P.sbp}/${P.dbp}`,P.sp!=null&&P.sp<90&&`SpO2 ${P.sp}%`,P.hr!=null&&P.age!=null&&P.age>=12&&P.hr>130&&`nadi ${P.hr}`,P.gE!=null&&(P.gE+(P.gV||0)+(P.gM||0))<13&&'GCS < 13'].filter(Boolean);
  if(bad.length&&/tenang|sakit ringan|baik/.test(ku))W.push(`KU “${ku.replace(/^\s*ku\s*:\s*/,'').split(',')[0]}” tidak sesuai dengan ${bad.join(', ')}.`);
  if(/compos mentis/.test(ku)&&P.gE!=null&&(P.gE+(P.gV||0)+(P.gM||0))<14)W.push('Kesadaran tertulis compos mentis, tetapi GCS < 14.');
+  {const i=L.findIndex(l=>/^\s*RPS\s*:/i.test(l));if(i>=0){const b=[L[i].replace(/^\s*RPS\s*:\s*/i,'')];for(let j=i+1;j<L.length&&!/^\s*(RPD|RPK|R\.?\s*peng|R\.?\s*alergi|O\s*[\/:])/i.test(L[j]);j++)b.push(L[j]);
+   try{rpsCheck(b.join(' ').replace(/…/g,''),{}).forEach(f=>W.push(`RPS${f.i?' kalimat '+f.i:''}: ${f.msg}${f.q?' (“'+f.q+'”)':''} Saran: ${f.fix}`))}catch(e){}}}
  kDoseCheck(t,P,W);
  if(/\bdx\s*:\s*(…|$)/im.test(t))W.push('Diagnosis belum diisi.');
  return W}
