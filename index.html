@@ -194,7 +194,7 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 <div id="qfab" class="fab" aria-hidden="true"><button type="button" class="btn r" id="fabnew">+ Pasien baru</button><button type="button" class="btn o" id="fabhist">Riwayat</button><button type="button" class="btn o fabtop" id="fabtop" aria-label="Kembali ke atas">↑</button></div>
 <div id="sug" class="sug" hidden role="listbox" aria-label="Saran lanjutan"></div>
 <div id="hist" class="ov" hidden role="dialog" aria-modal="true" aria-label="Riwayat SOAP"><div class="ovb">
-<div class="ovh"><h2 style="margin:0">Riwayat SOAP</h2><button type="button" class="btn o" id="hclose">Tutup</button></div>
+<div class="ovh"><h2 style="margin:0">Riwayat SOAP</h2><div class="hb"><button type="button" class="btn o" id="hsync" hidden>⇅ Sinkron</button><button type="button" class="btn o" id="hclose">Tutup</button></div></div><p class="hint" id="hsyst" hidden style="margin:4px 0 0"></p>
 <input id="hq" placeholder="Cari nama, bed, keluhan, atau diagnosis" aria-label="Cari riwayat">
 <div id="hl"></div>
 <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Pembelajaran kebiasaan menulis</summary>
@@ -203,9 +203,28 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 <p class="hint" id="lrninfo"></p>
 <button type="button" class="btn o" id="lrnrst">Mulai belajar dari nol</button>
 </details>
+<details id="syd" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Sinkronisasi HP ↔ komputer</summary>
+<div id="syoff">
+<p class="hint">Riwayat SOAP, gambar lampiran, kebiasaan menulis, obat dewasa, sediaan, tindakan, template, dan snippet disinkronkan lewat repositori GitHub <b>privat</b> milik Anda. Data dienkripsi di perangkat ini dengan kata sandi sinkron sebelum dikirim, jadi GitHub hanya menyimpan data acak.</p>
+<ol class="hint" style="padding-left:18px;margin:6px 0">
+<li>Di github.com buat repositori baru, misalnya <b>soap-data</b>, pilih <b>Private</b>.</li>
+<li>Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Repository access: <b>Only select repositories</b> → soap-data. Permissions → Repository → <b>Contents: Read and write</b>. Salin tokennya.</li>
+<li>Di setiap perangkat (HP dan komputer): isi kolom di bawah dengan repo, token, dan <b>kata sandi sinkron yang sama</b>, lalu Hubungkan.</li></ol>
+<label>Repositori (pemilik/nama)<input id="syrepo" placeholder="bruceedbert10/soap-data" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+<label>Token GitHub<input id="sytok" type="password" autocomplete="off" spellcheck="false"></label>
+<label>Kata sandi sinkron (sama di semua perangkat, min. 8 karakter)<input id="sypass" type="password" autocomplete="new-password"></label>
+<button type="button" class="btn" id="syconn" style="margin-top:8px">Hubungkan &amp; sinkronkan</button>
+<p class="hint">Kata sandi sinkron tidak bisa dipulihkan. Bila lupa, data di GitHub tidak bisa dibuka — buat repo baru dan hubungkan ulang.</p>
+</div>
+<div id="syon" hidden>
+<p class="hint">Terhubung ke <b id="syname"></b>. Sinkron berjalan otomatis saat aplikasi dibuka, setelah Simpan atau hapus, saat aplikasi ditinggalkan/dibuka lagi, dan saat kembali online. Bila catatan yang sama diubah di dua perangkat, versi yang terakhir disimpan yang dipakai.</p>
+<div class="hb"><button type="button" class="btn" id="sygo">⇅ Sinkronkan sekarang</button><button type="button" class="btn o" id="syoffb">Putuskan</button></div>
+</div>
+<p class="hint" id="systat" style="margin-top:8px"></p>
+</details>
 <details style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Cadangan &amp; pindah perangkat</summary>
-<p class="hint">Riwayat hanya tersimpan di browser ini, di perangkat ini. Salin cadangan lalu tempel di perangkat/browser lain untuk memindahkannya.</p>
-<div class="hb"><button type="button" class="btn o" id="hexp">Salin cadangan</button><button type="button" class="btn o" id="hfile">Simpan / kirim berkas cadangan</button><label class="btn o" style="display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)">Buka berkas cadangan<input type="file" id="hfin" accept=".txt,.json,text/plain,application/json" hidden></label><button type="button" class="btn o" id="hdelall">Hapus semua riwayat</button></div>
+<p class="hint">Tanpa cloud: <b>Kirim berkas sinkron</b> membuat satu berkas berisi riwayat, gambar, kebiasaan, obat, sediaan, tindakan, dan template — kirim lewat Nearby Share/WhatsApp/Drive, lalu di perangkat lain buka lewat <b>Buka berkas cadangan</b>; isinya digabung, tidak menimpa. “Salin cadangan” (teks) tidak memuat gambar.</p>
+<div class="hb"><button type="button" class="btn o" id="hexp">Salin cadangan</button><button type="button" class="btn o" id="hfile">Kirim berkas sinkron (termasuk gambar)</button><label class="btn o" style="display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)">Buka berkas cadangan<input type="file" id="hfin" accept=".txt,.json,text/plain,application/json" hidden></label><button type="button" class="btn o" id="hdelall">Hapus semua riwayat</button></div>
 <label style="margin-top:10px">Tempel cadangan<textarea id="himp" rows="3"></textarea></label>
 <button type="button" class="btn o" id="himpb" style="margin-top:8px">Pulihkan dari cadangan</button>
 <p class="hint" id="bkinfo" style="margin-top:8px">Cadangan dipadatkan (diawali <b>EDSOAP1:</b>). Bila lewat Google Keep atau chat, pastikan teksnya tidak terpotong — untuk riwayat yang banyak, lebih aman memakai berkas cadangan.</p>
@@ -2245,7 +2264,7 @@ function saveRec(asNew){
   if(r)Object.assign(r,{state:S,soap,meta,updated:now});
   else{curId='r'+now.toString(36)+Math.random().toString(36).slice(2,6);all.unshift({id:curId,created:now,updated:now,state:S,soap,meta})}
   all.sort((a,b)=>b.updated-a.updated);
-  if(store.set(SK,all)){dirty=false;saveDraft(true);setCur();imgAfterSave(ok_);toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}
+  if(store.set(SK,all)){dirty=false;saveDraft(true);setCur();imgAfterSave(ok_);syAuto();toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}
   else toast('Gagal menyimpan — penyimpanan browser penuh atau tidak tersedia');
 }
 function saveDraft(now){clearTimeout(dt);const f=()=>store.set(DK,{curId,dirty,state:snap()});if(now)f();else dt=setTimeout(f,500)}
@@ -2265,7 +2284,7 @@ $('hl').addEventListener('click',e=>{
   else if(b.classList.contains('hkp')){const r=recs().find(x=>x.id===id);if(r)shareKeep(keepTitle(r.meta,r.updated),r.soap,id)}
   else if(b.classList.contains('hcp')){const r=recs().find(x=>x.id===id);if(r)navigator.clipboard.writeText(r.soap).then(()=>toast('SOAP tersalin'),()=>toast('Gagal menyalin'))}
   else if(b.classList.contains('hdl')){if(armedH.del!==id){armedH.del=id;b.textContent='Ketuk lagi untuk hapus';return}
-    armedH={};store.set(SK,recs().filter(x=>x.id!==id));imgDelNote(id);if(id===curId){curId=null;dirty=true;setCur()}renderHist();toast('Riwayat dihapus')}
+    armedH={};store.set(SK,recs().filter(x=>x.id!==id));imgDelNote(id);if(id===curId){curId=null;dirty=true;setCur()}renderHist();syAuto();toast('Riwayat dihapus')}
 });
 $('hq').addEventListener('input',renderHist);
 $('hopen').addEventListener('click',()=>{armedH={};renderHist();$('hist').hidden=false;$('hq').focus()});
@@ -2285,7 +2304,9 @@ async function shareKeep(title,text,nid){
 }
 $('keep1').addEventListener('click',()=>shareKeep(keepTitle(metaOf()),$('soap').value));
 const B64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function packBk(){const t=JSON.stringify({app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD});
+async function packBk(full){const o={app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}};
+  if(full)o.img=await Promise.all((await imgEvery()).map(async x=>{const{blob,...m}=x;return {...m,type:blob.type,data:B64(new Uint8Array(await blob.arrayBuffer()))}}));
+  const t=JSON.stringify(o);
   if(!('CompressionStream' in window))return t;
   const buf=new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
   return 'EDSOAP1:'+B64(buf)}
@@ -2302,18 +2323,20 @@ function importBk(d,len){
   if(d&&Array.isArray(d.ksnip)){d.ksnip.forEach(x=>{if(x&&x.k&&!KSN.some(y=>y.k===x.k))KSN.push(x)});kSet(KM.sk,KSN);kRenderSn()}
   if(d&&Array.isArray(d.drug)){d.drug.forEach(x=>{if(x&&x.n&&!DALL().some(y=>dNorm(y[0])===dNorm(x.n)))UD.push(x)});udSave();drqRender()}
   if(d&&Array.isArray(d.plan)){d.plan.forEach(t=>{if(typeof t==='string'&&!UP.includes(t))UP.push(t)});upSave();planRender()}
+  if(d&&d.learn)lMerge(d.learn);
+  if(d&&Array.isArray(d.img)&&d.img.length)imgImport(d.img);
   const inc=Array.isArray(d)?d:d&&d.records;if(!Array.isArray(inc)){toast('Isi cadangan tidak dikenali');return}
   const all=recs();let n_=0;inc.forEach(r=>{if(!r||!r.id||!r.state)return;const ex=all.find(x=>x.id===r.id);if(!ex){all.push(r);n_++}else if((r.updated||0)>(ex.updated||0)){Object.assign(ex,r);n_++}});
   all.sort((a,b)=>b.updated-a.updated);
   if(!store.set(SK,all)){toast('Gagal menyimpan — penyimpanan browser penuh atau tidak tersedia');return}
-  $('himp').value='';renderHist();setCur();toast(`${n_} SOAP dipulihkan${inc.length-n_?` (${inc.length-n_} sudah ada)`:''}`)}
+  $('himp').value='';renderHist();setCur();syAuto();toast(`${n_} SOAP dipulihkan${inc.length-n_?` (${inc.length-n_} sudah ada)`:''}`)}
 const bkErr=(e,len)=>{const M={kosong:'Tidak ada teks cadangan yang dikenali. Tempel seluruh teks yang diawali EDSOAP1: atau {',rusak:'Teks cadangan rusak (ada karakter yang berubah). Salin ulang langsung dari perangkat asal.',terpotong:`Cadangan tidak lengkap / terpotong (${len} karakter). Biasanya karena aplikasi perantara (Google Keep, chat) membatasi panjang teks — pakai "Simpan / kirim berkas cadangan".`,lama:'Browser ini terlalu lama untuk membuka cadangan padat. Perbarui Chrome/Safari/Edge.'};
   $('bkinfo').textContent=M[e]||'Cadangan tidak valid.';toast('Cadangan tidak bisa dibuka — lihat keterangan')};
 $('hexp').addEventListener('click',async()=>{const t=await packBk(),n=recs().length;
   try{await navigator.clipboard.writeText(t);$('bkinfo').textContent=`Cadangan ${n} SOAP tersalin (${t.length.toLocaleString('id-ID')} karakter). Tempel utuh di perangkat lain.`;toast(`Cadangan ${n} SOAP tersalin`)}
   catch(e){$('himp').value=t;$('himp').select();$('bkinfo').textContent=`Salin otomatis tidak diizinkan di sini — teks cadangan (${t.length.toLocaleString('id-ID')} karakter) sudah dipilih di kotak, salin manual.`;toast('Salin manual teks di kotak')}});
 let DLC=null;try{if(window.claude&&typeof window.claude.use==='function')window.claude.use('downloads').then(x=>{DLC=x}).catch(()=>{})}catch(e){}
-$('hfile').addEventListener('click',async()=>{const t=await packBk(),d=new Date(),nm=`cadangan-soap-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.txt`;
+$('hfile').addEventListener('click',async()=>{$('bkinfo').textContent='Menyiapkan berkas sinkron…';const t=await packBk(true),d=new Date(),nm=`sinkron-soap-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.txt`;
   if(DLC){try{await DLC.save({filename:nm,data:t});$('bkinfo').textContent=`Berkas ${nm} disimpan. Di perangkat lain: Riwayat → Buka berkas cadangan.`}catch(e){$('bkinfo').textContent='Penyimpanan berkas dibatalkan atau ditolak. Coba lagi, atau pakai Salin cadangan.'}return}
   const f=new File([t],nm,{type:'text/plain'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Cadangan SOAP'});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -2321,7 +2344,126 @@ $('hfile').addEventListener('click',async()=>{const t=await packBk(),d=new Date(
   catch(e){$('bkinfo').textContent='Berkas tidak bisa disimpan di tampilan ini (mis. di dalam app Claude). Pakai aplikasi terpasang / versi offline, atau Salin cadangan.'}});
 $('hfin').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text();e.target.value='';try{importBk(await unpackBk(t),t.length)}catch(er){bkErr(er,t.length)}});
 $('himpb').addEventListener('click',async()=>{const t=$('himp').value;try{importBk(await unpackBk(t),t.length)}catch(er){bkErr(er,t.length)}});
-$('hdelall').addEventListener('click',e=>{const b=e.currentTarget;if(!armedH.all){armedH.all=1;b.textContent='Ketuk lagi untuk hapus SEMUA';return}armedH={};b.textContent='Hapus semua riwayat';store.set(SK,[]);(async()=>{try{const all=await ireq((await ist('readonly')).getAll());for(const r of all)if(r.note!=='draft')await imgDel(r.id)}catch(e){}})();curId=null;dirty=true;setCur();renderHist();toast('Semua riwayat dihapus')});
+// ===== Sinkronisasi HP ↔ komputer (GitHub privat, terenkripsi) =====
+const SYK='edsoap.sync.v1',SYB='edsoap.syncbase.v1';
+let SY=store.get(SYK)||null,SYKc=null,syBusy=false,syArm=false,syT=null,syLastTry=0;
+const te_=new TextEncoder(),td_=new TextDecoder();
+const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const gz=async(u,d)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(d?new DecompressionStream('gzip'):new CompressionStream('gzip'))).arrayBuffer());
+async function syDerive(pass,salt){const b=await crypto.subtle.importKey('raw',te_.encode(pass),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:310000},b,256))}
+const syImp=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+const syK=async()=>SYKc||(SYKc=await syImp(b64u(SY.key)));
+async function enc(u,k){k=k||await syK();const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,u)),o=new Uint8Array(16+c.length);o.set(te_.encode('EDS1'));o.set(iv,4);o.set(c,16);return o}
+async function dec(u,k){k=k||await syK();if(td_.decode(u.subarray(0,4))!=='EDS1')throw {dec:1};try{return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(4,16)},k,u.subarray(16)))}catch(e){throw {dec:1}}}
+async function gh(cfg,path,o={}){let r;
+  try{r=await fetch('https://api.github.com/repos/'+cfg.repo+path,{method:o.method||'GET',cache:'no-store',body:o.body?JSON.stringify(o.body):undefined,headers:{Authorization:'Bearer '+cfg.token,Accept:o.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}})}
+  catch(e){throw {net:1}}
+  if(o.ok&&o.ok.includes(r.status))return r;
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(e){}throw {st:r.status,msg:m}}
+  return r}
+const ghP=p=>p.split('/').map(encodeURIComponent).join('/');
+async function ghTree(cfg){const r=await gh(cfg,'/git/trees/'+encodeURIComponent(cfg.branch)+'?recursive=1',{ok:[404,409]});if(!r.ok)return {};const j=await r.json(),o={};(j.tree||[]).forEach(x=>{if(x.type==='blob')o[x.path]=x.sha});return o}
+async function ghGet(cfg,path){const r=await gh(cfg,'/contents/'+ghP(path)+'?ref='+encodeURIComponent(cfg.branch),{raw:1,ok:[404]});if(r.status===404)return null;return new Uint8Array(await r.arrayBuffer())}
+async function ghPut(cfg,path,u,sha){try{await gh(cfg,'/contents/'+ghP(path),{method:'PUT',body:{message:'ED SOAP sync',content:B64(u),branch:cfg.branch,...(sha?{sha}:{})}})}catch(e){if(e.st===409||e.st===422)throw {conflict:1,...e};throw e}}
+async function ghDel(cfg,path,sha){try{await gh(cfg,'/contents/'+ghP(path),{method:'DELETE',body:{message:'ED SOAP sync',sha,branch:cfg.branch},ok:[404]})}catch(e){if(e.st===409||e.st===422)throw {conflict:1,...e};throw e}}
+const syErr=e=>e&&e.net?'GitHub tidak bisa dihubungi (offline, atau tampilan ini memblokir koneksi — pakai aplikasi terpasang atau versi offline).':e&&e.dec?'Kata sandi sinkron tidak cocok dengan data di GitHub.':e&&e.st===401?'Token GitHub tidak valid atau sudah kedaluwarsa — buat token baru.':e&&e.st===403?'Token tidak punya izin (perlu Contents: Read and write untuk repo ini) atau batas akses GitHub tercapai.':e&&e.st===404?'Repositori tidak ditemukan, atau token tidak diberi akses ke repo ini.':e&&e.st?`GitHub menolak (${e.st}${e.msg?': '+e.msg:''}).`:'Kesalahan tak terduga'+(e&&e.message?': '+e.message:'')+'.';
+// koleksi yang disinkronkan (penghapusan ikut tersinkron lewat perbandingan 3 arah dengan kondisi sinkron terakhir)
+const syDz=()=>$('dzl').querySelectorAll('.dzr').forEach(r=>{const o=r.querySelector('.dzf').selectedOptions[0];dzFillF(r,o?o.dataset.l:null)});
+const SYC={
+ plan:{get:()=>UP,set:a=>{UP=a;upSave();planRender()},key:x=>String(x)},
+ drug:{get:()=>UD,set:a=>{UD=a;udSave();drqRender()},key:x=>dNorm(x.n)},
+ ktpl:{get:()=>KTPL,set:a=>{KTPL=a;kSet(KM.tk,KTPL);kRenderTpl()},key:x=>JSON.stringify([x.n,x.t])},
+ ksnip:{get:()=>KSN,set:a=>{KSN=a;kSet(KM.sk,KSN);kRenderSn()},key:x=>JSON.stringify(x)},
+ forms:{get:()=>Object.entries(UF).flatMap(([k,a])=>(a||[]).map(x=>({...x,_k:k}))),set:a=>{const o={};a.forEach(x=>{const{_k,...y}=x;(o[_k]=o[_k]||[]).push(y)});UF=o;ufSave();syDz()},key:x=>JSON.stringify([x._k,x.l,x.r])}};
+function m3(L,R,B,key){const lm=new Map(L.map(x=>[key(x),x])),rm=new Map(R.map(x=>[key(x),x])),bs=new Set(B||[]),out=[];let del=0;
+  for(const[k,x]of lm){if(rm.has(k)||!bs.has(k))out.push(x);else del++}
+  for(const[k,x]of rm)if(!lm.has(k)){if(bs.has(k))del++;else out.push(x)}
+  return {out,del}}
+function mRec(L,R,B){B=B||{};const lm=new Map(L.map(r=>[r.id,r])),rm=new Map(R.map(r=>[r.id,r])),out=[],gone=[];let dr=0,inc=0;
+  for(const[id,l]of lm){const r=rm.get(id),b=B[id];
+    if(r){if((r.updated||0)>(l.updated||0)){out.push(r);inc++}else out.push(l)}
+    else if(b!=null&&(l.updated||0)<=b)gone.push(id);else out.push(l)}
+  for(const[id,r]of rm)if(!lm.has(id)){const b=B[id];if(b!=null&&(r.updated||0)<=b)dr++;else{out.push(r);inc++}}
+  out.sort((a,b)=>(b.updated||0)-(a.updated||0));return {out,gone,dr,inc}}
+function lMerge(r){if(!r||typeof r!=='object')return false;const before=JSON.stringify([LS.cut,LS.sn,LS.acc]),rc=r.cut||0;
+  const mx=(a,b)=>{const o={...a};Object.entries(b||{}).forEach(([k,x])=>{if(typeof x==='number'&&x>(o[k]||0))o[k]=x});return o};
+  if(rc>LS.cut){LS.cut=rc;LS.sn={...(r.sn||{})};LS.acc={...(r.acc||{})}}else if(rc===LS.cut){LS.sn=mx(LS.sn,r.sn);LS.acc=mx(LS.acc,r.acc)}
+  if(JSON.stringify([LS.cut,LS.sn,LS.acc])===before)return false;lsSave();LX.sig='';lInfo();kRenderSn();return true}
+const imgEvery=async()=>{try{return (await ireq((await ist('readonly')).getAll())).filter(x=>x.note!=='draft')}catch(e){return []}};
+async function imgPack(x){const{blob,...m}=x;m.type=blob.type;const mj=te_.encode(JSON.stringify(m)),b=new Uint8Array(await blob.arrayBuffer()),o=new Uint8Array(4+mj.length+b.length);new DataView(o.buffer).setUint32(0,mj.length);o.set(mj,4);o.set(b,4+mj.length);return o}
+function imgUnpack(u){const n_=new DataView(u.buffer,u.byteOffset).getUint32(0),m=JSON.parse(td_.decode(u.subarray(4,4+n_)));const t=m.type||'image/jpeg';delete m.type;return {...m,blob:new Blob([u.slice(4+n_)],{type:t})}}
+function syStat(t){$('systat').textContent=t;const h=$('hsyst');if(h){h.hidden=!SY;h.textContent=t}}
+const syWhen=t=>{const d=new Date(t);return `${pad(d.getDate())}/${pad(d.getMonth()+1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function syUI(){$('syoff').hidden=!!SY;$('syon').hidden=!SY;$('hsync').hidden=!SY;if(SY){$('syname').textContent=SY.repo;syStat(SY.last?`Sinkron terakhir ${syWhen(SY.last)}${SY.sum?' — '+SY.sum:''}`:'Belum pernah sinkron.')}else{syStat('');$('hsyst').hidden=true}}
+async function syncNow(manual){
+  if(!SY||syBusy)return;if(!navigator.onLine){syStat('Offline — sinkron otomatis berjalan lagi saat online.');return}
+  syBusy=true;syLastTry=Date.now();$('sygo').disabled=$('hsync').disabled=true;syStat('Menyinkronkan…');
+  const force=manual&&syArm;syArm=false;
+  try{for(let i=0;i<3;i++){try{await syOnce(manual,force);break}catch(e){if(!(e&&e.conflict)||i===2)throw e}}}
+  catch(e){syStat('Gagal sinkron: '+syErr(e));if(manual)toast('Sinkron gagal — lihat keterangan')}
+  finally{syBusy=false;$('sygo').disabled=$('hsync').disabled=false}}
+async function syOnce(manual,force){
+  const cfg=SY,tree=await ghTree(cfg);let rem={},rtxt='';
+  if(tree['edsoap-data.bin']){const raw=await ghGet(cfg,'edsoap-data.bin');if(raw){rtxt=td_.decode(await gz(await dec(raw),1));rem=JSON.parse(rtxt)}}
+  const B=store.get(SYB)||{},first=!B.rec;
+  const R=mRec(recs(),Array.isArray(rem.records)?rem.records:[],B.rec);
+  const S={},Sch={};let sdel=0;
+  for(const k in SYC){const cur=SYC[k].get(),m=m3(cur,Array.isArray(rem[k])?rem[k]:[],B[k],SYC[k].key);S[k]=m.out;sdel+=m.del;Sch[k]=JSON.stringify(cur.map(SYC[k].key))!==JSON.stringify(m.out.map(SYC[k].key))}
+  const li=await imgEvery(),lm=new Map(li.map(x=>[x.id,x])),rs=new Set(Object.keys(tree).filter(p=>/^img\/[^/]+\.bin$/.test(p)).map(p=>p.slice(4,-4))),bi=new Set(B.img||[]),goneN=new Set(R.gone);
+  const up=[],down=[],delL=[],delR=[];
+  for(const[id,x]of lm){if(goneN.has(x.note)){delL.push(id);if(rs.has(id))delR.push(id)}else if(rs.has(id))continue;else if(bi.has(id))delL.push(id);else up.push(x)}
+  for(const id of rs)if(!lm.has(id)){if(bi.has(id))delR.push(id);else down.push(id)}
+  if(R.dr>=10&&!force){syArm=true;const t=`${R.dr} catatan sudah dihapus di perangkat ini, dan sinkron akan ikut menghapusnya dari GitHub serta perangkat lain. Ketuk “Sinkronkan sekarang” sekali lagi untuk melanjutkan.`;syStat(t);if(manual)toast('Perlu konfirmasi — lihat keterangan sinkron');return}
+  // terapkan di perangkat ini
+  const recCh=JSON.stringify(recs().map(r=>[r.id,r.updated]))!==JSON.stringify(R.out.map(r=>[r.id,r.updated]));
+  if(recCh&&!store.set(SK,R.out))throw new Error('penyimpanan browser penuh');
+  for(const k in SYC)if(Sch[k])SYC[k].set(S[k]);
+  const lch=lMerge(rem.learn);
+  for(const id of delL)await imgDel(id);
+  for(const id of down){const raw=await ghGet(cfg,'img/'+id+'.bin');if(raw)await imgPut(imgUnpack(await dec(raw)))}
+  // kirim ke GitHub
+  for(const x of up)await ghPut(cfg,'img/'+x.id+'.bin',await enc(await imgPack(x)),null);
+  for(const id of delR)if(tree['img/'+id+'.bin'])await ghDel(cfg,'img/'+id+'.bin',tree['img/'+id+'.bin']);
+  const out={app:'edsoap',v:2,records:R.out,...S,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}},js=JSON.stringify(out);
+  if(js!==rtxt)await ghPut(cfg,'edsoap-data.bin',await enc(await gz(te_.encode(js))),tree['edsoap-data.bin']||null);
+  // simpan kondisi sinkron terakhir
+  const nb={rec:{}};R.out.forEach(r=>nb.rec[r.id]=r.updated||0);for(const k in SYC)nb[k]=S[k].map(SYC[k].key);nb.img=(await imgEvery()).map(x=>x.id);store.set(SYB,nb);
+  if(R.gone.includes(curId)){curId=null;dirty=true}
+  if(recCh){renderHist();setCur()}imgRender();
+  const p=[R.inc&&`↓ ${R.inc} catatan`,down.length&&`↓ ${down.length} gambar`,up.length&&`↑ ${up.length} gambar`,(R.gone.length||R.dr)&&`${R.gone.length+R.dr} catatan terhapus`,delL.length+delR.length&&`${delL.length+delR.length} gambar terhapus`,(sdel||Object.values(Sch).some(Boolean))&&'obat/sediaan/tindakan/template diperbarui',lch&&'kebiasaan digabung'].filter(Boolean);
+  SY.last=Date.now();SY.sum=p.length?p.join(', '):'sudah sama';store.set(SYK,SY);syUI();
+  if(manual)toast(p.length?'Sinkron selesai: '+p.join(', '):'Sinkron selesai — data sudah sama');else if(R.inc||down.length||R.gone.length)toast('Sinkron: '+p.join(', '))}
+async function syConnect(){
+  const repo=v('syrepo').trim().replace(/^https?:\/\/github\.com\//i,'').replace(/\.git$/i,'').replace(/\/+$/,''),token=v('sytok').trim(),pass=$('sypass').value;
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){syStat('Isi repositori dengan format pemilik/nama, mis. bruceedbert10/soap-data.');return}
+  if(!token){syStat('Isi token GitHub.');return}if(pass.length<8){syStat('Kata sandi sinkron minimal 8 karakter.');return}
+  $('syconn').disabled=true;syStat('Memeriksa repositori…');
+  try{const cfg={repo,token},info=await (await gh(cfg,'')).json();cfg.branch=info.default_branch||'main';
+    if(!info.private){syStat('Repositori ini publik. Ubah menjadi Private di GitHub (Settings → Danger Zone → Change visibility), lalu hubungkan lagi.');return}
+    if(info.permissions&&info.permissions.push===false){syStat('Token belum punya izin tulis — beri izin Contents: Read and write.');return}
+    syStat('Membuat kunci enkripsi…');
+    const meta=await ghGet(cfg,'edsoap-sync.json');let kb;
+    if(meta){const m=JSON.parse(td_.decode(meta));kb=await syDerive(pass,b64u(m.salt));const k=await syImp(kb);
+      try{if(td_.decode(await dec(b64u(m.chk),k))!=='edsoap-ok')throw {dec:1}}catch(e){syStat('Kata sandi sinkron salah — harus sama persis dengan yang dipakai di perangkat pertama.');return}}
+    else{const salt=crypto.getRandomValues(new Uint8Array(16));kb=await syDerive(pass,salt);const k=await syImp(kb);
+      await ghPut(cfg,'edsoap-sync.json',te_.encode(JSON.stringify({app:'edsoap',v:1,kdf:'PBKDF2-SHA256-310000',salt:B64(salt),chk:B64(await enc(te_.encode('edsoap-ok'),k))})),null)}
+    SY={repo,token,branch:cfg.branch,key:B64(kb),last:0};SYKc=null;store.set(SYK,SY);store.set(SYB,null);$('sypass').value='';$('sytok').value='';syUI();
+    toast('Terhubung — menyinkronkan');await syncNow(true)}
+  catch(e){syStat('Gagal menghubungkan: '+syErr(e))}
+  finally{$('syconn').disabled=false}}
+const syAuto=()=>{if(!SY)return;clearTimeout(syT);syT=setTimeout(()=>syncNow(false),3000)};
+$('syconn').addEventListener('click',syConnect);
+$('sygo').addEventListener('click',()=>syncNow(true));$('hsync').addEventListener('click',()=>syncNow(true));
+$('syoffb').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi untuk memutuskan';return}delete b.dataset.arm;b.textContent='Putuskan';SY=null;SYKc=null;localStorage.removeItem(SYK);localStorage.removeItem(SYB);syUI();toast('Sinkron diputuskan — data di perangkat ini tetap ada')});
+window.addEventListener('online',()=>syAuto());
+document.addEventListener('visibilitychange',()=>{if(!SY)return;const vis=document.visibilityState==='visible';if(Date.now()-syLastTry>(vis?60000:20000))syncNow(false)});
+syUI();if(SY)setTimeout(()=>syncNow(false),1500);
+// ===== Berkas sinkron (tanpa cloud) — termasuk gambar & kebiasaan =====
+async function imgImport(arr){let n_=0;const have=new Set((await imgEvery()).map(x=>x.id));
+  for(const x of arr){if(!x||!x.id||!x.data||have.has(x.id))continue;const{data,type,...m}=x;await imgPut({...m,blob:new Blob([b64u(data)],{type:type||'image/jpeg'})});n_++}
+  if(n_){imgRender();toast(`${n_} gambar ikut dipulihkan`)}}
+
+$('hdelall').addEventListener('click',e=>{const b=e.currentTarget;if(!armedH.all){armedH.all=1;b.textContent='Ketuk lagi untuk hapus SEMUA';return}armedH={};b.textContent='Hapus semua riwayat';store.set(SK,[]);(async()=>{try{const all=await ireq((await ist('readonly')).getAll());for(const r of all)if(r.note!=='draft')await imgDel(r.id)}catch(e){}})();curId=null;dirty=true;setCur();renderHist();syAuto();toast('Semua riwayat dihapus')});
 const markDirty=()=>{if(loading)return;dirty=true;setCur();saveDraft()};
 $('f').addEventListener('input',markDirty);$('f').addEventListener('change',markDirty);
 $('f').addEventListener('click',e=>{if(e.target.closest('.chip,.btn'))setTimeout(markDirty,0)});
@@ -2554,7 +2696,7 @@ function kMeta(){const P=kParse(KT().value),cc=(KT().value.match(/RPS\s*:\s*([^\
 function kSave(asNew){const ok_=imgKey(),all=recs(),now=Date.now(),text=KT().value;let r=!asNew&&curId?all.find(x=>x.id===curId):null;
  const S={v:1,mode:'ketik',text},meta=kMeta();
  if(r)Object.assign(r,{state:S,soap:text,meta,updated:now});else{curId='r'+now.toString(36)+Math.random().toString(36).slice(2,6);all.unshift({id:curId,created:now,updated:now,state:S,soap:text,meta})}
- all.sort((a,b)=>b.updated-a.updated);if(store.set(SK,all)){kSavedText=text;kSave_draft();imgAfterSave(ok_);toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}else toast('Gagal menyimpan — penyimpanan browser penuh')}
+ all.sort((a,b)=>b.updated-a.updated);if(store.set(SK,all)){kSavedText=text;kSave_draft();imgAfterSave(ok_);syAuto();toast(asNew||!r?'Tersimpan sebagai catatan baru':'Perubahan tersimpan');if(!$('hist').hidden)renderHist()}else toast('Gagal menyimpan — penyimpanan browser penuh')}
 function kOpen(r){kMode(true);KT().value=r.state.text||r.soap||'';curId=r.id;kSavedText=KT().value;kChanged();imgRender();$('hist').hidden=true;scrollTo(0,0);toast('Catatan dibuka — silakan revisi lalu Simpan')}
 let kArm=null;
 function kNew(){const a=KT();if(a.value.trim()&&a.value!==kSavedText&&!kArm){kArm=setTimeout(()=>{kArm=null;$('knew').textContent='+ Baru'},3000);$('knew').textContent='Ketuk lagi';return}
@@ -2683,7 +2825,7 @@ async function imgDownload(r){const nm=imgName(r);
  try{const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Gambar diunduh')}catch(e){toast('Unduhan tidak tersedia di tampilan ini — pakai Bagikan atau aplikasi terpasang')}}
 $('ivsh').addEventListener('click',async()=>{if(!ivCur)return;if(!await imgShare([ivCur]))toast('Bagikan berkas tidak tersedia di sini — pakai Unduh')});
 $('ivdl').addEventListener('click',()=>{if(ivCur)imgDownload(ivCur)});
-$('ivdel').addEventListener('click',async e=>{const b=e.currentTarget;if(!ivCur)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi untuk hapus';return}await imgDel(ivCur.id);ivClose();imgRender();toast('Gambar dihapus')});
+$('ivdel').addEventListener('click',async e=>{const b=e.currentTarget;if(!ivCur)return;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi untuk hapus';return}const nt_=ivCur.note;await imgDel(ivCur.id);ivClose();imgRender();if(nt_!=='draft')syAuto();toast('Gambar dihapus')});
 document.addEventListener('click',async e=>{const b=e.target.closest('.imgshall');if(!b)return;e.stopPropagation();const L=await imgAll(imgKey());if(!L.length)return;if(!await imgShare(L))toast('Bagikan berkas tidak tersedia di sini — buka gambar lalu Unduh satu per satu')},true);
 // riwayat: tanda jumlah gambar
 const _renderHist=renderHist;renderHist=function(){_renderHist();document.querySelectorAll('#hl .hi').forEach(async d=>{const L=await imgAll(d.dataset.id);if(L.length){const p=d.querySelector('p');if(p&&!p.querySelector('.imgc'))p.insertAdjacentHTML('beforeend',` <b class="imgc">· 📎 ${L.length} gambar</b>`)}})};
