@@ -78,6 +78,7 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .padd input{flex:1}
 .padd .btn{flex:0 0 auto;width:auto;padding:0 16px}
 #plancust .lnk{margin-right:6px}
+.rpsu{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
 #plan .upc::after{content:" ★"}
 .ukw{grid-column:1/-1}.ukr{display:flex;gap:12px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line);padding:2px 0}.ukr span{flex:1;min-width:0}.ukr .lnk{flex:0 0 auto}#ukf .dzfb .btn{flex:1}#ukf textarea{font:inherit;font-weight:400;color:var(--ink)}#ukf .chip{min-height:36px;padding:6px 12px}
 .dzfb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
@@ -167,10 +168,11 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 <div id="kmw" hidden>
 <section class="kmsec">
 <div class="kmtop"><label class="kmtpl">Template<select id="ktpl"></select></label><button type="button" class="btn r" id="knew">+ Baru</button></div>
-<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="tdk">Tindakan</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
+<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><button type="button" class="btn o kb" id="kneat">✨ RPS</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="tdk">Tindakan</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
 <div class="chips" id="ksn"></div>
 <div id="kcons" class="cons" hidden></div>
 <textarea id="kt" spellcheck="false" autocapitalize="sentences" placeholder="Pilih template lalu ketuk “+ Baru”, atau ketik bebas di sini."></textarea>
+<div class="rpsu" id="krpsu" hidden></div>
 <p class="hint">Singkatan: ketik <b>/kode</b> lalu spasi, mis. <b>/pf</b> → pemeriksaan fisik normal. <b>ttv 120/70 101 20 36,7 95</b> lalu Enter → baris TTV lengkap. <b>…</b> = isian kosong, ketuk ▶ Isian untuk melompat. <button type="button" class="lnk" id="kman">Kelola singkatan &amp; template</button></p>
 <div class="imgw"><div class="imgbar"><button type="button" class="btn o kb" data-icat="Lab">+ Lab</button><button type="button" class="btn o kb" data-icat="Rontgen">+ Ro</button><button type="button" class="btn o kb" data-icat="Foto klinis">+ Foto klinis</button><button type="button" class="btn o kb" data-icat="EKG">+ EKG</button><button type="button" class="btn o kb imgshall">Bagikan semua foto</button></div><div class="imgdz" tabindex="0"><b>Ctrl+V</b> untuk menempel screenshot, atau seret berkas gambar ke sini · tempel sebagai <select class="imgpc" aria-label="Jenis gambar yang ditempel"><option>Lab</option><option>Rontgen</option><option>Foto klinis</option><option>EKG</option><option>Lainnya</option></select></div><div class="imgg"></div><p class="hint imgi"></p></div>
 <div class="kmact"><button type="button" class="btn o" id="kkeep">Bagikan ke Keep</button><button type="button" class="btn o" id="ksave">Simpan</button><button type="button" class="btn r" id="kcopy">Salin</button></div>
@@ -394,7 +396,8 @@ h3{font-size:17px;margin:18px 0 8px}
 <h3>RPS ketik bebas <small style="font-weight:400;color:var(--mut)">opsional</small></h3>
 <p class="hint">Bila diisi, teks ini <b>menggantikan</b> narasi RPS otomatis. Ketuk tombol di bawah untuk mulai dari narasi otomatis lalu edit.</p>
 <textarea id="rpsx" rows="5" placeholder="Ketik RPS dengan kalimat Anda sendiri…"></textarea>
-<div class="hb" style="margin-top:6px"><button type="button" class="btn o" id="rpscp">Salin narasi otomatis ke sini</button><button type="button" class="btn o" id="rpsclr">Kosongkan (pakai otomatis)</button></div>
+<div class="hb" style="margin-top:6px"><button type="button" class="btn r" id="rpsneat">✨ Rapikan RPS</button><button type="button" class="btn o" id="rpscp">Salin narasi otomatis ke sini</button><button type="button" class="btn o" id="rpsclr">Kosongkan (pakai otomatis)</button></div>
+<div class="rpsu" id="rpsu" hidden></div>
 </section>
 
 <section id="hx"><h2>Fundamental four</h2>
@@ -746,27 +749,30 @@ const PRE={
 'Lemas':{du:'hari',ask:['Demam','Mual','Muntah','BAB cair','BAB hitam','Pusing','Sesak napas','Kelemahan sesisi'],lab:['DL','GDS'],hint:['elektrolit','Ur/Cr','EKG']},
 'Trauma / KLL':{cc:'Trauma',du:'jam',ask:[],lab:['DL','golongan darah'],hint:['PT/APTT','ro thorax','CT scan kepala','USG abdomen'],trm:1},
 'Luka bakar':{du:'jam',ask:[],lab:['DL'],hint:['elektrolit','Ur/Cr','AGD','golongan darah'],trm:1,brn:1}};
-const YN=(k,s,l,p,a)=>({k,s,l,p,a});
+const YN=(k,s,l,p,a,nd)=>({k,s,l,p,a,nd});
+// T3: pemeriksaan penunjang tiga pilihan (belum diperiksa / tidak / ya) supaya "belum ada hasil" tidak dianggap normal
+const T3=(k,s,l,p,a)=>({k,s,l,p,a,tri:1});
+const pmhA=t=>c=>c.pm&&c.pm.p.includes(t)?true:c.pm&&c.pm.n.includes(t)?false:null;
 const ab=(x,arr)=>{if(x==null)return null;for(let i=0;i<arr.length;i++)if(x<arr[i])return i;return arr.length};
 const SKC=[
 {g:'Kardiovaskular',k:'heart',n:'HEART score',d:'Nyeri dada — risiko MACE 6 minggu',it:[
  {k:'h',s:'H',l:'History (anamnesis)',o:[['Sedikit mencurigakan',0],['Cukup mencurigakan',1],['Sangat mencurigakan',2]]},
  {k:'e',s:'E',l:'EKG',o:[['Normal',0],['Gangguan repolarisasi nonspesifik (LBBB, LVH, efek digoksin, dll.)',1],['Deviasi ST signifikan',2]]},
  {k:'a',s:'A',l:'Age (usia)',o:[['< 45 th',0],['45–64 th',1],['≥ 65 th',2]],a:c=>ab(c.age,[45,65])},
- {k:'r',s:'R',l:'Risk factors (HT, DM, dislipidemia, obesitas IMT >30, merokok, riwayat keluarga)',o:[['Tidak ada',0],['1–2 faktor',1],['≥ 3 faktor atau riwayat penyakit aterosklerotik',2]]},
+ {k:'r',s:'R',l:'Risk factors (HT, DM, dislipidemia, obesitas IMT >30, merokok aktif/berhenti ≤3 bulan, riwayat keluarga <65 th)',o:[['Tidak ada',0],['1–2 faktor',1],['≥ 3 faktor atau riwayat penyakit aterosklerotik (IMA, PCI/CABG, stroke/TIA, PAD)',2]]},
  {k:'t',s:'T',l:'Troponin awal',o:[['≤ batas normal',0],['1–3× batas normal',1],['> 3× batas normal',2]]}],
  f:e=>{const s=e.tot;const r=s<=3?['rendah','0,9–1,7%']:s<=6?['sedang','12–16,6%']:['tinggi','50–65%'];return `${s} — risiko ${r[0]} (MACE 6 minggu ${r[1]})`}},
 {g:'Kardiovaskular',k:'timi',n:'TIMI score STEMI',d:'Mortalitas 30 hari pada STEMI',it:[
  {k:'a',s:'usia',l:'Usia',o:[['< 65 th',0],['65–74 th',2],['≥ 75 th',3]],a:c=>ab(c.age,[65,75])},
  YN('dm','DM/HT/angina','Riwayat DM, hipertensi, atau angina',1),
- YN('sb','TDS <100','TD sistolik < 100 mmHg',3,c=>c.r.sbp==null?null:c.r.sbp<100),
- YN('hr','HR >100','Nadi > 100 x/menit',2,c=>c.r.hr==null?null:c.r.hr>100),
- YN('ki','Killip II–IV','Killip II–IV',2,()=>{const x=$('sk_killip_k').value;return x===''?null:+x>=1}),
- YN('bb','BB <67','BB < 67 kg',1,c=>c.wt==null?null:c.wt<67),
+ YN('sb','TDS <100','TD sistolik < 100 mmHg',3,c=>c.r.sbp==null?null:c.r.sbp<100,'TD sistolik'),
+ YN('hr','HR >100','Nadi > 100 x/menit',2,c=>c.r.hr==null?null:c.r.hr>100,'nadi'),
+ YN('ki','Killip II–IV','Killip II–IV',2,()=>{const x=$('sk_killip_k').value;return x===''?null:+x>=1},'kelas Killip'),
+ YN('bb','BB <67','BB < 67 kg',1,c=>c.wt==null?null:c.wt<67,'BB'),
  YN('an','STE anterior/LBBB','ST elevasi anterior atau LBBB',1),
  YN('tt','waktu >4 jam','Waktu ke terapi reperfusi > 4 jam',1)],
  f:e=>{const m=['0,8','1,6','2,2','4,4','7,3','12,4','16,1','23,4','26,8','35,9'][Math.min(e.tot,9)];return `${e.tot} — mortalitas 30 hari ± ${m}%`}},
-{g:'Kardiovaskular',k:'grace',n:'GRACE (SKA)',d:'Mortalitas intra-RS (Granger 2003); >140 = risiko tinggi',it:[
+{g:'Kardiovaskular',k:'grace',n:'GRACE (SKA)',d:'GRACE 1.0 — mortalitas intra-RS (Granger 2003); >140 = risiko tinggi. MDCalc memakai GRACE 2.0 (mortalitas s.d. 6 bulan), jadi persentasenya tidak bisa disamakan',it:[
  {k:'a',s:'usia',l:'Usia',o:[['< 30',0],['30–39',8],['40–49',25],['50–59',41],['60–69',58],['70–79',75],['80–89',91],['≥ 90',100]],a:c=>ab(c.age,[30,40,50,60,70,80,90])},
  {k:'h',s:'HR',l:'Nadi (x/menit)',o:[['< 50',0],['50–69',3],['70–89',9],['90–109',15],['110–149',24],['150–199',38],['≥ 200',46]],a:c=>ab(c.r.hr,[50,70,90,110,150,200])},
  {k:'s',s:'TDS',l:'TD sistolik (mmHg)',o:[['< 80',58],['80–99',53],['100–119',43],['120–139',34],['140–159',24],['160–199',10],['≥ 200',0]],a:c=>ab(c.r.sbp,[80,100,120,140,160,200])},
@@ -774,8 +780,8 @@ const SKC=[
  {k:'k',s:'Killip',l:'Kelas Killip',o:[['I',0],['II',20],['III',39],['IV',59]],a:()=>{const x=$('sk_killip_k').value;return x===''?null:+x}},
  YN('ca','henti jantung','Henti jantung saat masuk',39),
  YN('st','deviasi ST','Deviasi segmen ST',28),
- YN('en','enzim ↑','Enzim jantung meningkat',14)],
- f:e=>{const s=e.tot;return `${s} — `+(s<=108?'risiko rendah (mortalitas intra-RS < 1%)':s<=140?'risiko sedang (1–3%)':'risiko tinggi (> 3%), pertimbangkan strategi invasif dini < 24 jam')}},
+ T3('en','enzim ↑','Enzim jantung meningkat',14)],
+ f:e=>{const s=e.tot;return `${s} — `+(s<=108?'risiko rendah (mortalitas intra-RS < 1%)':s<=140?'risiko sedang (1–3%)':'risiko tinggi (> 3%), pertimbangkan strategi invasif dini < 24 jam')+(e.una.length?'; enzim jantung belum diperiksa (dihitung 0)':'')}},
 {g:'Kardiovaskular',k:'killip',n:'Klasifikasi Killip',d:'Gagal jantung pada IMA',it:[
  {k:'k',s:'',l:'Kelas',o:[['I — tanpa tanda gagal jantung',0],['II — ronki basah, S3, atau JVP meningkat',1],['III — edema paru',2],['IV — syok kardiogenik',3]]}],
  f:e=>{const i=e.idx.k;return `kelas ${['I','II','III','IV'][i]} (${['tanpa tanda gagal jantung','ronki/S3/JVP ↑','edema paru','syok kardiogenik'][i]}; mortalitas era awal ± ${['6','17','38','81'][i]}%)`}},
@@ -789,9 +795,9 @@ const SKC=[
  f:e=>`${e.tot} — `+(e.tot>=2?'antikoagulan oral direkomendasikan':e.tot===1?'pertimbangkan antikoagulan (keputusan klinis)':'antikoagulan tidak direkomendasikan')},
 {g:'Kardiovaskular',k:'hb',n:'HAS-BLED',d:'Risiko perdarahan mayor dengan antikoagulan',it:[
  YN('h','HT tak terkontrol','Hipertensi tidak terkontrol (TDS > 160)',1),YN('r','fungsi ginjal abnormal','Fungsi ginjal abnormal (dialisis, transplantasi, Cr > 2,26 mg/dL)',1),
- YN('l','fungsi hati abnormal','Fungsi hati abnormal (sirosis, bilirubin > 2×, SGOT/SGPT > 3×)',1),YN('s','stroke','Riwayat stroke',1),
+ YN('l','fungsi hati abnormal','Fungsi hati abnormal (sirosis, atau bilirubin > 2× disertai SGOT/SGPT/ALP > 3× normal)',1),YN('s','stroke','Riwayat stroke',1),
  YN('b','perdarahan','Riwayat atau predisposisi perdarahan',1),YN('i','INR labil','INR labil (TTR < 60%)',1),
- YN('e','usia >65','Usia > 65 th',1,c=>c.age==null?null:c.age>65),YN('d','antiplatelet/OAINS','Obat antiplatelet/OAINS',1),YN('al','alkohol','Alkohol ≥ 8 gelas/minggu',1)],
+ YN('e','usia >65','Usia > 65 th',1,c=>c.age==null?null:c.age>65,'usia'),YN('d','antiplatelet/OAINS','Obat antiplatelet/OAINS',1),YN('al','alkohol','Alkohol ≥ 8 gelas/minggu',1)],
  f:e=>`${e.tot} — `+(e.tot>=3?'risiko perdarahan tinggi: koreksi faktor yang dapat diubah, pantau ketat':'risiko perdarahan rendah–sedang')},
 {g:'Neurologi & trauma',k:'nihss',n:'NIHSS',d:'Derajat defisit neurologis stroke',it:[
  {k:'1a',s:'1a',l:'1a Tingkat kesadaran',o:[['Sadar penuh',0],['Somnolen, bangun dengan stimulus ringan',1],['Perlu stimulus berulang/nyeri',2],['Koma / respons refleks saja',3]]},
@@ -810,7 +816,7 @@ const SKC=[
 {g:'Neurologi & trauma',k:'nexus',n:'NEXUS C-spine',d:'Indikasi pencitraan servikal pada trauma tumpul',rule:1,it:[
  YN('t','nyeri tekan garis tengah servikal','Nyeri tekan garis tengah servikal posterior',1),
  YN('n','defisit neurologis fokal','Defisit neurologis fokal',1),
- YN('a','penurunan kewaspadaan','Penurunan tingkat kewaspadaan (GCS < 15, disorientasi, dll.)',1,c=>c.r.g==null&&!c.r.aph?null:c.r.alt),
+ YN('a','penurunan kewaspadaan','Penurunan tingkat kewaspadaan (GCS < 15, disorientasi, dll.)',1,c=>c.r.g==null&&!c.r.aph?null:c.r.alt,'GCS'),
  YN('i','intoksikasi','Intoksikasi',1),YN('d','cedera distraksi','Cedera lain yang nyeri dan mengalihkan perhatian',1)],
  f:e=>e.pos.length?`kriteria (+): ${e.pos.join(', ')} → perlu pencitraan servikal`:'semua kriteria (−) → pencitraan servikal tidak diperlukan'},
 {g:'Neurologi & trauma',k:'pecarn',n:'PECARN C-spine (anak)',d:'Trauma tumpul anak < 18 th (Leonard 2024)',rule:1,it:[
@@ -823,37 +829,39 @@ const SKC=[
  YN('m5','nyeri tekan garis tengah leher','Nyeri tekan garis tengah leher',1)],
  pre:c=>c.age!=null&&c.age>=18?'khusus anak < 18 th':null,
  f:e=>{const hi=e.its.filter(x=>x.p===2&&x.on),md=e.its.filter(x=>x.p===1&&x.on);return hi.length?`risiko tinggi (${hi.map(x=>x.s).join(', ')}; ± 12,7% pada kohort derivasi) → CT servikal`:md.length?`risiko tidak dapat diabaikan (${md.map(x=>x.s).join(', ')}) → pertimbangkan foto polos servikal`:'tidak ada faktor risiko → pencitraan servikal umumnya tidak diperlukan'}},
-{g:'Infeksi & respirasi',k:'centor',n:'Centor (McIsaac)',d:'Faringitis streptokokus',it:[
+{g:'Infeksi & respirasi',k:'centor',n:'Centor (McIsaac)',pre:c=>c.age!=null&&c.age<3?'untuk usia ≥ 3 tahun':null,d:'Faringitis streptokokus, gejala ≤ 3 hari',it:[
  {k:'a',s:'usia',l:'Usia',o:[['3–14 th',1],['15–44 th',0],['≥ 45 th',-1]],a:c=>c.age==null||c.age<3?null:ab(c.age,[15,45])},
  YN('e','eksudat/bengkak tonsil','Eksudat atau pembengkakan tonsil',1),
  YN('n','KGB servikal anterior','KGB servikal anterior nyeri/membesar',1),
- YN('t','suhu >38','Suhu > 38 °C',1,c=>c.r.t==null?null:c.r.t>38),
+ YN('t','suhu >38','Suhu > 38 °C',1,c=>c.r.t==null?null:c.r.t>38,'suhu'),
  YN('c','tanpa batuk','Tidak ada batuk',1)],
  f:e=>{const s=e.tot,p=s<=0?'1–2,5%':s===1?'5–10%':s===2?'11–17%':s===3?'28–35%':'51–53%';return `${s} — kemungkinan strep ${p}; `+(s<=1?'tidak perlu tes/antibiotik':s<=3?'rapid antigen test/kultur, antibiotik bila (+)':'tes atau antibiotik empiris')}},
-{g:'Infeksi & respirasi',k:'psi',n:'PSI/PORT',d:'Pneumonia komunitas — kelas risiko & disposisi',it:[
- YN('nh','panti werdha','Penghuni panti werdha',10),YN('ca','keganasan','Keganasan',30),YN('li','penyakit hati','Penyakit hati',20),
- YN('hf','gagal jantung','Gagal jantung kongestif',10),YN('cv','serebrovaskular','Penyakit serebrovaskular',10),YN('rn','penyakit ginjal','Penyakit ginjal',10),
- YN('am','perubahan status mental','Perubahan status mental',20,c=>c.r.g==null&&!c.r.aph?null:c.r.alt),
- YN('rr','RR ≥30','RR ≥ 30 x/menit',20,c=>c.r.rr==null?null:c.r.rr>=30),
- YN('sb','TDS <90','TD sistolik < 90 mmHg',20,c=>c.r.sbp==null?null:c.r.sbp<90),
- YN('tp','suhu <35/≥40','Suhu < 35 °C atau ≥ 40 °C',15,c=>c.r.t==null?null:c.r.t<35||c.r.t>=40),
- YN('hr','nadi ≥125','Nadi ≥ 125 x/menit',10,c=>c.r.hr==null?null:c.r.hr>=125),
- YN('ph','pH <7,35','pH arteri < 7,35',30),YN('bun','ureum ≥64','Ureum ≥ 64 mg/dL (BUN ≥ 30)',20),YN('na','Na <130','Natrium < 130 mmol/L',20),
- YN('gl','GDS ≥250','Glukosa ≥ 250 mg/dL',10,c=>c.rbg==null?null:c.rbg>=250),YN('ht','Ht <30%','Hematokrit < 30%',10),
- YN('o2','PaO₂ <60/SpO₂ <90%','PaO₂ < 60 mmHg atau SpO₂ < 90%',10,c=>c.r.sp==null?null:c.r.sp<90),YN('ef','efusi pleura','Efusi pleura pada foto toraks',10)],
- pre:c=>c.age==null?'isi usia pasien':null,
+{g:'Infeksi & respirasi',k:'psi',n:'PSI/PORT',d:'Pneumonia komunitas dewasa — kelas risiko & disposisi (Fine 1997). Usia dan jenis kelamin dari data pasien',it:[
+ YN('nh','panti werdha','Penghuni panti werdha',10),YN('ca','keganasan','Keganasan (aktif)',30,pmhA('Keganasan')),YN('li','penyakit hati','Penyakit hati',20,pmhA('Penyakit hati')),
+ YN('hf','gagal jantung','Gagal jantung kongestif',10,pmhA('Gagal jantung')),YN('cv','serebrovaskular','Penyakit serebrovaskular (stroke/TIA)',10,pmhA('Stroke')),YN('rn','penyakit ginjal','Penyakit ginjal',10,pmhA('PGK')),
+ YN('am','perubahan status mental','Perubahan status mental (akut)',20,c=>c.r.g==null&&!c.r.aph?null:c.r.alt,'GCS'),
+ YN('rr','RR ≥30','RR ≥ 30 x/menit',20,c=>c.r.rr==null?null:c.r.rr>=30,'RR'),
+ YN('sb','TDS <90','TD sistolik < 90 mmHg',20,c=>c.r.sbp==null?null:c.r.sbp<90,'TD sistolik'),
+ YN('tp','suhu <35/≥40','Suhu < 35 °C atau ≥ 40 °C',15,c=>c.r.t==null?null:c.r.t<35||c.r.t>=40,'suhu'),
+ YN('hr','nadi ≥125','Nadi ≥ 125 x/menit',10,c=>c.r.hr==null?null:c.r.hr>=125,'nadi'),
+ T3('ph','pH <7,35','pH arteri < 7,35',30),T3('bun','ureum ≥64','Ureum ≥ 64 mg/dL (= BUN ≥ 30 mg/dL)',20),T3('na','Na <130','Natrium < 130 mmol/L',20),
+ T3('gl','GDS ≥250','Glukosa ≥ 250 mg/dL',10,c=>c.rbg==null?null:c.rbg>=250),T3('ht','Ht <30%','Hematokrit < 30%',10),
+ T3('o2','PaO₂ <60/SpO₂ <90%','PaO₂ < 60 mmHg atau SpO₂ < 90%',10,c=>c.r.sp==null?null:c.r.sp<90),T3('ef','efusi pleura','Efusi pleura pada foto toraks',10)],
+ mx:(e,c)=>[c&&c.age==null&&'usia',c&&!c.sex&&'jenis kelamin'].filter(Boolean),
+ pre:c=>c.age!=null&&c.age<18?'khusus dewasa ≥ 18 tahun':null,
  f:(e,c)=>{const co=['ca','li','hf','cv','rn'].some(k=>e.on[k]),ex=['am','rr','sb','tp','hr'].some(k=>e.on[k]);
-  if(c.age<=50&&!co&&!ex&&!e.on.nh)return 'kelas I — mortalitas ± 0,1%, rawat jalan';
-  const s=c.age+(c.sex==='P'?-10:0)+e.tot,k=s<=70?2:s<=90?3:s<=130?4:5;
-  return `${s} poin, kelas ${['','I','II','III','IV','V'][k]} — mortalitas ± ${['','0,1','0,6','0,9–2,8','8,2–9,3','27–31'][k]}%, `+(k===2?'rawat jalan':k===3?'rawat jalan atau observasi singkat':'rawat inap'+(k===5?' (pertimbangkan ICU)':''))}},
+  const s=Math.floor(c.age)+(c.sex==='P'?-10:0)+e.tot,k=c.age<=50&&!co&&!ex?1:s<=70?2:s<=90?3:s<=130?4:5;
+  const hip=e.on.o2&&k<=3?'; hipoksemia → pertimbangkan rawat inap':'';
+  return `${s} poin, kelas ${['','I','II','III','IV','V'][k]} — mortalitas 30 hari ${['','0,1–0,4','0,6–0,7','0,9–2,8','8,2–9,3','27–31,1'][k]}%, `+(k<=2?'risiko rendah, rawat jalan':k===3?'risiko rendah, rawat jalan atau observasi':k===4?'risiko sedang, rawat inap':'risiko tinggi, rawat inap (pertimbangkan ICU)')+hip+(e.una.length?`; belum diperiksa: ${e.una.join(', ')} (dihitung 0, skor bisa lebih tinggi)`:'')},
+ br:(e,c)=>[`usia ${Math.floor(c.age)}`,c.sex==='P'?'perempuan −10':'',...e.its.filter(x=>x.on).map(x=>`${x.s} +${x.p}`)].filter(Boolean).join(', ')},
 {g:'Infeksi & respirasi',k:'mmrc',n:'mMRC dyspnea',d:'Derajat sesak napas kronik',it:[
  {k:'k',s:'',l:'Derajat',o:[['0 — sesak hanya saat olahraga berat',0],['1 — sesak saat berjalan cepat di jalan datar atau mendaki sedikit',1],['2 — berjalan lebih lambat dari orang seusia atau harus berhenti untuk bernapas',2],['3 — berhenti setelah berjalan ± 100 m atau beberapa menit',3],['4 — terlalu sesak untuk keluar rumah atau saat berpakaian',4]]}],
  f:e=>`derajat ${e.tot} (${['sesak hanya saat olahraga berat','sesak saat berjalan cepat/mendaki','berjalan lebih lambat atau harus berhenti','berhenti setelah ± 100 m','sesak saat berpakaian/tidak bisa keluar rumah'][e.tot]})`},
 {g:'Abdomen & ginjal',k:'alv',n:'Alvarado (MANTRELS)',d:'Apendisitis akut',it:[
  YN('m','migrasi nyeri ke RLQ','Migrasi nyeri ke kuadran kanan bawah',1),YN('a','anoreksia','Anoreksia',1),
  YN('n','mual/muntah','Mual/muntah',1),YN('t','nyeri tekan RLQ','Nyeri tekan kuadran kanan bawah',2),YN('r','nyeri lepas','Nyeri lepas (rebound)',1),
- YN('e','suhu ≥37,3','Suhu ≥ 37,3 °C',1,c=>c.r.t==null?null:c.r.t>=37.3),YN('l','leukosit >10.000','Leukositosis > 10.000/µL',2),YN('s','shift to the left','Shift to the left (neutrofil > 75%)',1)],
- f:e=>{const s=e.tot;return `${s} — `+(s<=4?'apendisitis kecil kemungkinan':s<=6?'mungkin apendisitis (observasi/pencitraan)':s<=8?'kemungkinan besar apendisitis — konsul bedah':'sangat mungkin apendisitis — konsul bedah')}},
+ YN('e','suhu ≥37,3','Suhu ≥ 37,3 °C',1,c=>c.r.t==null?null:c.r.t>=37.3,'suhu'),T3('l','leukosit >10.000','Leukositosis > 10.000/µL',2),T3('s','shift to the left','Shift to the left (neutrofil > 75%)',1)],
+ f:e=>{const s=e.tot;return `${s} — `+(s<=4?'apendisitis kecil kemungkinan':s<=6?'mungkin apendisitis (observasi/pencitraan)':s<=8?'kemungkinan besar apendisitis — konsul bedah':'sangat mungkin apendisitis — konsul bedah')+(e.una.length?`; belum diperiksa: ${e.una.join(', ')} (dihitung 0, skor bisa lebih tinggi)`:'')}},
 {g:'Abdomen & ginjal',k:'rifle',n:'RIFLE (AKI)',d:'Klasifikasi cedera ginjal akut',num:1,it:[
  {k:'b',l:'Kreatinin baseline (mg/dL)',num:1},{k:'c',l:'Kreatinin saat ini (mg/dL)',num:1},
  {k:'u',s:'UO',l:'Produksi urin',o:[['≥ 0,5 mL/kg/jam',0],['< 0,5 mL/kg/jam selama ≥ 6 jam',1],['< 0,5 mL/kg/jam selama ≥ 12 jam',2],['< 0,3 mL/kg/jam selama ≥ 24 jam atau anuria ≥ 12 jam',3]]},
@@ -911,7 +919,7 @@ SKC.splice(SKC.findIndex(c=>c.k==='nexus'),0,
  YN('h2','curiga fraktur terbuka/impresi','Risiko tinggi: curiga fraktur tengkorak terbuka atau impresi',2),
  YN('h3','tanda fraktur basis kranii','Risiko tinggi: tanda fraktur basis kranii (hemotimpanum, raccoon eyes, Battle sign, otore/rinore LCS)',2),
  YN('h4','muntah ≥2 kali','Risiko tinggi: muntah ≥ 2 kali',2),
- YN('h5','usia ≥65 tahun','Risiko tinggi: usia ≥ 65 tahun',2,c=>c.age==null?null:c.age>=65),
+ YN('h5','usia ≥65 tahun','Risiko tinggi: usia ≥ 65 tahun',2,c=>c.age==null?null:c.age>=65,'usia'),
  YN('m1','amnesia retrograd ≥30 menit','Risiko sedang: amnesia retrograd ≥ 30 menit sebelum kejadian',1),
  YN('m2','mekanisme berbahaya','Risiko sedang: mekanisme berbahaya (pejalan kaki tertabrak kendaraan, terlempar dari kendaraan, jatuh > 1 m atau > 5 anak tangga)',1,c=>$('trm').checked&&picked('mech').includes('Pejalan kaki tertabrak')?true:null)],
  pre:c=>c.age!=null&&c.age<16?'aturan untuk usia ≥ 16 tahun (anak: pakai PECARN head)':c.r.g!=null&&c.r.g<13?`GCS ${c.r.g} (< 13) — langsung CT scan kepala`:null,
@@ -996,17 +1004,18 @@ Object.assign(CLS,{apache:1,sofa:1});
 $('skw').innerHTML=[...new Set(SKC.map(c=>c.g))].map(g=>`<h3>${g}</h3>`+SKC.filter(c=>c.g===g).map(c=>`<details class="skc" id="skd_${c.k}"><summary><b>${c.n}</b> <span class="skr" id="skr_${c.k}">—</span><small>${c.d}</small></summary><div class="skb">`+c.it.map(i=>{const id=`sk_${c.k}_${i.k}`;
   if(i.num)return `<label>${i.l}<input id="${id}" type="number" inputmode="decimal" step="0.01"></label>`;
   if(i.o)return `<label>${i.l}<select id="${id}"><option value="">–</option>${i.o.map((x,j)=>`<option value="${j}">${esc(x[0])}${CLS[c.k]?'':` (${x[1]>0?'+':''}${x[1]})`}</option>`).join('')}</select></label>`;
+  if(i.tri)return `<label>${i.l}${CLS[c.k]?'':` (+${i.p})`}<select id="${id}" data-tri="1"><option value="">Belum diperiksa</option><option value="0">Tidak</option><option value="1">Ya</option></select></label>`;
   return `<label class="tog2"><input type="checkbox" id="${id}"> ${i.l}${c.rule||CLS[c.k]?'':` <span class="skp">+${i.p}</span>`}</label>`}).join('')+`<p class="hint" id="ska_${c.k}" hidden></p><label class="tog2 skon"><input type="checkbox" id="sk_${c.k}_on"> Cantumkan di SOAP</label></div></details>`).join('')).join('');
 const skOpen=k=>{const d=$('skd_'+k);if(d)d.open=true};
-function skEval(c){
-  const e={tot:0,idx:{},on:{},num:{},its:[],pos:[],miss:[],touched:false};
+function skEval(c,ctx){
+  const e={tot:0,idx:{},on:{},num:{},its:[],pos:[],miss:[],una:[],touched:false};
   c.it.forEach(i=>{const el=$(`sk_${c.k}_${i.k}`);const x={...i};
     if(i.num){const v_=el.value===''?null:parseFloat(String(el.value).replace(',','.'));e.num[i.k]=v_;if(v_!=null)e.touched=true;else if(i.req)e.miss.push(i.l)}
     else if(i.o){const j=el.value===''?null:+el.value;x.idx=j;e.idx[i.k]=j;x.pts=j==null?0:i.o[j][1];if(j==null){if(!i.opt)e.miss.push(i.l)}else{e.touched=true;e.tot+=x.pts}}
-    else{x.on=el.checked;e.on[i.k]=x.on;x.pts=x.on?i.p:0;e.tot+=x.pts;if(x.on){e.touched=true;e.pos.push(i.s)}}
+    else{x.on=i.tri?el.value==='1':el.checked;if(i.tri){if(el.value==='')e.una.push(i.s);else e.touched=true}if(i.nd&&ctx&&!el.dataset.man&&i.a(ctx)==null)e.miss.push(i.nd);e.on[i.k]=x.on;x.pts=x.on?i.p:0;e.tot+=x.pts;if(x.on){e.touched=true;e.pos.push(i.s)}}
     e.its.push(x)});
   if(c.k==='rifle')e.miss=(e.num.b&&e.num.c)||e.idx.u!=null?[]:['kreatinin atau produksi urin'];
-  if(c.mx)e.miss=e.miss.concat(c.mx(e));
+  if(c.mx)e.miss=e.miss.concat(c.mx(e,ctx));
   return e}
 let consN=0;
 function consCheck(L,pmh,r,sym){
@@ -1016,11 +1025,11 @@ function consCheck(L,pmh,r,sym){
   const weak=NEU?(v('kst')==='diperiksa'?(['kat','kit','kab','kib'].some(x=>/[0-4]/.test(v(x)))||v('klat')!=='tidak ada'):null):(neu?!/kekuatan motorik 5 pada keempat ekstremitas/i.test(neu)||/hemiparesis|lateralisasi \(\+\)/i.test(neu):null);
   const hx=x=>pmh.p.includes(x);
   const ctx=skCtx(r,sym,pmh);
-  const A={};SKC.forEach(c=>{const act=c.it.some(x=>$(`sk_${c.k}_${x.k}`).dataset.man)||$(`sk_${c.k}_on`).checked;if(act)A[c.k]=skEval(c)});
+  const A={};SKC.forEach(c=>{const act=c.it.some(x=>$(`sk_${c.k}_${x.k}`).dataset.man)||$(`sk_${c.k}_on`).checked;if(act)A[c.k]=skEval(c,ctx)});
   // isian manual berbeda dengan data pasien
   SKC.forEach(c=>{if(!A[c.k])return;c.it.forEach(i=>{if(!i.a)return;const el=$(`sk_${c.k}_${i.k}`);if(!el.dataset.man)return;const au=i.a(ctx);if(au==null)return;
-    const cur=el.type==='checkbox'?el.checked:el.value,want=el.type==='checkbox'?!!au:String(au);
-    if(cur!==want)W.push(`${c.n}: "${i.l}" diisi manual${el.type==='checkbox'?` (${cur?'ya':'tidak'})`:''}, berbeda dengan data pasien${el.type==='checkbox'?'':` (seharusnya ${i.o?i.o[au][0]:dc(au)})`}.`)})});
+    const cur=el.type==='checkbox'?el.checked:el.value,want=el.type==='checkbox'?!!au:i.tri?(au?'1':'0'):String(au);if(i.tri&&cur==='')return;
+    if(cur!==want)W.push(`${c.n}: "${i.l}" diisi manual${el.type==='checkbox'?` (${cur?'ya':'tidak'})`:''}, berbeda dengan data pasien${el.type==='checkbox'?'':` (seharusnya ${i.tri?(au?'ya':'tidak'):i.o?i.o[au][0]:dc(au)})`}.`)})});
   const K=A.killip&&A.killip.idx.k!=null?A.killip.idx.k:null,KR=['I','II','III','IV'][K];
   if(K>=1&&!/JVP (meningkat|distensi)/i.test(neck)&&!/rh (basah|kasar)/i.test(lung)&&!/S3 \(\+\)/.test(cor))W.push(`Killip ${KR}, tetapi pemeriksaan fisik tidak mencatat ronki, JVP meningkat, atau S3 — tandai di Pulmo/Leher/Cor.`);
   else if(K===2&&!/rh (basah|kasar)/i.test(lung))W.push('Killip III (edema paru), tetapi ronki tidak tercatat di Pulmo.');
@@ -1083,6 +1092,7 @@ function rpsCheck(t,o){o=o||{};const F=[];t=(t||'').replace(/\s+/g,' ').trim();i
   if(/,\s*,|\.\s*\.|\s+[,.]|,\s*\.|\(\s*\)/.test(s))add(i,'Tanda baca ganda/salah letak.','Rapikan koma dan titik (tidak ada spasi sebelum tanda baca, tidak ada tanda baca ganda).');
   if(/^[a-z]/.test(s))add(i,'Kalimat diawali huruf kecil.','Awali kalimat dengan huruf kapital.');
   if(/^(dan|tetapi|namun|serta|yang)\b/i.test(s))add(i,`Kalimat diawali “${s.split(' ')[0]}” sehingga terputus dari kalimat sebelumnya.`,'Gabungkan dengan kalimat sebelumnya atau ganti dengan subjek, mis. “Pasien juga …”.');
+  if(/\b(mengeluh\w*|keluhan)\b/i.test(s)&&/,.*,.*\bdisangkal\b/i.test(s))add(i,'Tidak jelas gejala mana yang disangkal dan mana yang ada.','Pisahkan: satu kalimat untuk gejala yang ada, satu kalimat untuk yang disangkal.');
   if(n.length>12){if(seen[n])add(i,`Kalimat ini mengulang kalimat ${seen[n]}.`,'Hapus salah satu.');else seen[n]=i}
   const sj=(s.match(/\bsejak\b/gi)||[]).length;if(sj>2)add(i,`Kata “sejak” muncul ${sj}× dalam satu kalimat — urutan waktu jadi rancu.`,'Pisahkan tiap gejala dengan onsetnya ke kalimat sendiri.');
   const on=s.match(/sejak\s*±?\s*(\d+(?:[.,]\d+)?\s*(?:menit|mnt|jam|hari|minggu|bulan|bln|tahun|thn|th))/i),mb=s.match(/memberat\s*(?:sejak\s*)?±?\s*(\d+(?:[.,]\d+)?\s*(?:menit|mnt|jam|hari|minggu|bulan|bln|tahun|thn|th))/i);
@@ -1100,27 +1110,119 @@ function rpsCheck(t,o){o=o||{};const F=[];t=(t||'').replace(/\s+/g,' ').trim();i
  return F}
 function rpsRender(box,F){if(!box)return;box.hidden=false;
  box.className='rpsck '+(F.length?'bad':'ok');
- const html=F.length?`<b>✎ Cek kalimat RPS (${F.length})</b><span>Tidak ikut tersalin.</span><ol>${F.map(f=>`<li>${f.i?`<i>Kalimat ${f.i}:</i> “${esc(f.q)}”<br>`:''}${esc(f.msg)}<br><span class="rfx">Saran: ${esc(f.fix)}</span></li>`).join('')}</ol>${$('rpsx')&&v('rpsx').trim()?'<button type="button" class="btn o" id="rpsfix" style="margin-top:6px">Rapikan tanda baca, huruf kapital & kata ganda otomatis</button>':''}`:'<b>✓ RPS runtut</b> — tidak ditemukan kalimat rancu.';if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}}
+ const html=F.length?`<b>✎ Cek kalimat RPS (${F.length})</b><span>Tidak ikut tersalin.</span><ol>${F.map(f=>`<li>${f.i?`<i>Kalimat ${f.i}:</i> “${esc(f.q)}”<br>`:''}${esc(f.msg)}<br><span class="rfx">Saran: ${esc(f.fix)}</span></li>`).join('')}</ol>${$('rpsx')?'<button type="button" class="btn o" id="rpsfix" style="margin-top:6px">✨ Rapikan RPS</button>':''}`:'<b>✓ RPS runtut</b> — tidak ditemukan kalimat rancu.';if(box.dataset.h!==html){box.innerHTML=html;box.dataset.h=html}}
 function rpsTidy(t){return t.replace(/\b([A-Za-z]{2,})\s+\1\b/gi,'$1').replace(/\s+([,.])/g,'$1').replace(/,\s*,+/g,',').replace(/\.\s*\.+/g,'.').replace(/,\s*\./g,'.').replace(/\(\s*\)/g,'').replace(/(^|[.!?]\s+)([a-z])/g,(m,a,b)=>a+b.toUpperCase()).replace(/[ \t]{2,}/g,' ').trim()}
-document.addEventListener('click',e=>{if(e.target.id==='rpsfix'){$('rpsx').value=rpsTidy($('rpsx').value);gen();toast('RPS dirapikan')}});
+/* ===== Rapikan RPS (lokal, berbasis aturan; angka & fakta tidak diubah) ===== */
+const RN_ABB=[['yg','yang'],['d(?:g|gn|ng|engn)','dengan'],['td?k|tak|gak|ga|gk|nggak|ngga|enggak','tidak'],['sdh|udah|udh|sudh','sudah'],['blm|blum','belum'],['krn|karna|krna','karena'],['sjk|sjak','sejak'],['utk|untk','untuk'],['dlm','dalam'],['spt|sprt','seperti'],['sblm|sblum','sebelum'],['stlh|stl|setlah','setelah'],['skt?r','sekitar'],['jg|jga','juga'],['dpt','dapat'],['bs','bisa'],['lbh','lebih'],['skrg|skrng','sekarang'],['kmrn|kmaren|kemaren','kemarin'],['mlm','malam'],['bnyk|byk','banyak'],['sdkt','sedikit'],['kdg|kdng','kadang'],['pd','pada'],['ttp|tpi|tp','tetapi'],['hny','hanya'],['trs|trus','terus'],['smp|sampe','sampai'],['tsb','tersebut'],['kpd','kepada'],['bbrp','beberapa'],['msh','masih'],['mnrt','menurut'],['klrg|klg','keluarga'],['psn|pasein|pasian','pasien'],
+ ['mutah|munt?ha','muntah'],['kepla|kpala','kepala'],['skit','sakit'],['sesek','sesak'],['demem|dmam','demam'],['nafas','napas'],['mengeluhka','mengeluhkan'],['diserta','disertai'],['di\\s+sertai','disertai'],['di\\s+rasakan','dirasakan'],['di\\s+sangkal','disangkal'],['menjalr','menjalar'],['pusng','pusing']].map(([a,b])=>[new RegExp('(?<![\\p{L}\\d./-])(?:'+a+')(?![\\p{L}/])','giu'),b]);
+const RN_CAP='smrs igd bab bak kll vas tb dm ht ppok ispa rs rsud gds ekg usg tia ckd hiv dbd oat asi mpasi ngt gerd pnd ivfd'.split(' ');
+const RN_SYM='demam|panas|mual|muntah|batuk|pilek|flu|sesak|nyeri|sakit|pusing|lemas|lemah|diare|mencret|BAB cair|BAB hitam|BAB berdarah|kejang|bengkak|gatal|ruam|bintik|perdarahan|mimisan|pingsan|penurunan kesadaran|kelemahan|kesemutan|kebas|berdebar|keringat dingin|penurunan nafsu makan|menggigil|benjolan|gusi berdarah|sariawan|cegukan|kram|kembung|mata merah|bicara pelo|mulut mencong|lebam|lecet|luka';
+const RN_VERB=/\b(dirasakan|disertai|disangkal|menyangkal|tidak|belum|sudah|menjalar|memberat|membaik|berupa|seperti|hilang|ada|terdapat|karena|akibat|saat|setelah|sebelum|ketika|yang|bila|jika|baik|normal|pasien|terjadi|muncul|timbul|terus|memiliki|mengonsumsi|minum|riwayat|dibawa|kemudian|lalu|namun|tetapi|sehingga|setiap|lebih|berkurang|selama|semakin|mengeluh\w*)\b/i;
+const rnJoin=a=>a.length<2?a.join(''):a.length===2?a[0]+' dan '+a[1]:a.slice(0,-1).join(', ')+', dan '+a[a.length-1];
+const rnLow=s=>/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s,rnUp=s=>s.replace(/^\p{Ll}/u,c=>c.toUpperCase());
+const rnItems=s=>s.replace(/\b(mual) (muntah)\b/gi,'$1, $2').replace(/\b(batuk) (pilek)\b/gi,'$1, $2').split(/\s*[,;]\s*(?:dan|atau|maupun|serta)?\s*|\s+(?:dan|atau|maupun|serta)\s+|\s*\/\s*(?=[a-z])/i).map(x=>x.replace(/^(?:keluhan|adanya|ada|juga)\s+/i,'').trim()).filter(Boolean).map(rnLow);
+const rnUniq=a=>{const s=new Set();return a.filter(x=>{const k=x.toLowerCase();if(s.has(k))return false;s.add(k);return true})};
+const rnNum=t=>[...new Set((t.match(/\d+(?:[.,]\d+)*/g)||[]))].sort().join('|');
+function rpsNeat(src){
+ const raw=String(src||'').trim();if(!raw||raw==='-')return {t:raw,log:[]};const log=[],hit=(n,m)=>{if(n)log.push(m.replace('#',n))};let t=raw,c;
+ const U='(?:menit|jam|hari|minggu|bulan|tahun)',rep=(re,f)=>{t=t.replace(re,(...a)=>{const r=typeof f==='function'?f(...a):a[0].replace(re,f);if(r!==a[0])c++;return r})};
+ // 1. baris/butir → kalimat
+ t=t.replace(/\r/g,'').replace(/^[ \t]*(?:[-•*]|\d+[.)])[ \t]+/gm,'').replace(/[ \t]*\n+[ \t]*/g,(m,i,s)=>/[.,;:!?]$/.test(s.slice(0,i))?' ':'. ').replace(/[ \t\u00a0]+/g,' ');
+ // 2. singkatan & salah ketik
+ c=0;[['hr|hri','hari'],['jm','jam'],['mnt|mnit|menet','menit'],['mgg|mggu|mnggu','minggu'],['bln','bulan'],['thn|th','tahun']].forEach(([a,b])=>{t=t.replace(new RegExp('(\\d)\\s*(?:'+a+')\\b\\.?(?!\\p{L})','giu'),(m,d)=>{c++;return d+' '+b})});
+ t=t.replace(/\/\s*hr\b/gi,()=>{c++;return '/hari'});
+ RN_ABB.forEach(([re,b])=>{t=t.replace(re,m=>{if(m.toLowerCase()===b)return m;c++;return /^\p{Lu}/u.test(m)&&!/^\p{Lu}+$/u.test(m)?rnUp(b):b})});
+ t=t.replace(/(?<![\p{L}\d/])(?:os|px|pt)(?=\s+(?:datang|mengeluh|merasa|sudah|belum|tidak|juga|menyangkal|mengatakan|mengaku|dibawa|riwayat|memiliki|sempat|masih|dengan|post|pasca|kiriman|rujukan|laki|perempuan|perokok|alergi|hamil|rutin|bekerja|jatuh|terjatuh|mengalami|punya|konsumsi|minum|terpeleset|sadar|tampak|kontrol)\p{L}*)/giu,m=>{c++;return 'pasien'});
+ t=t.replace(/(?<=\p{L}\s)dr(?=\s+\p{Ll})/gu,(m,i,s)=>/(oleh|ke|dengan|konsul|bersama)\s$/i.test(s.slice(0,i))?m:(c++,'dari'));
+ t=t.replace(/(?<![\p{L}\d])(?!spo2|pao2|sao2|fio2|hco2)(\p{Ll}{3,})2(?![\p{L}\d])/gu,(m,a)=>{c++;return a+'-'+a});
+ hit(c,'# singkatan/salah ketik ditulis lengkap');
+ RN_CAP.forEach(a=>{t=t.replace(new RegExp('(?<![\\p{L}\\d])'+a+'(?![\\p{L}\\d])','giu'),a.toUpperCase())});
+ // 3. kata ganda, tanda baca
+ c=0;t=t.replace(/\b(\p{L}{2,})(?:\s+\1\b)+/giu,(m,a)=>{c++;return /^(kadang|tiba|ulang|lama|kunang|jalan|hati|sama|berulang|sedikit|pelan|cepat)$/i.test(a)?a+'-'+a.toLowerCase():a});hit(c,'# kata ganda');
+ t=t.replace(/\+\s*\/\s*-/g,'±').replace(/±\s*(?=\d)/g,'± ').replace(/(\d)\s+x(?=[\s,./]|$)/gi,'$1x').replace(/(\dx)\s*\/\s*(?=\p{L})/giu,'$1/').replace(/(\d)\s*°\s*C/g,'$1 °C');
+ t=t.replace(/\b(dr|drg|sp|tgl|no|dll|dsb|dkk|a\.n|e\.c|p\.o|i\.v)\./gi,m=>m.replace(/\./g,'\u0001')).replace(/(\d)\.(?=\d)/g,'$1\u0001');
+ t=t.replace(/\(\s*\)/g,'').replace(/\s*;\s*/g,'. ').replace(/\s+([,.!?])/g,'$1').replace(/,(?=[,.])/g,'').replace(/([.!?])(?:\s*[.,!?])+/g,'$1').replace(/,(?=\p{L})/gu,', ').replace(/([.!?])(?=\p{L})/gu,'$1 ').replace(/\s{2,}/g,' ').trim();
+ // 4. acuan waktu: satu acuan SMRS
+ c=0;const N='(?:±\\s*)?\\d+(?:[\\u0001.,]\\d+)?(?:\\s*[-–]\\s*\\d+)?\\s*'+U;
+ t=t.replace(new RegExp('(\\b(?:sejak|kurang lebih|sekitar)\\s+(?:sekitar\\s+|kurang lebih\\s+)?'+N+')\\s+(?:yang\\s+lalu|yll|lalu)\\b','giu'),(m,a)=>{c++;return a+' SMRS'});
+ if(/\bSMRS\b/.test(t))t=t.replace(new RegExp('('+N+')\\s+(?:yang\\s+lalu|yll|lalu)\\b','giu'),(m,a)=>{c++;return a+' SMRS'});else t=t.replace(/\byll\b/gi,'yang lalu');
+ t=t.replace(new RegExp('(\\bsejak\\s+(?:sekitar\\s+|kurang lebih\\s+)?'+N+')(?!\\s*(?:SMRS|yang lalu|lalu|ini|terakhir|sebelum|setelah|pasca|post|[-–]))\\b','giu'),(m,a)=>{c++;return a+' SMRS'});
+ hit(c,'# penanda waktu disamakan menjadi SMRS');
+ // 5. pecah kalimat yang menyambung tanpa titik
+ c=0;const ST=/(?:pasien (?:juga|mengeluh\p{L}*|menyangkal|mengaku|mengatakan|sudah|belum|tidak|memiliki|merasa\p{L}*|sempat)|keluhan (?:dirasakan|memberat|membaik|disertai|juga|muncul|hilang|tidak|sudah|terus)|nyeri (?:dirasakan|menjalar|memberat)|riwayat|BAB (?:dan BAK )?(?:tidak|normal|baik|lancar|dalam)|BAK (?:tidak|normal|baik|lancar|dalam)|makan (?:dan |\/ ?)?minum|suhu tertinggi|menurut (?:keluarga|pengantar|ibu|ayah|istri|suami|anak))(?!\p{L})/iu;
+ const NOP=/(?:^|\s)(dengan|dan|serta|yang|bahwa|karena|saat|ketika|jika|bila|atau|sejak|keluhan|adanya|ada|oleh|setelah|sebelum|tetapi|namun|sehingga|lalu|kemudian|dari|pada|memiliki|punya|mempunyai|menyangkal|tanpa|untuk|juga|sebagai|seperti|hasil|tidak|disertai|mengeluhkan|mengeluh|merasakan|nafsu|sulit|susah|mau|bisa|kurang|malas|dapat|maupun|terdapat|mengaku|mengatakan|berupa|rasa|akibat|selain|masih|menurut|keluarga|agar|supaya)$/i;
+ t=t.replace(new RegExp('(\\bsejak [^,.]+),\\s+(?=(?:'+RN_SYM+')\\b[^,.]*\\bsejak\\b)','giu'),(m,a)=>{c++;return a+'. '});
+ t=t.replace(/((?:^|[.!?]\s)[^,.!?]*\b(?:mengeluh\p{L}*|keluhan|sejak)\b[^,.!?]*),\s*([^,.!?]{3,60}?\s+disangkal)\b/giu,(m,a,b)=>/disangkal/i.test(a)?m:(c++,a+'. '+b));
+ {const W=t.split(' ');let cur='';const out=[];W.forEach((w,i)=>{const rest=W.slice(i,i+4).join(' '),p=cur.replace(/,$/,'');
+   if(cur&&!/[.!?:]$/.test(cur)&&new RegExp('^'+ST.source,'iu').test(rest)&&!NOP.test(p)){const ps=/^pasien/i.test(rest),lead=/^(sejak|saat|setelah|ketika|karena|pada|menurut|awalnya|sebelum|±|\d|post|pasca|sekitar|selama|jika|bila|namun|kemudian|lalu|akibat)/i.test(cur);
+     if(!(lead&&!/\bpasien\b/i.test(cur))&&p.split(' ').length>1&&!(ps&&/^(pasien|os)$/i.test(p))){out.push(p+'.');cur='';c++}}
+   cur=cur?cur+' '+w:w;if(/[.!?]$/.test(cur)){out.push(cur);cur=''}});if(cur)out.push(cur);t=out.join(' ')}
+ let S=t.split(/(?<=[.!?])\s+/).map(s=>s.replace(/^[\s,.:;–-]+|[\s,.;:]+$/g,'').trim()).filter(Boolean);
+ // kalimat berawalan "dan/serta/yang" digabung ke kalimat sebelumnya
+ S=S.reduce((a,s)=>{if(a.length&&/^(dan|serta|yang)\s/i.test(s)&&(a[a.length-1]+' '+s).split(' ').length<=32){a[a.length-1]+=' '+rnLow(s);c++}else a.push(s);return a},[]);
+ // kalimat sangat panjang dipecah di kata hubung
+ S=S.flatMap(s=>{if(!/\([+-]\)/.test(s))return [s];const G=s.split(/,\s*/),k=G.findIndex(x=>/\([+-]\)/.test(x));if(k<1||!G.slice(0,k).every(x=>/\bsejak\b/i.test(x)||x.split(' ').length>4)||!G.slice(k).every(x=>/\([+-]\)/.test(x)))return [s];c++;return [G.slice(0,k).join(', '),G.slice(k).join(', ')]});
+ S=S.flatMap(s=>{const R=[];let x=s;while(x.split(' ').length>26){const M=[...x.matchAll(/,?\s+(namun|kemudian|lalu|selanjutnya|setelah itu|dan pasien|disertai)\s+/gi)].filter(m=>x.slice(0,m.index).split(' ').length>=6&&x.slice(m.index+m[0].length).split(' ').length>=4);if(!M.length)break;
+   const m=M[0],k=m[1].toLowerCase();R.push(x.slice(0,m.index));x=(k==='disertai'?'Keluhan disertai ':k==='dan pasien'?'Pasien ':k==='namun'?'Namun, ':k==='lalu'?'Kemudian ':rnUp(k)+' ')+x.slice(m.index+m[0].length);c++}R.push(x);return R});
+ hit(c,'# batas kalimat diperbaiki');
+ // 6. tanda (+)/(-) → kalimat
+ c=0;const SYa=new RegExp('^(?:'+RN_SYM+')(?!\\p{L})','iu');let T=S.map(s=>({s,k:'x'}));
+ T=T.flatMap((o,ix)=>{let s=o.s;if(!/\([+-]\)/.test(s)&&/(?:^|\s)[+-]$/.test(s)&&(s.match(/\s[+-](?=[\s,]|$)/g)||[]).length>=1)s=s.replace(/\s([+-])(?=[\s,]|$)/g,' ($1)');
+   if(!/\(\s*[+-]\s*\)/.test(s)){const a=s.split(/\s+\+\s+/);if(a.length>1&&a.every(x=>SYa.test(x)&&x.split(' ').length<=4)){c++;o.s=(ix?'Pasien juga mengeluhkan ':'')+rnJoin(a.map(rnLow));if(ix)return [{s:o.s,k:'p',L:a.map(rnLow)}]}return [o]}
+   const P=s.split(/\(\s*([+-])\s*\)/),tail=P.pop().replace(/^[\s,.]+|[\s,.]+$/g,''),It=[];
+   for(let i=0;i<P.length;i+=2){let seg=P[i].replace(/\s+$/,'');const m=i&&seg.match(/^\s*((?:\d|isi\s|sejak\s|warna\s|±)[^,]*),\s*(.*)$/i)||i&&seg.match(/^\s*(\d+\s*x(?:\/\S+)?)\s+(.*)$/i);if(m){const z=It[It.length-1];if(z.g!=='+')return [o];z.x+=' '+m[1].trim();seg=m[2]}
+    const L=seg.replace(/^[\s,.]+|[\s,]+$/g,'').replace(/^(?:dan|serta|juga|keluhan|ada|pasien (?:juga )?(?:mengeluh(?:kan)?|ada))\s+/i,'').split(/\s*,\s*(?:dan\s+)?/).filter(Boolean);if(!L.length||L.some(x=>x.split(' ').length>4||RN_VERB.test(x.replace(/^riwayat\s/i,''))))return [o];
+    // "mual, muntah (+)": tanda hanya pasti untuk gejala terakhir → biarkan bila lebih dari satu
+    if(L.length>1||P[i+1]==='+'&&/^riwayat\s/i.test(L[0]))return [o];It.push({x:rnLow(L[0]),g:P[i+1],s:SYa.test(L[0])||/^riwayat\s/i.test(L[0])})}
+   let tl=tail;if(tail&&It[It.length-1].g==='+'&&/^(\d|isi\s|sejak\s|warna\s|±)/i.test(tail)){It[It.length-1].x+=' '+tail;tl=''}else if(tail&&/^\d/.test(tail))return [o];
+   c++;const pos=It.filter(x=>x.s&&x.g==='+').map(x=>x.x),neg=It.filter(x=>x.s&&x.g==='-').map(x=>x.x),oth=It.filter(x=>!x.s).map(x=>`${x.x} (${x.g})`),R=[];
+   if(pos.length)R.push({s:(ix===0?'Pasien datang dengan keluhan ':'Pasien juga mengeluhkan ')+rnJoin(pos),k:ix===0?'x':'p',L:pos});if(neg.length)R.push({s:'',k:'n',L:neg});if(oth.length)R.push({s:oth.join(', '),k:'x'});if(tl)R.push({s:tl,k:'x'});return R});
+ hit(c,'tanda (+)/(-) diubah menjadi kalimat');
+ // 7. subjek kalimat pertama & potongan gejala
+ c=0;const who=/\b(pasien|anak|bayi|ibu|ayah|keluarga|istri|suami|orang tua|pengantar)\b/i;
+ T.forEach((o,i)=>{if(o.k!=='x')return;const s=o.s;
+  if(i===0){if(who.test(s))return;if(/^(datang|dibawa|dirujuk|mengeluh|merasa|post|pasca|kiriman|rujukan)/i.test(s)){o.s='Pasien '+(/^(post|pasca|kiriman|rujukan)/i.test(s)?'datang ':'')+rnLow(s);c++}else if(SYa.test(s)&&!/\bdisangkal\b/i.test(s)){o.s='Pasien datang dengan keluhan '+rnLow(s);c++}return}
+  if(/^(mengeluh|merasa|datang|dibawa)/i.test(s)){o.s='Pasien '+rnLow(s);c++;return}
+  if(SYa.test(s)&&!RN_VERB.test(s)&&s.split(' ').length<=12){if(/\bsejak\b/i.test(s))o.s='Pasien juga mengeluhkan '+rnLow(s);else{o.k='p';o.L=rnItems(s)}c++;return}
+  const m=s.match(/^pasien juga (?:mengeluhkan|mengeluh)\s+(?:adanya\s+|keluhan\s+)?(.+)$/i);if(m&&!RN_VERB.test(m[1])&&!/\bsejak\b/i.test(m[1])){o.k='p';o.L=rnItems(m[1])}});
+ hit(c,'subjek kalimat dilengkapi (#)');
+ T.forEach((o,i)=>{if(o.k!=='x')return;const s=o.s,m=s.match(/^(?:keluhan\s+)?(.+?)\s+disangkal$/i)||s.match(/^(?:pasien\s+)?(?:juga\s+)?menyangkal\s+(?:adanya\s+)?(?:keluhan\s+)?(.+)$/i)||s.match(/^(?:pasien\s+)?tidak (?:ada|terdapat|didapatkan)\s+(?:keluhan\s+)?(.+)$/i)||s.match(/^(?:keluhan\s+)?(.+?)\s+tidak ada$/i);if(!m)return;
+  const ta=!/disangkal|menyangkal/i.test(s),L=rnItems(m[1].replace(/\b(?:tidak (?:ada|terdapat)|menyangkal)\s+/gi,''));if(L.length&&L.every(x=>(!ta||SYa.test(x)||/^riwayat\s/i.test(x))&&x.split(' ').length<=4&&!RN_VERB.test(x.replace(/^riwayat\s/i,''))))Object.assign(o,{k:'n',L,o:s})});
+ // 8. gabungkan gejala penyerta & penyangkalan, buang kalimat berulang
+ const P=T.filter(o=>o.k==='p'),Ng=T.filter(o=>o.k==='n');
+ if(P.length){const L=rnUniq(P.flatMap(o=>o.L));P[0].s='Pasien juga mengeluhkan '+rnJoin(L);P.slice(1).forEach(o=>o.del=1);if(P.length>1)log.push(`${P.length} kalimat gejala penyerta digabung`)}
+ if(Ng.length){const z=Ng[Ng.length-1];if(Ng.length>1||!z.o||/tidak ada.*tidak ada/i.test(z.o)){z.s=rnJoin(rnUniq(Ng.flatMap(o=>o.L)))+' disangkal';if(Ng.length>1)log.push(`${Ng.length} kalimat penyangkalan digabung`)}Ng.slice(0,-1).forEach(o=>o.del=1);
+  const pz=T.indexOf(z),lp=P.length?T.indexOf(P[0]):T.findIndex((o,i)=>i>pz&&pz===0&&o.k==='x'&&/mengeluh|keluhan|datang/i.test(o.s));if(lp>pz){const y=T[lp];T.splice(pz,1);T.splice(T.indexOf(y)+1,0,z)}}
+ const seen=new Set();c=0;T=T.filter(o=>{if(o.del)return false;const k=o.s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();if(!k)return false;if(k.length>8&&seen.has(k)){c++;return false}seen.add(k);return true});hit(c,'# kalimat berulang dibuang');
+ let ju=0;T.forEach(o=>{if(/^Pasien juga mengeluhkan /.test(o.s)&&ju++)o.s=o.s.replace(/^Pasien juga mengeluhkan /,o.k==='p'?'Keluhan disertai ':'Selain itu, pasien mengeluhkan ')});
+ let r=T.map(o=>rnUp(o.s.trim().replace(/^(menurut (?:keluarga|pengantar|ibu|ayah|istri|suami|anak)) (?=pasien\s)/i,'$1, '))+(/[!?\u0001]$/.test(o.s)?'':'.')).join(' ').replace(/\u0001/g,'.').replace(/\s{2,}/g,' ').trim();
+ // pengaman: semua angka harus tetap sama
+ if(rnNum(r)!==rnNum(raw.replace(/^[ \t]*\d+[.)][ \t]+/gm,'').replace(/(?<![\p{L}\d])(?!spo2|pao2|sao2|fio2|hco2)\p{Ll}{3,}2(?![\p{L}\d])/gu,'').replace(/(\d)\.(?=\s|$)/g,'$1')))return {t:rpsTidy(raw),log:['tanda baca dan huruf kapital'],safe:1};
+ if(r===raw)return {t:r,log:[]};if(!log.length)log.push('tanda baca dan huruf kapital');return {t:r,log}}
+// bilah hasil + urungkan
+function rpsBar(box,r,undo){box.hidden=false;box.innerHTML=`<b>✨ RPS dirapikan.</b> ${esc(r.log.join('; '))}. Baca ulang sebelum disalin. <button type="button" class="lnk">↶ Urungkan</button>`;box.querySelector('button').onclick=()=>{undo();box.hidden=true;toast('Dikembalikan ke teks semula')}}
+function rpsDo(){const old=v('rpsx'),src=old.trim()||(window.__rpsAuto&&window.__rpsAuto!=='-'?window.__rpsAuto:'');if(!src){toast('RPS masih kosong');return}
+ const r=rpsNeat(src);if(!r.log.length&&old.trim()){$('rpsu').hidden=true;toast('RPS sudah rapi');return}
+ $('rpsx').value=r.t;gen();if(typeof markDirty==='function')markDirty();rpsBar($('rpsu'),r.log.length?r:{log:['disalin dari narasi otomatis']},()=>{$('rpsx').value=old;gen();if(typeof markDirty==='function')markDirty()})}
+document.addEventListener('click',e=>{if(e.target.id==='rpsfix'||e.target.id==='rpsneat')rpsDo()});
 
 function skRun(ctx){
   const out=[];
   SKC.forEach(c=>{const au=[];
     c.it.forEach(i=>{if(!i.a)return;const el=$(`sk_${c.k}_${i.k}`);if(el.dataset.man)return;const val=i.a(ctx);
       if(val==null){if(el.dataset.auto){if(el.type==='checkbox')el.checked=false;else el.value='';delete el.dataset.auto}return}
-      if(el.type==='checkbox')el.checked=!!val;else el.value=String(val);el.dataset.auto=1;au.push(i.l.replace(/^Risiko tinggi: /,'').toLowerCase())});
+      if(el.type==='checkbox')el.checked=!!val;else el.value=i.tri?(val?'1':'0'):String(val);el.dataset.auto=1;au.push(i.l.replace(/^Risiko tinggi: /,'').toLowerCase())});
     const ha=$('ska_'+c.k);ha.hidden=!au.length;ha.textContent=au.length?'Terisi otomatis dari data pasien: '+au.join(', ')+'. Ketuk untuk mengubah.':'';
-    const e=skEval(c),pre=c.pre&&c.pre(ctx);let res;
+    const e=skEval(c,ctx),pre=c.pre&&c.pre(ctx);let res;
     if(!c.it.some(x=>$(`sk_${c.k}_${x.k}`).dataset.man)&&!$(`sk_${c.k}_on`).checked)res=null;
     else if(pre)res='tidak berlaku — '+pre;
-    else if(e.miss.length)res=`belum lengkap (${e.miss.length} item)`;
+    else if(e.miss.length){const M=e.miss.map(x=>x.replace(/ \(.*$/,''));res=`belum lengkap — isi ${M.slice(0,4).join(', ')}${M.length>4?`, +${M.length-4} lagi`:''}`}
     else res=c.f(e,ctx);
     $('skr_'+c.k).textContent=res||'—';
     if(res&&!/^(belum lengkap|tidak berlaku)/.test(res)&&$(`sk_${c.k}_on`).checked){
       let br='';
       if(c.br)br=c.br(e,ctx);
-      else if(!c.rule&&!CLS[c.k]){const pt=e.its.filter(x=>c.k==='heart'||x.pts);br=c.k==='psi'?e.pos.join(', '):pt.map(x=>x.o?(c.k==='heart'?x.s+x.pts:`${x.s} ${x.pts>0?'+':''}${x.pts}`):x.s).join(', ')}
+      else if(!c.rule&&!CLS[c.k]){const pt=e.its.filter(x=>c.k==='heart'||x.pts);br=pt.map(x=>x.o?(c.k==='heart'?x.s+x.pts:`${x.s} ${x.pts>0?'+':''}${x.pts}`):x.s).join(', ')}
       out.push(`${c.n}: ${res}${br?` [${br}]`:''}`)}
   });
   return out}
@@ -1269,11 +1371,10 @@ function ukFreq(s){s=String(s||'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2');l
 const ukUn=e=>e.u+UNT[e.t],ukRg=d=>d[0]===d[1]?dc(d[0]):`${dc(d[0])}–${dc(d[1])}`;
 const dq=x=>x>=10000?Math.round(x).toLocaleString('id-ID'):dc(x);
 function ukReg(e,uid,tmp){const m=unMul(e.u),fq=ukFreq(e.fr);
- return {uid,e,tmp,l:`★ ${e.r}${e.i?' · '+e.i:''} — ${ukRg(e.d)} ${ukUn(e)}${e.fr?', '+e.fr:''}`,r:e.r,t:e.t,u:e.u==='mg'?undefined:e.u,d:e.d,def:e.d[0],max:e.max||undefined,md:e.md||undefined,div:e.t==='kgd'&&fq?fq[0]:1,fr:e.fr||'',f:(e.f||[]).map(x=>x.c||x.t?[x.l,(x.c||0)*m,(x.t||0)*m]:[x.l,null,null]),x:e.x||''}}
+ return {uid,e,tmp,l:`★ ${e.r}${e.i?' · '+e.i:''} — ${ukRg(e.d)} ${ukUn(e)}${e.fr?', '+e.fr:''}`,r:e.r,t:e.t,u:e.u==='mg'?undefined:e.u,d:e.d,def:e.d[0],max:e.max||undefined,md:e.md||undefined,div:e.t==='kgd'&&fq?fq[0]:1,fr:e.fr||'',f:(e.f||[]).map(x=>fmFix(x,e.u)).map(x=>x.c||x.t?[x.l,(x.c||0)*m,(x.t||0)*m]:[x.l,null,null]),x:e.x||''}}
 function dzBuild(){DZ.length=DZN;DZ.forEach(d=>{d.reg=d.reg.filter(r=>!r.uid)});
  [...UK.filter(ukOk).map(e=>[e,0]),...ukT.map(e=>[e,1])].forEach(([e,tmp])=>{const id=ukId(e),nm=ukNm(e.n);let d=DZ.find(x=>ukNm(x.n)===nm);
   if(!d){d={k:'u_'+nm.replace(/ /g,'_'),n:e.n,c:'Obat saya',reg:[]};DZ.push(d)}if(!d.reg.some(r=>r.uid===id))d.reg.push(ukReg(e,id,tmp))})}
-dzBuild();
 // ---- indikasi per obat (diingat per obat) ----
 const INK='edsoap.pind.v1';let IN={};try{IN=JSON.parse(localStorage.getItem(INK)||'{}')||{}}catch(e){}
 const inSave=()=>{try{localStorage.setItem(INK,JSON.stringify(IN));return true}catch(e){return false}},inN=s=>String(s||'').replace(/\s+/g,' ').trim();
@@ -1288,22 +1389,28 @@ function dzList(){const q=v('dzq').toLowerCase(),c=($('dzcat').querySelector('.o
  $('dzlist').innerHTML=DZ.filter(d=>d.reg.some(r=>!r.tmp)&&(c==='Semua'||(c==='Obat saya'?my(d):d.c===c))&&(!q||d.n.toLowerCase().includes(q))).sort((a,b)=>my(b)-my(a)).map(d=>`<button type="button" class="chip dzadd" data-k="${esc(d.k)}">+ ${esc(d.n)}${my(d)?' ★':''}</button>`).join('')||(q?`<span class="hint">Tidak ditemukan.</span> <button type="button" class="chip uknew">+ Tambah “${esc(v('dzq').trim())}” sebagai obat anak</button>`:'<span class="hint">Tidak ditemukan.</span>')}
 const UFK='edsoap.forms.v1';let UF={};try{UF=JSON.parse(localStorage.getItem(UFK)||'{}')||{}}catch(e){}
 const ufSave=()=>{try{localStorage.setItem(UFK,JSON.stringify(UF));return true}catch(e){return false}};
-const dzAllF=(d,R)=>{const m=unMul(R.u),fa=unFam(R.u),ok=x=>x.r===R.r&&(x.u||'')===fa,mp=s=>x=>x.c||x.t?[x.l,(x.c||0)*m,x.t==null?x.t:x.t*m,s]:[x.l,null,null,s],A=[...(R.f||[]),...(UF[d.k]||[]).filter(ok).map(mp(1))];return [...A,...(ukFT[d.k]||[]).filter(x=>ok(x)&&!A.some(y=>y[0]===x.l)).map(mp(0))]};
+const dzAllF=(d,R)=>{const m=unMul(R.u),fa=unFam(R.u),ok=x=>x.r===R.r&&(x.u||'')===fa,mp=s=>x0=>{const x=fmFix(x0,R.u);return x.c||x.t?[x.l,(x.c||0)*m,x.t==null?x.t:x.t*m,s]:[x.l,null,null,s]},A=[...(R.f||[]),...(UF[d.k]||[]).filter(ok).map(mp(1))];return [...A,...(ukFT[d.k]||[]).filter(x=>ok(x)&&!A.some(y=>y[0]===x.l)).map(mp(0))]};
+const dzInj=r=>/^(IV|IM|SC)$/.test(r),dzOral=l=>/(^|[^a-z])(tab|tablet|kaplet|kapsul|kaps|caps?|capsule|sir[uo]p|syr|syrup|drops?|puyer|suspensi|susp|sachet|saset|supp\w*)(?![a-z])/i.test(l);
 // satuan lain (mEq, tetes, puff, …): kekuatan boleh dikosongkan
-const dzPF=(s,u)=>dzParseF(s,u)||(unOth(u)&&s.trim()?{u,txt:'tanpa kekuatan (tidak dihitung ke mL)'}:null);
-function dzParseF(s,u){s=s.trim().replace(/\s+/g,' ');if(!s)return null;
- if(unOth(u)){const t=s.replace(/(\d),(\d)/g,'$1.$2'),N='(\\d+(?:\\.\\d+)?)\\s*'+u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])';
-  let m=t.match(new RegExp(N+'\\s*(?:\\/|per|dalam)\\s*(\\d+(?:\\.\\d+)?)?\\s*ml\\b','i'));if(m){const c=+m[1]/(m[2]?+m[2]:1);return c>0&&isFinite(c)?{c,u,txt:`${dc(+c.toFixed(4))} ${u}/mL`}:null}
-  m=t.match(new RegExp(N,'i'));if(m&&+m[1]>0)return {t:+m[1],u,txt:`${dc(+m[1])} ${u} per tablet/kapsul/bungkus`};return null}
- if(u==='IU'){const t=s.replace(/\.(?=\d{3}(?!\d))/g,'').replace(/(\d),(\d)/g,'$1.$2'),N='(\\d+(?:\\.\\d+)?)\\s*(juta|jt)?\\s*(?:iu|ui|unit|u)\\b',val=m=>+m[1]*(m[2]?1e6:1);
-  let m=t.match(new RegExp(N+'\\s*(?:\\/|per|dalam)\\s*(\\d+(?:\\.\\d+)?)?\\s*ml\\b','i'));if(m){const c=val(m)/(m[3]?+m[3]:1);return c>0?{c,u:'IU',txt:`${dq(c)} IU/mL`}:null}
-  m=t.match(new RegExp(N,'i'));if(m){const tb=val(m);return tb>0?{t:tb,u:'IU',txt:`${dq(tb)} IU per tablet/kapsul/bungkus`}:null}return null}
- const t=s.replace(/(\d),(\d)/g,'$1.$2');const mul={g:1000,mg:1,mcg:0.001,'µg':0.001};
- let m=t.match(/(\d+(?:\.\d+)?)\s*(g|mg|mcg|µg)\s*(?:\/|per|dalam)\s*(\d+(?:\.\d+)?)?\s*ml\b/i);
- if(m){const c=+m[1]*mul[m[2].toLowerCase()]/(m[3]?+m[3]:1);return c>0?{c,txt:`${dc(Math.round(c*1000)/1000)} mg/mL`}:null}
- m=t.match(/(\d+(?:\.\d+)?)\s*(g|mg|mcg|µg)\b/i);
- if(m){const tb=+m[1]*mul[m[2].toLowerCase()];return tb>0?{t:tb,txt:`${dc(tb)} mg per tablet/kapsul/bungkus — bisa dipuyerkan`}:null}
- return null}
+const dzPF=(s,u,r)=>{const x=dzParseF(s,u);if(x&&x.t&&dzInj(r))x.txt=`${dq(x.t)} ${u==='IU'||unOth(u)?u:'mg'} per vial/ampul — volume pelarut (mL) diisi di baris obat`;else if(x&&x.t&&r&&r!=='PO')x.txt=`${dq(x.t)} ${u==='IU'||unOth(u)?u:'mg'} per buah`;return x||(unOth(u)&&s.trim()?{u,txt:'tanpa kekuatan (tidak dihitung ke mL)'}:null)};
+// cari kekuatan + volume: "50 mg/2 mL", "50 mg/2cc", "Vial 1 g dilarutkan 10 mL", "Ampul 2 mL 50 mg"
+function dzMx(t,U){const W='(\\d+(?:\\.\\d+)?)\\s*('+U+')(?![a-z])',V='(\\d+(?:\\.\\d+)?)?\\s*(?:ml|cc)(?![a-z])';
+ let m=t.match(new RegExp(W+'\\s*(?:\\/|per|dalam|dlm|=)\\s*'+V,'i'));if(m)return {q:+m[1],w:m[2],ml:m[3]===undefined?1:+m[3]};
+ m=t.match(new RegExp(W,'i'));if(!m)return null;const o={q:+m[1],w:m[2]},mix=/larut|encer|pelarut/i.test(t);
+ if(mix||/amp|vial|fla[ck]on|inj|spuit/i.test(t)){const L=[...t.replace(m[0],' ').matchAll(/(\d+(?:\.\d+)?)\s*(?:ml|cc)(?![a-z])/gi)];if(L.length===1||mix&&L.length)o.ml=+L[L.length-1][1]}return o}
+function dzParseF(s,u){s=s.trim().replace(/\s+/g,' ');if(!s)return null;const f4=x=>+x.toFixed(4);
+ const iu=u==='IU',ot=unOth(u),t=(iu?s.replace(/\.(?=\d{3}(?!\d))/g,''):s).replace(/(\d),(\d)/g,'$1.$2'),mul={g:1000,gr:1000,gram:1000,mg:1};
+ const m=dzMx(t,iu?'(?:juta|jt)?\\s*(?:iu|ui|unit|u)':ot?u.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'):'gram|gr|g|mg|mcg|µg|μg|ug'),nm=iu||ot?u:'mg',k=iu||ot?{u}:{};
+ if(!m){const p=!iu&&!ot&&!/salep|krim|cream|gel\b/i.test(t)&&t.match(/(\d+(?:\.\d+)?)\s*%/);return p&&+p[1]>0?{c:+p[1]*10,txt:`${dc(f4(+p[1]*10))} mg/mL`}:null}
+ const q=m.q*(iu?(/juta|jt/i.test(m.w)?1e6:1):ot?1:mul[m.w.toLowerCase()]||0.001);if(!(q>0))return null;
+ if(m.ml!==undefined){const c=q/m.ml;return c>0&&isFinite(c)?{c,...k,txt:`${dq(f4(c))} ${nm}/mL`}:null}
+ return {t:q,...k,txt:`${dq(f4(q))} ${nm} per tablet/kapsul/bungkus${iu||ot?'':' — bisa dipuyerkan'}`}}
+// sediaan lama yang dulu terbaca sebagai tablet padahal menyebut volume dibaca ulang
+const fmFix=(x,u)=>{if(x.t&&!x.c){const y=dzParseF(x.l,u);if(y&&y.c)return {...x,c:y.c,t:0}}return x};
+// volume pelarut per sediaan (diingat)
+const PVK='edsoap.pvol.v1';let PV={};try{PV=JSON.parse(localStorage.getItem(PVK)||'{}')||{}}catch(e){}
+const pvSave=()=>{try{localStorage.setItem(PVK,JSON.stringify(PV));return true}catch(e){return false}};
+dzBuild();
 function dzFillF(row,sel){const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],L=dzAllF(d,R);
  row.querySelector('.dzf').innerHTML=L.map((f,i)=>`<option value="${i}" data-l="${esc(f[0])}">${esc(f[0])}${f[3]?' ★':''}</option>`).join('');
  if(sel!=null){const o=[...row.querySelectorAll('.dzf option')].find(x=>x.dataset.l===sel);if(o)row.querySelector('.dzf').value=o.value}
@@ -1326,16 +1433,18 @@ function dzAdd(k,st){let d=DZ.find(x=>x.k===k);
  <div class="dzfw"><label>Indikasi (opsional)<input class="dzin" type="text" placeholder="mis. demam, otitis media" autocomplete="off"></label><div class="chips dzil"></div><div class="dzfb"><button type="button" class="lnk dzinew">+ Dosis / satuan / indikasi lain</button><button type="button" class="lnk dzidel" hidden>Lupakan indikasi ini</button></div></div>
  <label class="dzkgw"><span class="dzkgl"></span><input class="dzkg" type="number" step="any" inputmode="decimal"></label>
  <span class="dzinfw g" hidden><label>Obat dalam spuit (mg)<input class="dzmg" type="number" step="any" inputmode="decimal"></label><label>Volume pelarut (mL)<input class="dzml" type="number" step="any" inputmode="decimal"></label></span>
+ <label class="dzvw ukw" hidden>Volume setelah dilarutkan (mL)<input class="dzvol" type="number" step="any" min="0" inputmode="decimal" placeholder="mis. 10"></label>
  <label class="dzpw" hidden>Puyer (jumlah bungkus)<input class="dzn" type="number" inputmode="numeric" value="10"></label></div>
  <div class="dzo"></div><label class="tog2"><input type="checkbox" class="dzp" checked> Masukkan ke Plan</label></div>`);
  const row=$('dzl').lastElementChild;
- if(st){row.querySelector('.dzreg').value=st[1];dzForms(row);if(st[3]==='')st[3]=row.querySelector('.dzkg').value;{const R=d.reg[+st[1]];if(R&&st[2]&&!/^\d+$/.test(st[2])&&!dzAllF(d,R).some(f=>f[0]===st[2])){const x=dzPF(st[2],R.u);if(x){(ukFT[k]=ukFT[k]||[]).push({l:st[2],r:R.r,c:x.c,t:x.t,u:x.u});dzFillF(row)}}const o=[...row.querySelectorAll('.dzf option')].find(x=>x.dataset.l===st[2]);if(o)row.querySelector('.dzf').value=o.value;else if(/^\d+$/.test(st[2])&&row.querySelector(`.dzf option[value="${st[2]}"]`))row.querySelector('.dzf').value=st[2]}dzDelVis(row);row.querySelector('.dzkg').value=st[3];row.querySelector('.dzn').value=st[4];row.querySelector('.dzmg').value=st[5];row.querySelector('.dzml').value=st[6];row.querySelector('.dzp').checked=st[7];if(st[9]!=null){const i=row.querySelector('.dzin'),R=d.reg[+st[1]];i.value=st[9];if(R&&R.e&&R.e.i===st[9])i.dataset.auto=1;else delete i.dataset.auto}inRow(row)}
+ if(st){row.querySelector('.dzreg').value=st[1];dzForms(row);if(st[3]==='')st[3]=row.querySelector('.dzkg').value;{const R=d.reg[+st[1]];if(R&&st[2]&&!/^\d+$/.test(st[2])&&!dzAllF(d,R).some(f=>f[0]===st[2])){const x=dzPF(st[2],R.u);if(x){(ukFT[k]=ukFT[k]||[]).push({l:st[2],r:R.r,c:x.c,t:x.t,u:x.u});dzFillF(row)}}const o=[...row.querySelectorAll('.dzf option')].find(x=>x.dataset.l===st[2]);if(o)row.querySelector('.dzf').value=o.value;else if(/^\d+$/.test(st[2])&&row.querySelector(`.dzf option[value="${st[2]}"]`))row.querySelector('.dzf').value=st[2]}dzDelVis(row);row.querySelector('.dzkg').value=st[3];row.querySelector('.dzn').value=st[4];row.querySelector('.dzmg').value=st[5];row.querySelector('.dzml').value=st[6];row.querySelector('.dzp').checked=st[7];if(st[9]!=null){const i=row.querySelector('.dzin'),R=d.reg[+st[1]];i.value=st[9];if(R&&R.e&&R.e.i===st[9])i.dataset.auto=1;else delete i.dataset.auto}if(st[10]){const o=row.querySelector('.dzf').selectedOptions[0],x=row.querySelector('.dzvol');x.value=st[10];x.dataset.k=k+'|'+(o?o.dataset.l:'')}inRow(row)}
  else dzForms(row);return row}
-const dzSnap=()=>[...$('dzl').children].map(r=>{const o=r.querySelector('.dzf').selectedOptions[0];const R=DZ.find(x=>x.k===r.dataset.k).reg[+r.querySelector('.dzreg').value],a=[r.dataset.k,R.uid?'#'+R.uid:r.querySelector('.dzreg').value,o?o.dataset.l:'',...['.dzkg','.dzn','.dzmg','.dzml'].map(c=>r.querySelector(c).value),r.querySelector('.dzp').checked];const i=inN(r.querySelector('.dzin').value);if(R.uid||i)a.push(R.uid?R.e:null,i);return a});
+const dzSnap=()=>[...$('dzl').children].map(r=>{const o=r.querySelector('.dzf').selectedOptions[0];const R=DZ.find(x=>x.k===r.dataset.k).reg[+r.querySelector('.dzreg').value],a=[r.dataset.k,R.uid?'#'+R.uid:r.querySelector('.dzreg').value,o?o.dataset.l:'',...['.dzkg','.dzn','.dzmg','.dzml'].map(c=>r.querySelector(c).value),r.querySelector('.dzp').checked];const i=inN(r.querySelector('.dzin').value),vo=r.querySelector('.dzvw').hidden?'':r.querySelector('.dzvol').value;if(R.uid||i||vo)a.push(R.uid?R.e:null,i);if(vo)a.push(vo);return a});
 function dzCalc(row,age,wt,bsa){
- const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],F=dzAllF(d,R)[+row.querySelector('.dzf').value];
- const out=row.querySelector('.dzo'),pw=row.querySelector('.dzpw');pw.hidden=true;
+ const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],inj=dzInj(R.r);let F=dzAllF(d,R)[+row.querySelector('.dzf').value];
+ const out=row.querySelector('.dzo'),pw=row.querySelector('.dzpw'),vw=row.querySelector('.dzvw'),vi=row.querySelector('.dzvol');pw.hidden=vw.hidden=true;
  const warn=[R.w?R.w(age,wt):''].filter(Boolean),note=R.uid?['★ Dosis tambahan Anda, bukan dari Shann.',R.x].filter(Boolean).join(' '):d.x||'';
+ if(inj&&F&&dzOral(F[0])){warn.push(`Sediaan “${F[0]}” bukan untuk suntikan — pilih atau tambah ampul/vial.`);F=null}
  if(age!=null&&age>=18)warn.unshift('Pasien dewasa: gunakan dosis dewasa.');
  const W=h=>{out.innerHTML=h+(warn.length?`<p class="dzw">⚠ ${warn.map(esc).join(' ')}</p>`:'')+(note?`<p class="hint">${esc(note)}</p>`:'')};
  if(wt==null&&R.t!=='fix'&&R.t!=='flat'){W('<p class="dzw">Isi BB pasien di bagian Pasien.</p>');return null}
@@ -1364,9 +1473,15 @@ function dzCalc(row,age,wt,bsa){
   if(R.max&&mg>R.max){mg=R.max;cap=true}}
  if(R.uid&&R.t!=='flat'&&unWhole(R.u)){const x=Math.max(1,Math.round(mg));if(Math.abs(x-mg)>0.005){basis+=`, dibulatkan dari ${dc(dzR(mg))}`;if(Math.abs(x-mg)/mg>0.1)warn.push(`Pembulatan mengubah dosis > 10% (hitungan ${dc(dzR(mg))} ${R.u}).`)}mg=x}
  mg=dzR(mg);const u=R.u||'mg';let pmg=mg;
- let prep='',plan='';
+ let prep='',plan='',fl=F?F[0]:'';
  if(u==='mL'){prep=`${dc(dzV(mg))} mL`;plan=prep}
  else if(F&&F[1]>0){const vol=dzV(mg/F[1]);if(vol<0.1)warn.push('Volume < 0,1 mL sulit diukur — encerkan dulu.');prep=`${dc(vol)} mL ${F[0].toLowerCase().startsWith('drops')?'drops':''}`.trim();plan=`${dc(vol)} mL`}
+ else if(F&&F[1]===0&&inj){vw.hidden=false;const kk=d.k+'|'+F[0];if(vi.dataset.k!==kk){vi.value=PV[kk]||'';vi.dataset.k=kk}
+  const V=parseFloat(String(vi.value).replace(',','.')),nv=Math.ceil(mg/F[2]-0.001);
+  if(V>0){const vol=dzV(mg/F[2]*V);if(vol<0.1)warn.push('Volume < 0,1 mL sulit diukur — encerkan lagi.');prep=plan=`${dc(vol)} mL`;fl=`${F[0]} dalam ${dc(V)} mL`;basis+=` · ${esc(fl)}`;if(nv>1)basis+=` · perlu ${nv} vial/ampul, masing-masing dilarutkan ${dc(V)} mL`}
+  else warn.unshift('Isi volume setelah dilarutkan (mL) untuk mendapat berapa mL yang disuntikkan.')}
+ else if(F&&F[1]===0&&R.r!=='PO'){const st=/^(bukal|sublingual)$/.test(R.r)?4:2,q=Math.max(1/st,Math.round(mg/F[2]*st)/st),lb=F[0].replace(/^./,c=>c.toLowerCase());pmg=dzR(q*F[2]);prep=`${frac(q)} × ${esc(lb)}`;plan=`${frac(q)} × ${lb}`;
+  if(Math.abs(pmg-mg)/mg>0.1)warn.push(`Sediaan ini memberi ${dc(pmg)} ${u} (selisih > 10% dari hitungan) — pilih kekuatan lain.`)}
  else if(F&&F[1]===0){const t=mg/F[2],N=Math.max(1,parseInt(row.querySelector('.dzn').value)||10);pw.hidden=false;
   const st_=F[0].replace(/^Tablet |^Kapsul /,''),tot=mg*N/F[2],totR=q4(tot),per=dzR(totR*F[2]/N),whole=q4(t)>=0.25&&Math.abs(q4(t)-t)<0.01;
   if(whole){prep=`${frac(q4(t))} tab ${esc(st_)}`;plan=`${frac(q4(t))} tab ${st_}`}
@@ -1375,23 +1490,29 @@ function dzCalc(row,age,wt,bsa){
   prep+=`<br><span class="hint">Puyer ${N} bungkus: ${frac(totR)} tab → ± ${dc(per)} ${u}/bungkus</span>`}
  else if(F&&F[1]===-1){prep=`${dc(mg)} mg (1 tube)`;plan='1 tube'}
  if(cap)warn.push('Dosis dibatasi maksimal.');
- W(`<p><b>${dq(mg)} ${u}</b>${prep&&u!=='mL'?` = <b>${prep}</b>`:''} ${fr?' — '+esc(fr):''}</p><p class="hint">${esc(basis)}${day?` · ${day}`:''}${R.max?` · maks ${dq(R.max)} ${u}/dosis`:''}${F&&(F[1]>0||F[1]===null)?` · ${esc(F[0])}`:''}</p>`);
- const fName=F&&(F[1]>0||F[1]===null)?` ${F[0].replace(/ \(.*\)$/,'').replace(/^./,c=>c.toLowerCase())}`:'';
+ W(`<p><b>${dq(mg)} ${u}</b>${prep&&u!=='mL'?` = <b>${prep}</b>${inj?' disuntikkan':''}`:u==='mL'&&inj?' disuntikkan':''} ${fr?' — '+esc(fr):''}</p><p class="hint">${esc(basis)}${day?` · ${day}`:''}${R.max?` · maks ${dq(R.max)} ${u}/dosis`:''}${F&&(F[1]>0||F[1]===null)?` · ${esc(F[0])}`:''}</p>`);
+ const fName=F&&(F[1]>0||F[1]===null||inj&&plan)?` ${fl.replace(/ \(.*\)$/,'').replace(/^./,c=>c.toLowerCase())}`:'';
  return R.r==='IV'||R.r==='IM'||R.r==='SC'?`inj ${d.n} ${dq(mg)} ${u}${plan&&u!=='mL'?` (${plan}${fName?' dari'+fName:''})`:!plan&&fName?` (${fName.trim()})`:''} ${R.r} ${fr}`.replace(/\s+/g,' ').trim()
   :`${d.n}${fName} ${u==='mL'||!plan?`${dq(mg)} ${u}${R.uid?'':` (${dq(pmg)} ${u})`}`:`${plan} (${dq(pmg)} ${u})`} ${R.r} ${fr}`.replace(/\s+/g,' ').trim()}
 function dzRun(){const age=n('age'),wt=n('wt'),ht=n('ht'),bsa=wt==null?null:ht?Math.sqrt(ht*wt/3600):(4*wt+7)/(wt+90);$('dzinfo').textContent=wt==null?'Isi BB (dan usia) pasien di bagian Pasien terlebih dahulu.':`Dihitung untuk BB ${dc(wt)} kg${age!=null?`, usia ${dc(age)} th`:''}. Bayi: isi usia desimal (mis. 0,5 = 6 bulan).`;
  return [...$('dzl').children].map(r=>{const l=dzCalc(r,age,wt,bsa),i=inN(r.querySelector('.dzin').value);return l&&r.querySelector('.dzp').checked?l+(i?` (indikasi: ${i})`:''):null}).filter(Boolean)}
+const dzRt=row=>DZ.find(y=>y.k===row.dataset.k).reg[+row.querySelector('.dzreg').value].r,dzNo=r=>`Kekuatan belum terbaca — tulis seperti ${dzInj(r)?'"50 mg/2 mL" atau "Vial 1 g/10 mL"':'"160 mg/5 mL" atau "325 mg"'}.`;
 $('dzq').addEventListener('input',e=>{e.stopPropagation();dzList()});
+$('kneat').addEventListener('click',()=>{const a=$('kt'),old=a.value,s0=a.selectionStart,s1=a.selectionEnd,put=(i,j,x)=>{a.value=old.slice(0,i)+x+old.slice(j);a.dispatchEvent(new Event('input',{bubbles:true}))};let i,j,hd='';
+ if(s1-s0>15){i=s0;j=s1}else{const m=old.match(/^[ \t]*RPS[ \t]*:[ \t]*/im);if(!m){toast('Baris “RPS:” tidak ditemukan — blok dulu teks yang mau dirapikan');return}
+  i=m.index+m[0].length;const rest=old.slice(i),e=rest.search(/\n[ \t]*(?:RP[A-Z]\w*|R\.?[ \t]*\w+|Riwayat[ \t]+(?:penyakit|pengobatan|alergi|keluarga|sosial)[^\n:]{0,20}|Alergi|O|A|P|KU|TTV|TD|Dx|Status[^\n:]{0,20}|St\.?[^\n:]{0,20})[ \t]*[\/:]/i);j=i+(e<0?rest.length:e);while(j>i&&/\s/.test(old[j-1]))j--;if(!/\s$/.test(old.slice(0,i)))hd=' '}
+ const src=old.slice(i,j);if(!src.trim()||src.trim()==='-'){toast('RPS masih kosong');return}const r=rpsNeat(src);if(!r.log.length){$('krpsu').hidden=true;toast('RPS sudah rapi');return}
+ put(i,j,hd+r.t);rpsBar($('krpsu'),r,()=>{a.value=old;a.dispatchEvent(new Event('input',{bubbles:true}))})});
 $('dzcat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.stopPropagation();$('dzcat').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));dzList()},true);
 $('dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzadd');if(!b)return;e.stopPropagation();dzAdd(b.dataset.k);gen();if(typeof markDirty==='function')setTimeout(markDirty,0)},true);
 $('dzl').addEventListener('change',e=>{if(e.target.classList.contains('dzreg'))dzForms(e.target.closest('.dzr'));if(e.target.classList.contains('dzf'))dzDelVis(e.target.closest('.dzr'))},true);
-$('dzl').addEventListener('input',e=>{if(!e.target.classList.contains('dzft'))return;e.stopPropagation();const row=e.target.closest('.dzr'),x=dzPF(e.target.value,DZ.find(y=>y.k===row.dataset.k).reg[+row.querySelector('.dzreg').value].u);row.querySelector('.dzfp').textContent=!e.target.value.trim()?'':x?'Terbaca: '+x.txt:'Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".'},true);
+$('dzl').addEventListener('input',e=>{if(!e.target.classList.contains('dzft'))return;e.stopPropagation();const row=e.target.closest('.dzr'),x=dzPF(e.target.value,DZ.find(y=>y.k===row.dataset.k).reg[+row.querySelector('.dzreg').value].u,dzRt(row));row.querySelector('.dzfp').textContent=!e.target.value.trim()?'':dzInj(dzRt(row))&&dzOral(e.target.value)?'Sediaan ini bukan untuk suntikan — tulis ampul atau vial.':x?'Terbaca: '+x.txt:dzNo(dzRt(row))},true);
 $('dzl').addEventListener('keydown',e=>{if(e.target.classList.contains('dzft')&&e.key==='Enter'){e.preventDefault();e.target.closest('.dzr').querySelector('.dzfs').click()}},true);
 $('dzl').addEventListener('click',e=>{const b=e.target.closest('.dzaddf,.dzdelf,.dzfs,.dzfc');if(!b)return;e.stopPropagation();const row=b.closest('.dzr'),d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],nf=row.querySelector('.dznf');
- if(b.classList.contains('dzaddf')){nf.hidden=false;row.querySelector('.dzft').value='';row.querySelector('.dzfp').textContent='';row.querySelector('.dzft').focus();return}
+ if(b.classList.contains('dzaddf')){nf.hidden=false;row.querySelector('.dzft').placeholder=dzInj(R.r)?'mis. Ampul 50 mg/2 mL, Vial 1 g/10 mL':'mis. Sirup 160 mg/5 mL, Tablet 325 mg';row.querySelector('.dzft').value='';row.querySelector('.dzfp').textContent='';row.querySelector('.dzft').focus();return}
  if(b.classList.contains('dzfc')){nf.hidden=true;return}
  const refresh=keep=>{$('dzl').querySelectorAll(`.dzr[data-k="${d.k}"]`).forEach(r=>{const o=r.querySelector('.dzf').selectedOptions[0];dzFillF(r,r===row&&keep!==undefined?keep:o?o.dataset.l:null)});gen();if(typeof markDirty==='function')setTimeout(markDirty,0)};
- if(b.classList.contains('dzfs')){const raw=row.querySelector('.dzft').value.trim(),x=dzPF(raw,R.u);if(!x){row.querySelector('.dzfp').textContent='Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".';return}
+ if(b.classList.contains('dzfs')){const raw=row.querySelector('.dzft').value.trim(),x=dzPF(raw,R.u,R.r);if(dzInj(R.r)&&dzOral(raw)){row.querySelector('.dzfp').textContent='Sediaan ini bukan untuk suntikan — tulis ampul atau vial.';return}if(!x){row.querySelector('.dzfp').textContent=dzNo(R.r);return}
   const lab=raw.replace(/^./,c=>c.toUpperCase());if(dzAllF(d,R).some(f=>f[0].toLowerCase()===lab.toLowerCase())){row.querySelector('.dzfp').textContent='Sediaan ini sudah ada di daftar.';return}
   (UF[d.k]=UF[d.k]||[]).push({l:lab,r:R.r,c:x.c,t:x.t,...(x.u?{u:x.u}:{})});if(!ufSave())toast('Gagal menyimpan sediaan di perangkat ini');else toast(`Sediaan disimpan untuk ${d.n}`);nf.hidden=true;refresh(lab);return}
  if(b.classList.contains('dzdelf')){const f=dzAllF(d,R)[+row.querySelector('.dzf').value];if(!f||!f[3])return;UF[d.k]=(UF[d.k]||[]).filter(x=>!(x.l===f[0]&&x.r===R.r));if(!UF[d.k].length)delete UF[d.k];ufSave();toast('Sediaan dihapus');refresh(null)}},true);
@@ -1419,11 +1540,11 @@ function ukRead(){const E=[],num=s=>+String(s).replace(',','.'),un=uq('un').valu
  const e={n:n_.replace(/^./,c=>c.toUpperCase()),r:uq('r').value,u,t,d:d.length===2?[Math.min(...d),Math.max(...d)]:[d[0],d[0]],fr:rate?'':uq('fr').value.replace(/\s+/g,' ').trim(),max:rate?0:big(uq('max').value),md:rate?0:big(uq('md').value),f:[],x:uq('x').value.replace(/\s+/g,' ').trim(),...(inN(uq('i').value)?{i:inN(uq('i').value)}:{})};
  if(Number.isNaN(e.max)||Number.isNaN(e.md))E.push('dosis maksimal (angka saja)');
  const fq=ukFreq(e.fr);if(t==='kgd'&&(!fq||fq[0]!==fq[1]))E.push('frekuensi pasti (mis. tiap 8 jam) supaya dosis harian bisa dibagi');
- const fl=[];if(u!=='mL')uq('f').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(l=>{let x=dzPF(l,u);if(rate&&x&&!x.c)x=null;fl.push([l,x]);if(x)e.f.push({l:l.replace(/^./,c=>c.toUpperCase()),c:x.c||0,t:x.t||0});else E.push(`kekuatan sediaan “${l}”`)});
+ const fl=[];if(u!=='mL')uq('f').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(l=>{let x=dzPF(l,u,uq('r').value);if(dzInj(uq('r').value)&&dzOral(l)){fl.push([l,null,1]);E.push(`sediaan “${l}” bukan untuk suntikan`);return}if(rate&&x&&!x.c)x=null;fl.push([l,x]);if(x)e.f.push({l:l.replace(/^./,c=>c.toUpperCase()),c:x.c||0,t:x.t||0});else E.push(`kekuatan sediaan “${l}”`)});
  return {e,E,fl,fq}}
 function ukPrev(){const {e,E,fl,fq}=ukRead(),rate=unRate(e.t);$('ukfw').hidden=e.u==='mL';['fr','max','md'].forEach(k=>uq(k).closest('label').hidden=rate);$('ukf').querySelector('[data-fr]').parentElement.hidden=rate;$('und').hidden=!UN.some(x=>unK(x)===e.u+'|'+e.t);
  $('ukdl').textContent={flat:'Dosis per kali (tetap)',m2:'Dosis per m² LPT',rh:'Dosis per kgBB per jam',rm:'Dosis per kgBB per menit'}[e.t]||'Dosis per kgBB';
- $('ukfp').innerHTML=fl.map(([l,x])=>x?`✓ ${esc(l)} → ${esc(x.txt)}`:`⚠ ${esc(l)} — kekuatan belum terbaca, tulis seperti ${rate?`“50 ${esc(e.u)}/50 mL” (per mL)`:e.u==='IU'?'“100.000 IU/mL”':'“120 mg/5 mL” atau “500 mg”'}`).join('<br>');
+ $('ukfp').innerHTML=fl.map(([l,x,no])=>no?`⚠ ${esc(l)} — bukan untuk suntikan, tulis ampul atau vial`:x?`✓ ${esc(l)} → ${esc(x.txt)}`:`⚠ ${esc(l)} — kekuatan belum terbaca, tulis seperti ${rate?`“50 ${esc(e.u)}/50 mL” (per mL)`:e.u==='IU'?'“100.000 IU/mL”':dzInj(e.r)?'“50 mg/2 mL” atau “Vial 1 g/10 mL”':'“120 mg/5 mL” atau “500 mg”'}`).join('<br>');
  const o=$('ukp');if(!(e.d[0]>0)){o.innerHTML='';return}
  const w0=n('wt'),w=w0||10,div=e.t==='kgd'?(fq&&fq[0]===fq[1]?fq[0]:null):1;if(!div){o.innerHTML='<p class="hint">Isi frekuensi untuk melihat contoh hitungan.</p>';return}
  const ht=n('ht'),bs=w0&&ht?Math.sqrt(ht*w/3600):(4*w+7)/(w+90),fk=e.t==='flat'?1:e.t==='m2'?bs:w,who=e.t==='flat'?'Contoh':`Contoh ${w0?'pasien ini':'anak'} BB ${dc(w)} kg${e.t==='m2'?`, LPT ${dc(Math.round(bs*100)/100)} m²`:''}`;
@@ -1431,7 +1552,7 @@ function ukPrev(){const {e,E,fl,fq}=ukRead(),rate=unRate(e.t);$('ukfw').hidden=e
   o.innerHTML=`<p>${who}: <b>${g(...a.map(dzR))} ${esc(e.u)}/jam</b>${c&&e.u!=='mL'?` = <b>${g(...a.map(x=>dzV(x/c)))} mL/jam</b> ${esc(e.f[0].l)}`:''}.</p><p class="hint">${c?'':'Isi sediaan atau pengenceran per mL untuk mendapat mL/jam. '}Cocokkan dengan sumber Anda.</p>`;return}
  const one=e.d.map(k=>{let x=k*fk;if(e.t==='kgd'){if(e.md)x=Math.min(x,e.md);x/=div}if(e.max)x=Math.min(x,e.max);if(e.t!=='flat'&&unWhole(e.u))x=Math.max(1,Math.round(x));return dzR(x)}),rg=(a,b)=>a===b?dq(a):`${dq(a)}–${dq(b)}`,m=unMul(e.u),F=e.f[0];
  let h=`<p>${who}: <b>${rg(...one)} ${esc(e.u)}</b> per kali${e.fr?' '+esc(e.fr):''}`;
- if(F&&F.c)h+=` = <b>${rg(dzV(one[0]/(F.c*m)),dzV(one[1]/(F.c*m)))} mL</b> ${esc(F.l)}`;else if(F&&F.t)h+=` = ${rg(dzR(one[0]/(F.t*m)),dzR(one[1]/(F.t*m)))} × ${esc(F.l)}`;
+ if(F&&F.c)h+=` = <b>${rg(dzV(one[0]/(F.c*m)),dzV(one[1]/(F.c*m)))} mL</b> ${esc(F.l)}`;else if(F&&F.t&&dzInj(e.r))h+=` — mL dihitung setelah volume pelarut diisi, atau tulis langsung “${esc(F.l)}/10 mL”`;else if(F&&F.t)h+=` = ${rg(dzR(one[0]/(F.t*m)),dzR(one[1]/(F.t*m)))} × ${esc(F.l)}`;
  h+='.</p>';if(fq&&fq[1]!==1||e.t==='kgd'){const a=one[0]*(fq?fq[0]:1),b=one[1]*(fq?fq[1]:1);h+=`<p class="hint">Total sehari: ${rg(dzR(a),dzR(b))} ${esc(e.u)}${e.t==='kg'||e.t==='kgd'?` (${rg(dzR(a/w),dzR(b/w))} ${esc(e.u)}/kg/hari)`:''}. Cocokkan dengan sumber Anda.</p>`}
  const bi=DZ.slice(0,DZN).find(d=>ukNm(d.n)===ukNm(e.n));
  if(bi){const inj=r=>/^(IV|IM|SC)$/.test(r),S=bi.reg.filter(r=>!r.uid&&r.t==='kg'&&!r.u&&inj(r.r)===inj(e.r)),hi=Math.max(0,...S.map(r=>r.d[1])),k=(e.t==='kg'||e.t==='kgd')&&/^(mg|mcg|g|ng)$/.test(e.u)?e.d[1]/unMul(e.u)/div:0;
@@ -1451,6 +1572,8 @@ function ukGo(){if(!$('unb').hidden&&$('unn').value.trim()){if(!unOk(unRead())){
 $('ukadd').addEventListener('click',e=>{e.stopPropagation();const q=v('dzq').trim(),hit=q&&DZ.some(d=>d.n.toLowerCase().includes(q.toLowerCase()));ukOpen(null,q&&!hit?q.replace(/^./,c=>c.toUpperCase()):'')});
 ['input','change'].forEach(ev=>$('ukf').addEventListener(ev,e=>{e.stopPropagation();
  if(e.target.dataset.u==='d'&&ev==='input'){const m=e.target.value.match(/([a-zµμ][a-zµμ ]*)\/\s*(kg|m2|m²).*$/i),x=m&&unParse(m[0]);if(x&&unOk(x)){const o=[...uq('un').options].find(o=>o.value.toLowerCase()===unK(x).toLowerCase());if(o){uq('un').value=o.value;$('unb').hidden=true}else unOpen(x.u,x.t,true)}}
+ if(e.target.dataset.u==='r'&&ev==='change'&&dzInj(uq('r').value))uq('f').value=uq('f').value.split('\n').filter(l=>!dzOral(l)).join('\n');
+ if(e.target.dataset.u==='r'||ev==='change'||ev==='input')uq('f').placeholder=dzInj(uq('r').value)?'Ampul 50 mg/2 mL\nVial 1 g/10 mL':'Sirup 75 mg/5 mL\nKapsul 150 mg';
  if(e.target.id==='unn'||e.target.id==='unt'){if(e.target.id==='unn'){const p=unParse($('unn').value);if(p.t)$('unt').value=p.t}unPrev();return}
  $('ukm').textContent='';ukPrev()}));
 $('ukf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(e.target.id==='unn')unGo();else ukGo()}});
@@ -1464,11 +1587,11 @@ $('dzlist').addEventListener('click',e=>{if(!e.target.closest('.uknew'))return;e
 $('f').addEventListener('reset',()=>{ukClose();setTimeout(()=>{unOpts('mg|kg');planFilt();dzList();drqRender()},0)});
 let ukSrc=-1;
 $('dzl').addEventListener('input',e=>{if(e.target.classList.contains('dzin')){delete e.target.dataset.auto;inRow(e.target.closest('.dzr'))}},true);
-$('dzl').addEventListener('change',e=>{if(e.target.classList.contains('dzin'))inKeep(e.target.closest('.dzr'))},true);
+$('dzl').addEventListener('change',e=>{if(e.target.classList.contains('dzvol')&&e.target.dataset.k){const x=+e.target.value;if(x>0)PV[e.target.dataset.k]=x;else delete PV[e.target.dataset.k];pvSave();syAuto()}if(e.target.classList.contains('dzin'))inKeep(e.target.closest('.dzr'))},true);
 $('dzl').addEventListener('keydown',e=>{if(e.target.classList.contains('dzin')&&e.key==='Enter'){e.preventDefault();e.target.blur()}},true);
 $('dzl').addEventListener('click',e=>{const b=e.target.closest('.dzic,.dzidel,.dzinew');if(!b)return;e.stopPropagation();const row=b.closest('.dzr'),k=row.dataset.k,i=row.querySelector('.dzin');
  if(b.classList.contains('dzinew')){const d=DZ.find(x=>x.k===k),R=d.reg[+row.querySelector('.dzreg').value],inf=R.t==='inf';
-  ukOpen(null,d.n);uq('r').value=R.r;unOpts(inf||!R.uid&&R.t==='fix'?(R.u||'mg')+'|kg':(R.u||'mg')+'|'+(UNT[R.t]?R.t:'kg'));if(R.u!=='mL')uq('f').value=dzAllF(d,R).map(f=>f[0]).filter(l=>dzPF(l,R.u)).join('\n');uq('i').value=R.e&&R.e.i===inN(i.value)?'':i.value;ukSrc=[...$('dzl').children].indexOf(row);$('ukt').textContent=`${d.n}: dosis baru`;ukPrev();uq(uq('i').value?'d':'i').focus();return}
+  ukOpen(null,d.n);uq('r').value=R.r;unOpts(inf||!R.uid&&R.t==='fix'?(R.u||'mg')+'|kg':(R.u||'mg')+'|'+(UNT[R.t]?R.t:'kg'));if(R.u!=='mL')uq('f').value=dzAllF(d,R).map(f=>f[0]).filter(l=>dzPF(l,R.u,R.r)&&!(dzInj(R.r)&&dzOral(l))).join('\n');uq('i').value=R.e&&R.e.i===inN(i.value)?'':i.value;ukSrc=[...$('dzl').children].indexOf(row);$('ukt').textContent=`${d.n}: dosis baru`;ukPrev();uq(uq('i').value?'d':'i').focus();return}
  if(b.classList.contains('dzic')){i.value=b.textContent;delete i.dataset.auto}
  else{const t=inN(i.value).toLowerCase();IN[k]=(IN[k]||[]).filter(x=>x.toLowerCase()!==t);if(!IN[k].length)delete IN[k];inSave();i.value='';delete i.dataset.auto;syAuto();toast('Indikasi dihapus dari daftar')}
  inAll(k);gen();if(typeof markDirty==='function')setTimeout(markDirty,0)},true);
@@ -2418,7 +2541,7 @@ function restore(S){
   $('f').reset();document.querySelectorAll('.chip[data-s]').forEach(b=>b.dataset.s=0);document.querySelectorAll('#sym .cust').forEach(b=>b.remove());
   $('dxl').innerHTML='';$('rxl').innerHTML='';$('lokl').innerHTML='';$('dzl').innerHTML='';(S.dz||[]).forEach(s=>dzAdd(s[0],s));
   (S.cust||[]).forEach(t=>$('sym').insertAdjacentHTML('beforeend',`<button type="button" class="chip tri cust" data-s="0">${esc(t)}</button>`));
-  Object.entries(S.F||{}).forEach(([id,x])=>{const el=$(id);if(!el||/^(dzq|planin|drqin|unn|unt)$/.test(id)||!$('f').contains(el))return;if(el.type==='checkbox')el.checked=!!x;else el.value=x});
+  Object.entries(S.F||{}).forEach(([id,x])=>{const el=$(id);if(!el||/^(dzq|planin|drqin|unn|unt)$/.test(id)||!$('f').contains(el))return;if(el.type==='checkbox')el.checked=!!x;else el.value=el.dataset.tri&&x===true?'1':x});
   Object.entries(S.R||{}).forEach(([nm,x])=>{document.querySelectorAll(`input[type=radio][name="${nm}"]`).forEach(el=>{if(el.value===x)el.checked=true})});
   ((S.C||{}).plan||[]).forEach(([k])=>{if(![...$('plan').querySelectorAll('.chip')].some(b=>ckey(b)===k))$('plan').insertAdjacentHTML('beforeend',`<button type="button" class="chip bin upc" data-s="0">${esc(k)}</button>`)});
   Object.entries(S.C||{}).forEach(([id,arr])=>{const box=$(id);if(!box)return;arr.forEach(([k,s])=>{const b=[...box.querySelectorAll('.chip[data-s]')].find(x=>ckey(x)===k);if(b)b.dataset.s=s})});
@@ -2481,7 +2604,7 @@ async function shareKeep(title,text,nid){
 }
 $('keep1').addEventListener('click',()=>shareKeep(keepTitle(metaOf()),$('soap').value));
 const B64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function packBk(full){const o={app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD,pdrug:UK,punit:UN,pind:IN,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}};
+async function packBk(full){const o={app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD,pdrug:UK,punit:UN,pvol:PV,pind:IN,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}};
   if(full)o.img=await Promise.all((await imgEvery()).map(async x=>{const{blob,...m}=x;return {...m,type:blob.type,data:B64(new Uint8Array(await blob.arrayBuffer()))}}));
   const t=JSON.stringify(o);
   if(!('CompressionStream' in window))return t;
@@ -2499,6 +2622,7 @@ function importBk(d,len){
   if(d&&Array.isArray(d.ktpl)&&d.ktpl.length){d.ktpl.forEach(x=>{if(x&&x.n&&typeof x.t==='string'&&!KTPL.some(y=>y.n===x.n&&y.t===x.t))KTPL.push(x)});kSet(KM.tk,KTPL);kRenderTpl()}
   if(d&&Array.isArray(d.ksnip)){d.ksnip.forEach(x=>{if(x&&x.k&&!KSN.some(y=>y.k===x.k))KSN.push(x)});kSet(KM.sk,KSN);kRenderSn()}
   if(d&&Array.isArray(d.drug)){d.drug.forEach(x=>{if(x&&x.n&&!DALL().some(y=>dNorm(y[0])===dNorm(x.n)))UD.push(x)});udSave();drqRender()}
+  if(d&&d.pvol&&typeof d.pvol==='object'){Object.entries(d.pvol).forEach(([k,x])=>{if(+x>0&&!PV[k])PV[k]=+x});pvSave()}
   if(d&&Array.isArray(d.punit)){d.punit.forEach(x=>{if(unOk(x)&&!UN.some(y=>unK(y)===unK(x)))UN.push({u:x.u,t:x.t})});unSave();unOpts()}
   if(d&&Array.isArray(d.pdrug)){d.pdrug.forEach(x=>{if(ukOk(x)&&!UK.some(y=>ukId(y)===ukId(x)))UK.push(x)});ukSave();ukApply()}
   if(d&&d.pind&&typeof d.pind==='object'){Object.entries(d.pind).forEach(([k,a])=>{if(Array.isArray(a))a.forEach(t=>{t=typeof t==='string'?inN(t):'';if(t&&!inHas(k,t))(IN[k]=IN[k]||[]).push(t)})});inSave();inAll()}
@@ -2552,6 +2676,7 @@ const syDz=()=>$('dzl').querySelectorAll('.dzr').forEach(r=>{const o=r.querySele
 const SYC={
  plan:{get:()=>UP,set:a=>{UP=a;upSave();planRender()},key:x=>String(x)},
  pind:{get:()=>Object.entries(IN).flatMap(([k,a])=>(a||[]).map(t=>({k,t}))),set:a=>{const o={};a.forEach(x=>{if(x&&x.k&&typeof x.t==='string')(o[x.k]=o[x.k]||[]).push(x.t)});IN=o;inSave();inAll()},key:x=>JSON.stringify([x.k,x.t.toLowerCase()])},
+ pvol:{get:()=>Object.entries(PV).map(([k,x])=>({k,x})),set:a=>{const o={};a.forEach(y=>{if(y&&y.k&&+y.x>0)o[y.k]=+y.x});PV=o;pvSave()},key:y=>JSON.stringify([y.k,y.x])},
  punit:{get:()=>UN,set:a=>{UN=a.filter(unOk);unSave();unOpts()},key:x=>unK(x)},
  pdrug:{get:()=>UK.filter(ukV1),set:a=>{UK=[...a.filter(ukOk),...UK.filter(e=>!ukV1(e))];ukSave();ukApply()},key:x=>ukKey(x)},
  pdrug2:{get:()=>UK.filter(e=>!ukV1(e)),set:a=>{UK=[...UK.filter(ukV1),...a.filter(ukOk)];ukSave();ukApply()},key:x=>ukKey(x)},
