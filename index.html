@@ -78,6 +78,7 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .padd input{flex:1}
 .padd .btn{flex:0 0 auto;width:auto;padding:0 16px}
 #plancust .lnk{margin-right:6px}
+#drpb{display:flex;align-items:center;gap:10px;margin:0 0 10px}#drpb[hidden]{display:none}#drpb .btn{flex:0 0 auto}#drpd{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--acc);opacity:.15}#drpd.on{animation:drpk .35s ease-out}@keyframes drpk{0%{opacity:1;transform:scale(1.25)}100%{opacity:.15;transform:none}}@media(prefers-reduced-motion:reduce){#drpd.on{animation-timing-function:steps(1)}}
 .rpsu{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px}
 #plan .upc::after{content:" ★"}
 .ukw{grid-column:1/-1}.ukr{display:flex;gap:12px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line);padding:2px 0}.ukr span{flex:1;min-width:0}.ukr .lnk{flex:0 0 auto}#ukf .dzfb .btn{flex:1}#ukf textarea{font:inherit;font-weight:400;color:var(--ink)}#ukf .chip{min-height:36px;padding:6px 12px}
@@ -168,7 +169,7 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 <div id="kmw" hidden>
 <section class="kmsec">
 <div class="kmtop"><label class="kmtpl">Template<select id="ktpl"></select></label><button type="button" class="btn r" id="knew">+ Baru</button></div>
-<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><button type="button" class="btn o kb" id="kneat">✨ RPS</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="tdk">Tindakan</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
+<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><button type="button" class="btn o kb" id="kneat">✨ RPS</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="tdk">Tindakan</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button><button type="button" class="btn o kb" data-tool="drp">Tetesan</button></div>
 <div class="chips" id="ksn"></div>
 <div id="kcons" class="cons" hidden></div>
 <textarea id="kt" spellcheck="false" autocapitalize="sentences" placeholder="Pilih template lalu ketuk “+ Baru”, atau ketik bebas di sini."></textarea>
@@ -571,6 +572,22 @@ td.k{font-weight:700}
 <div class="big" id="hs"></div>
 <label class="tog2"><input type="checkbox" id="hsp"> Masukkan rumatan ke Plan</label>
 
+</section>
+
+<section id="drp"><h2>Tetesan infus</h2>
+<p class="hint">Kalkulator bantu, hasilnya tidak masuk ke SOAP. Tetes/menit = mL/jam × faktor tetes ÷ 60. Detik per tetes = 60 ÷ tetes/menit. Cocokkan faktor tetes dengan yang tertulis di kemasan set infus.</p>
+<div class="g"><label>Yang diketahui<select id="drpm"><option value="vw">Volume, waktu</option><option value="ml">mL per jam</option><option value="tp">Tetes per menit</option></select></label>
+<label>Set infus (tetes/mL)<select id="drpf"><option value="20">Makro 20</option><option value="15">Makro 15</option><option value="10">Makro 10</option><option value="60">Mikro 60</option><option value="x">Faktor lain…</option></select></label>
+<label id="drpxw" hidden>Faktor (tetes/mL)<input id="drpx" type="number" min="1" step="any" inputmode="decimal"></label>
+<label id="drprw" hidden>Kecepatan (mL/jam)<input id="drpr" type="number" min="0" step="any" inputmode="decimal"></label>
+<label id="drptw" hidden>Tetes per menit<input id="drpt" type="number" min="0" step="any" inputmode="decimal"></label>
+<label><span id="drpvl">Volume (mL)</span><input id="drpv" type="number" min="0" step="any" inputmode="decimal"></label>
+<label id="drpjw">Waktu (jam)<input id="drpj" type="number" min="0" step="any" inputmode="decimal"></label>
+<label id="drpnw">Waktu (menit)<input id="drpn" type="number" min="0" step="any" inputmode="decimal"></label></div>
+<div class="chips" id="drpvc" style="margin-top:8px"><button type="button" class="chip" data-v="100">100 mL</button><button type="button" class="chip" data-v="250">250 mL</button><button type="button" class="chip" data-v="500">500 mL</button><button type="button" class="chip" data-v="1000">1000 mL</button><button type="button" class="chip" id="drphs">Dari rumatan (BB)</button></div>
+<div class="chips" id="drphc" style="margin-top:6px"><button type="button" class="chip" data-h="0.25">15 menit</button><button type="button" class="chip" data-h="0.5">30 menit</button><button type="button" class="chip" data-h="1">1 jam</button><button type="button" class="chip" data-h="4">4 jam</button><button type="button" class="chip" data-h="6">6 jam</button><button type="button" class="chip" data-h="8">8 jam</button><button type="button" class="chip" data-h="12">12 jam</button><button type="button" class="chip" data-h="24">24 jam</button></div>
+<div class="big" id="drpo" aria-live="polite"></div>
+<div id="drpb" hidden><button type="button" class="btn o" id="drpgo">▶ Irama tetes</button><i id="drpd" aria-hidden="true"></i><span class="hint">Samakan tetesan di tabung dengan kedipan dan bunyinya.</span></div>
 </section>
 
 <section id="gz" hidden><h2>Status gizi anak (kurva WHO)</h2>
@@ -1938,13 +1955,45 @@ function resus(r){
   else SP=[{g:'c',t:`RL 30 mL/kg${w?' ('+rd(30*w)+' mL)':''} dalam ${inf?'1 jam':'30 menit'}, lalu 70 mL/kg${w?' ('+rd(70*w)+' mL)':''} dalam ${inf?'5 jam':'2,5 jam'}`}];
   return {O,P:SP,L:SL};
 }
+// ===== Tetesan infus: tetes/menit ↔ detik per tetes =====
+const DRS={20:'makro',60:'mikro'},dr1=x=>dc(Math.round(x*10)/10);
+const drSec=tp=>{const s=60/tp;return dc(s>=10?Math.round(s):s>=1?Math.round(s*10)/10:Math.round(s*100)/100)};
+const drDur=h=>{const m=Math.max(1,Math.round(h*60)),j=Math.floor(m/60),k=m%60;return [j?j+' jam':'',k?k+' menit':''].filter(Boolean).join(' ')};
+// rumatan → tetesan, dipakai juga di bagian Cairan rumatan
+const drOf=(ml,f)=>{const t=Math.max(1,Math.round(ml*f/60));return `${t} tpm ${DRS[f]} (1 tetes tiap ${drSec(t)} detik)`};
+function drpGet(){const m=v('drpm')||'vw',f=v('drpf')==='x'?n('drpx'):+(v('drpf')||20),V=n('drpv'),h=(n('drpj')||0)+(n('drpn')||0)/60;let ml=null,ex=null,miss='';
+ if(!(f>0))miss='faktor tetes';
+ else if(m==='vw'){if(!(V>0))miss='volume';else if(!(h>0))miss='waktu';else ml=V/h}
+ else if(m==='ml'){ml=n('drpr');if(!(ml>0))miss='kecepatan mL/jam'}
+ else{ex=n('drpt');if(!(ex>0))miss='tetes per menit';else ml=ex*60/f}
+ if(miss)return {miss};if(ex==null)ex=ml*f/60;const tp=Math.max(1,Math.round(ex));return {m,f,V:V>0?V:null,h:m==='vw'?h:V>0?V/ml:null,ml,ex,tp}}
+function drpCalc(){const m=v('drpm')||'vw',o=$('drpo'),x=drpGet();$('drpjw').hidden=$('drpnw').hidden=$('drphc').hidden=m!=='vw';$('drprw').hidden=m!=='ml';$('drptw').hidden=m!=='tp';$('drpxw').hidden=v('drpf')!=='x';$('drpvl').textContent=m==='vw'?'Volume (mL)':'Volume (mL), opsional';
+ $('drpb').hidden=!!x.miss;if(x.miss){o.innerHTML=`<span>Isi ${x.miss}.</span>`;drpStop();return null}
+ const W=[],{f,tp,ml,ex}=x,sl=Math.abs(tp-ex)/ex,q=tp>=20?15:30;
+ if(f<60&&tp<10)W.push(`Terlalu lambat untuk set makro. Pakai mikro ${Math.max(1,Math.round(ml))} tpm atau infusion pump.`);else if(f===60&&ml>100)W.push(`Terlalu cepat untuk set mikro. Pakai makro 20: ${Math.round(ml/3)} tpm.`);else if(tp>120)W.push('Sulit dihitung dengan mata. Atur dengan infusion pump atau pantau volume yang masuk.');
+ if(sl>0.05)W.push(`Pembulatan mengubah kecepatan ${Math.round(sl*100)}% (hitungan tepat ${dr1(ex)} tpm).`);
+ o.innerHTML=`<span>${dr1(ml)} mL/jam${x.V?` · ${dc(x.V)} mL ${m==='vw'?'dalam':'habis dalam ±'} ${drDur(x.h)}`:''} · set ${dc(f)} tetes/mL</span><b>${tp} tetes/menit</b><b>1 tetes tiap ${drSec(tp)} detik</b><span>${tp>60?`≈ ${dr1(tp/60)} tetes per detik · `:''}Cek cepat: ± ${Math.round(tp*q/60)} tetes dalam ${q} detik</span>`+(W.length?`<span class="dzw">⚠ ${W.map(esc).join(' ')}</span>`:'')
+  +`<span>Set lain: ${[20,15,60].filter(y=>y!==f).map(y=>{const t=Math.max(1,Math.round(ml*y/60));return `${y===60?'mikro 60':'makro '+y}: ${t} tpm (${drSec(t)} detik/tetes)`}).join(' · ')}</span>`;
+ if(drpT&&drpT.tp!==tp)drpGo(tp);
+ return x}
+// irama tetes: titik berkedip + bunyi, untuk disamakan dengan tabung tetes
+let drpT=null,drpA=null;
+function drpTick(){const d=$('drpd');d.classList.remove('on');void d.offsetWidth;d.classList.add('on');try{if(drpA){const t=drpA.currentTime,o=drpA.createOscillator(),g=drpA.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.06);o.connect(g).connect(drpA.destination);o.start(t);o.stop(t+0.07)}}catch(e){}}
+function drpStop(){if(drpT)clearInterval(drpT.i);drpT=null;$('drpgo').textContent='▶ Irama tetes';$('drpd').classList.remove('on')}
+function drpGo(tp){if(drpT)clearInterval(drpT.i);drpT={tp,i:setInterval(()=>{if(document.hidden||!$('drpd').offsetParent){drpStop();return}drpTick()},60000/tp)};$('drpgo').textContent='■ Hentikan irama';drpTick()}
+$('drpgo').addEventListener('click',()=>{if(drpT){drpStop();return}const x=drpGet();if(x.miss)return;try{drpA=drpA||new (window.AudioContext||window.webkitAudioContext)();drpA.resume()}catch(e){}drpGo(x.tp)});
+const drpUp=()=>{gen();if(kTool)setTimeout(kToolPrev,30);if(typeof markDirty==='function')setTimeout(markDirty,0)};
+$('drphc').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-h]');if(!b)return;const h=+b.dataset.h;$('drpj').value=h>=1?h:'';$('drpn').value=h<1?Math.round(h*60):'';drpUp()});
+$('drpvc').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-v]');if(!b)return;$('drpv').value=b.dataset.v;drpUp()});
+$('drphs').addEventListener('click',e=>{e.stopPropagation();const w=n('wt');if(!w){toast('Isi BB di bagian Pasien');return}$('drpm').value='vw';$('drpv').value=Math.round(w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20));$('drpj').value=24;$('drpn').value='';drpUp()});
+$('f').addEventListener('reset',()=>drpStop());
 function hsCalc(){
   const w=n('wt'),fl=v('mfl');
   if(!w){$('hs').dataset.l='';$('hs').innerHTML='<span>Isi BB di bagian Pasien.</span>';return null}
   const day=w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20),hr=w<=10?4*w:w<=20?40+2*(w-10):60+(w-20);
   $('hs').dataset.l='ok';
   const ad=n('age')!=null&&n('age')>=18;
-  $('hs').innerHTML=`<span>Rumatan${fl?' '+esc(fl):''} · BB ${dc(w)} kg</span><b>${rd(day)} mL/24 jam</b><span>≈ ${rd(hr)} mL/jam (4-2-1)${ad?` · pintasan dewasa 1,5–2 mL/kg/jam ≈ ${rd(1.5*w)}–${rd(2*w)} mL/jam (IBW > 50 kg); kebutuhan air dewasa 25–30 mL/kg/hari`:''}</span>`;
+  $('hs').innerHTML=`<span>Rumatan${fl?' '+esc(fl):''} · BB ${dc(w)} kg</span><b>${rd(day)} mL/24 jam</b><span>≈ ${rd(hr)} mL/jam (4-2-1)${ad?` · pintasan dewasa 1,5–2 mL/kg/jam ≈ ${rd(1.5*w)}–${rd(2*w)} mL/jam (IBW > 50 kg); kebutuhan air dewasa 25–30 mL/kg/hari`:''}</span><span>Tetesan: ${drOf(day/24,20)} · ${drOf(day/24,60)}</span>`;
   return `${fl||'Cairan rumatan'} ${rd(day)}cc/24 jam`;
 }
 function diare(){
@@ -2474,6 +2523,7 @@ function gen(){
   const PC=[],PT=[],PO=[],PL=[],addP=o=>{const a={c:PC,t:PT,o:PO}[o.g];if(a&&!a.includes(o.t))a.push(o.t)};
   $('rxl').querySelectorAll('.rxr').forEach(r=>{const q=c=>r.querySelector(c).value.trim();const nm=q('.rn');if(!nm)return;const t=[q('.rr'),low1(nm),q('.rd'),q('.rk')].filter(Boolean).join(' ');(q('.rr')==='IVFD'?PC:PO).push(t)});
   if(HS&&$('hsp').checked)PC.push(HS);
+  drpCalc();
   if(RS&&$('rsp').checked){RS.P.forEach(addP);PL.push(...RS.L)}
   if(RX){if($('shkp').checked)RX.sP.forEach(addP);RX.bP.forEach(addP)}
   picked('plan').forEach(x=>addP({g:'t',t:x}));
@@ -2981,8 +3031,8 @@ function kDoseCheck(t,P,W){if(P.age==null||P.age>=18||!P.wt)return;
    else if(mk>hi*1.1)W.push(`Dosis anak: “${nm}” — ${dc(Math.round(mk*10)/10)} mg/kg, di atas rentang Shann ${dc(lo)}–${dc(hi)} mg/kg (BB ${dc(P.wt)} kg).`);
    else if(mk<lo*0.75)W.push(`Dosis anak: “${nm}” — ${dc(Math.round(mk*10)/10)} mg/kg, di bawah rentang Shann ${dc(lo)}–${dc(hi)} mg/kg.`);
    return}
-  const fm=l.match(/ivfd[^\n]*?(\d+(?:[.,]\d+)?)\s*(?:tpm|tetes\/menit)\s*(makro|mikro)?/);
-  if(fm){const tpm=+fm[1].replace(',','.'),ml=fm[2]==='mikro'?tpm:tpm*3,w=P.wt,hs=(w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20))/24;
+  const fm=l.match(/ivfd[^\n]*?(\d+(?:[.,]\d+)?)\s*(?:tpm|tetes\/menit)\s*(makro|mikro)?(?:\s*\((\d+)\s*tts\/ml\))?/);
+  if(fm){const tpm=+fm[1].replace(',','.'),ml=tpm*60/(fm[3]?+fm[3]:fm[2]==='mikro'?60:20),w=P.wt,hs=(w<=10?100*w:w<=20?1000+50*(w-10):1500+20*(w-20))/24;
    if(ml<hs*0.5||ml>hs*1.5)W.push(`Cairan anak: “${raw.trim().replace(/^-\s*/,'')}” ≈ ${dc(Math.round(ml*10)/10)} mL/jam${fm[2]?'':' (dianggap makro 20 tts/mL)'}, sedangkan rumatan Holliday-Segar BB ${dc(w)} kg ± ${dc(Math.round(hs))} mL/jam. Abaikan bila memang resusitasi/restriksi.`)}})}
 function kCheck(t,P){const W=[],tl=t.toLowerCase(),L=t.split('\n');
  const ph=(t.match(/…/g)||[]).length;if(ph)W.push(`Masih ada ${ph} isian kosong (…).`);
@@ -3020,7 +3070,7 @@ let kKeep=null;
 function kMode(on){{const r=curId&&recs().find(x=>x.id===curId);if(r&&((r.state&&r.state.mode==='ketik')!==on)){if(!on)kKeep=curId;curId=null}if(on&&!curId&&kKeep&&recs().some(x=>x.id===kKeep))curId=kKeep}document.body.classList.toggle('km',on);$('kmw').hidden=!on;$('msk').classList.toggle('on',on);$('msl').classList.toggle('on',!on);kSet(KM.mk,on?'ketik':'lengkap');if(window.EDIMG)imgRender();if(on){kChanged()}else{clearTimeout(kTimer);loading=false;gen();setCur()}}
 // ---- alat (skor, dosis, cairan) ----
 let kTool=null,kHome=null;
-const KTOOLS={sk:{n:'Skor klinis',i:'Usia, JK, BB, TTV, dan GCS dibaca dari teks Anda. Isi skor yang perlu; yang dicentang “Cantumkan di SOAP” akan disisipkan.'},dz:{n:'Dosis obat anak (Frank Shann 2017)',i:'BB dan usia dibaca dari teks (baris “BB: … kg” dan header). Obat yang dicentang “Masukkan ke Plan” akan disisipkan.'},rs:{n:'Resusitasi cairan',i:'BB dan usia dibaca dari teks. Pilih kondisi; hasil singkat akan disisipkan.'},cair:{n:'Cairan rumatan (Holliday-Segar)',i:'BB dibaca dari teks.'},tdk:{n:'Tindakan',i:'Pilih tindakan yang tersimpan atau ketik yang baru; yang baru otomatis diingat.'}};let kTd=null;
+const KTOOLS={sk:{n:'Skor klinis',i:'Usia, JK, BB, TTV, dan GCS dibaca dari teks Anda. Isi skor yang perlu; yang dicentang “Cantumkan di SOAP” akan disisipkan.'},dz:{n:'Dosis obat anak (Frank Shann 2017)',i:'BB dan usia dibaca dari teks (baris “BB: … kg” dan header). Obat yang dicentang “Masukkan ke Plan” akan disisipkan.'},rs:{n:'Resusitasi cairan',i:'BB dan usia dibaca dari teks. Pilih kondisi; hasil singkat akan disisipkan.'},cair:{n:'Cairan rumatan (Holliday-Segar)',i:'BB dibaca dari teks.'},drp:{n:'Tetesan infus',i:'Kalkulator saja — hasilnya tidak masuk ke SOAP.'},tdk:{n:'Tindakan',i:'Pilih tindakan yang tersimpan atau ketik yang baru; yang baru otomatis diingat.'}};let kTd=null;
 function kToolTxt(){const k=kTool;try{gen()}catch(e){}
  if(k==='sk'){const s=$('soap').value.split('\n'),i=s.indexOf('Skor klinis:');if(i<0)return '';const o=[];for(let j=i;j<s.length&&s[j]!=='';j++)o.push(s[j]);return o.join('\n')}
  if(k==='dz')return dzRun().map(x=>'-'+x).join('\n');
@@ -3028,7 +3078,7 @@ function kToolTxt(){const k=kTool;try{gen()}catch(e){}
  if(k==='tdk')return picked('plan').map(x=>'-'+x).join('\n');
  if(k==='cair'){const x=hsCalc();return x?'-IVFD '+x:''}return ''}
 function kToolPrev(){$('ktp').textContent=kToolTxt()||'(belum ada hasil)'}
-function kOpenTool(k){kSync();const sec=$(k);if(!sec)return;kTool=k;if(k==='tdk'){kTd=picked('plan');$('plan').querySelectorAll('.chip').forEach(b=>b.dataset.s=0);planFilt();tdSug()}kHome={p:sec.parentNode,n:sec.nextSibling};sec.hidden=false;$('ktb').appendChild(sec);$('ktt').textContent=KTOOLS[k].n;$('kti').textContent=KTOOLS[k].i;$('ktool').hidden=false;kToolPrev();if(k==='sk')document.querySelectorAll('.skc').forEach(d=>d.open=false)}
+function kOpenTool(k){kSync();const sec=$(k);if(!sec)return;kTool=k;if(k==='tdk'){kTd=picked('plan');$('plan').querySelectorAll('.chip').forEach(b=>b.dataset.s=0);planFilt();tdSug()}kHome={p:sec.parentNode,n:sec.nextSibling};sec.hidden=false;$('ktb').appendChild(sec);$('ktt').textContent=KTOOLS[k].n;$('kti').textContent=KTOOLS[k].i;$('ktool').hidden=false;$('kins').hidden=$('ktp').hidden=$('ktp').previousElementSibling.hidden=k==='drp';kToolPrev();if(k==='sk')document.querySelectorAll('.skc').forEach(d=>d.open=false)}
 function kCloseTool(){if(!kTool)return;const sec=$(kTool);kHome.p.insertBefore(sec,kHome.n);if(kTool==='tdk'&&kTd){$('plan').querySelectorAll('.chip').forEach(b=>b.dataset.s=kTd.includes(b.textContent)?1:0);kTd=null;$('planin').value='';planFilt()}kTool=null;$('ktool').hidden=true}
 ['input','change','click'].forEach(ev=>$('ktb').addEventListener(ev,()=>setTimeout(kToolPrev,30)));
 $('ktb').addEventListener('input',()=>{try{gen()}catch(e){}});$('ktb').addEventListener('change',()=>{try{gen()}catch(e){}});
