@@ -78,6 +78,8 @@ section{border-top:4px solid var(--ink);padding:14px 0 22px;scroll-margin-top:60
 .padd input{flex:1}
 .padd .btn{flex:0 0 auto;width:auto;padding:0 16px}
 #plancust .lnk{margin-right:6px}
+#plan .upc::after{content:" ★"}
+.ukw{grid-column:1/-1}.ukr{display:flex;gap:12px;align-items:baseline;font-size:14px;border-bottom:1px solid var(--line);padding:2px 0}.ukr span{flex:1;min-width:0}.ukr .lnk{flex:0 0 auto}#ukf .dzfb .btn{flex:1}#ukf textarea{font:inherit;font-weight:400;color:var(--ink)}#ukf .chip{min-height:36px;padding:6px 12px}
 .dzfb{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
 .lnk{border:0;background:none;color:var(--acc);font-weight:700;padding:4px 0;cursor:pointer;font-size:14px}
 .dznf{margin-top:8px;padding:10px;border:1.5px dashed var(--mut);border-radius:10px}
@@ -165,7 +167,7 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 <div id="kmw" hidden>
 <section class="kmsec">
 <div class="kmtop"><label class="kmtpl">Template<select id="ktpl"></select></label><button type="button" class="btn r" id="knew">+ Baru</button></div>
-<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
+<div class="kmbar"><button type="button" class="btn o kb" id="knext" title="Lompat ke isian … berikutnya">▶ Isian</button><button type="button" class="btn o kb" id="kjam">⏱ Jam</button><button type="button" class="btn o kb" id="kttv">TTV</button><span class="kmsp"></span><button type="button" class="btn o kb" data-tool="sk">Skor</button><button type="button" class="btn o kb" data-tool="dz">Dosis anak</button><button type="button" class="btn o kb" data-tool="tdk">Tindakan</button><button type="button" class="btn o kb" data-tool="rs">Resusitasi</button><button type="button" class="btn o kb" data-tool="cair">Rumatan</button></div>
 <div class="chips" id="ksn"></div>
 <div id="kcons" class="cons" hidden></div>
 <textarea id="kt" spellcheck="false" autocapitalize="sentences" placeholder="Pilih template lalu ketuk “+ Baru”, atau ketik bebas di sini."></textarea>
@@ -205,7 +207,7 @@ body.km nav,body.km .lay,body.km .bar{display:none!important}
 </details>
 <details id="syd" style="margin-top:6px"><summary style="cursor:pointer;font-weight:700;padding:8px 0">Sinkronisasi HP ↔ komputer</summary>
 <div id="syoff">
-<p class="hint">Riwayat SOAP, gambar lampiran, kebiasaan menulis, obat dewasa, sediaan, tindakan, template, dan snippet disinkronkan lewat repositori GitHub <b>privat</b> milik Anda. Data dienkripsi di perangkat ini dengan kata sandi sinkron sebelum dikirim, jadi GitHub hanya menyimpan data acak.</p>
+<p class="hint">Riwayat SOAP, gambar lampiran, kebiasaan menulis, obat dewasa &amp; anak, sediaan, tindakan, template, dan snippet disinkronkan lewat repositori GitHub <b>privat</b> milik Anda. Data dienkripsi di perangkat ini dengan kata sandi sinkron sebelum dikirim, jadi GitHub hanya menyimpan data acak.</p>
 <ol class="hint" style="padding-left:18px;margin:6px 0">
 <li>Di github.com buat repositori baru, misalnya <b>soap-data</b>, pilih <b>Private</b>.</li>
 <li>Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token. Repository access: <b>Only select repositories</b> → soap-data. Permissions → Repository → <b>Contents: Read and write</b>. Salin tokennya.</li>
@@ -599,10 +601,25 @@ td.k{font-weight:700}
 
 <section id="dz"><h2>Dosis obat anak</h2>
 <p class="hint" id="dzinfo"></p>
-<input id="dzq" type="search" placeholder="Cari obat…" autocomplete="off">
+<div class="padd"><input id="dzq" type="search" placeholder="Cari obat…" autocomplete="off"><button type="button" class="btn o" id="ukadd">+ Tambah obat</button></div>
 <div class="chips" id="dzcat" style="margin-top:8px"></div>
 <div class="chips" id="dzlist" style="margin-top:6px"></div>
+<div id="ukf" class="dznf" hidden><b id="ukt">Obat anak baru</b>
+<div class="g" style="margin-top:8px"><label class="ukw">Nama obat<input data-u="n" type="text" placeholder="mis. Clindamycin" autocomplete="off"></label>
+<label>Rute<select data-u="r"><option>PO</option><option>IV</option><option>IM</option><option>SC</option><option>rektal</option><option>inhalasi</option><option>intranasal</option><option>sublingual</option></select></label>
+<label>Dosis per kgBB<input data-u="d" type="text" placeholder="mis. 10 atau 10–15" autocomplete="off"></label>
+<label>Satuan<select data-u="un"><option value="mg|kg">mg/kg/dosis</option><option value="mg|kgd">mg/kg/hari</option><option value="mcg|kg">mcg/kg/dosis</option><option value="mcg|kgd">mcg/kg/hari</option><option value="IU|kg">IU/kg/dosis</option><option value="IU|kgd">IU/kg/hari</option><option value="mL|kg">mL/kg/dosis</option></select></label>
+<label>Frekuensi<input data-u="fr" type="text" placeholder="mis. tiap 8 jam" autocomplete="off"></label>
+<div class="chips ukw" style="margin:0"><button type="button" class="chip" data-fr="tiap 4 jam">4 jam</button><button type="button" class="chip" data-fr="tiap 6 jam">6 jam</button><button type="button" class="chip" data-fr="tiap 8 jam">8 jam</button><button type="button" class="chip" data-fr="tiap 12 jam">12 jam</button><button type="button" class="chip" data-fr="tiap 24 jam">24 jam</button><button type="button" class="chip" data-fr="dosis tunggal">tunggal</button></div>
+<label>Maks per kali (opsional)<input data-u="max" type="text" inputmode="decimal" placeholder="mis. 500" autocomplete="off"></label>
+<label>Maks per hari (opsional)<input data-u="md" type="text" inputmode="decimal" placeholder="mis. 2000" autocomplete="off"></label>
+<label class="ukw" id="ukfw">Sediaan (satu per baris, boleh lebih dari satu)<textarea data-u="f" rows="3" placeholder="Sirup 75 mg/5 mL&#10;Kapsul 150 mg"></textarea></label>
+<p class="hint ukw" id="ukfp" style="margin:0"></p>
+<label class="ukw">Catatan / sumber dosis (opsional)<input data-u="x" type="text" placeholder="mis. formularium RS 2026" autocomplete="off"></label></div>
+<div class="dzo" id="ukp"></div><p class="dzw" id="ukm" aria-live="polite"></p>
+<div class="dzfb"><button type="button" class="btn r" id="uks">Simpan obat</button><button type="button" class="btn o" id="ukc">Batal</button></div></div>
 <div id="dzl"></div>
+<div id="ukl" hidden></div>
 <p class="hint">Sumber dosis: Frank Shann, <i>Drug Doses</i> edisi 17 (2017), kecuali yang diberi tanda lain. Cocokkan selalu dengan formularium RS, fungsi ginjal/hati, dan kondisi pasien.</p>
 </section>
 
@@ -618,10 +635,12 @@ td.k{font-weight:700}
 .rxh{display:grid;grid-template-columns:minmax(0,7em) minmax(0,1fr) auto;gap:6px;align-items:center}
 .rxr .chips{margin:4px 0 0}.rxr .chip{min-height:34px;padding:5px 10px;font-size:13px}
 </style>
-<h3>Tindakan</h3>
+<div id="tdk"><h3>Tindakan</h3>
 <div class="chips" id="plan"></div>
-<div class="padd"><input id="planin" type="text" placeholder="Ketik tindakan lain, mis. Kompres hangat" autocomplete="off"><button type="button" class="btn o" id="planbtn">+ Tambah</button></div>
+<div class="padd"><input id="planin" type="text" placeholder="Cari atau ketik tindakan baru, mis. Kompres hangat" autocomplete="off"><button type="button" class="btn o" id="planbtn">+ Tambah</button></div>
+<p class="hint" id="planmsg" hidden></p>
 <p class="hint" id="plancust" hidden></p>
+<div id="plansug" hidden></div></div>
 <h3>Obat &amp; cairan</h3>
 <p class="hint">Ketuk obat untuk menambah baris; ubah rute, dosis, dan keterangan bila perlu. Dosis terisi otomatis hanya untuk dewasa — pasien &lt; 18 tahun diisi sesuai BB.</p>
 <div class="padd"><input id="drqin" type="search" placeholder="Cari obat, atau ketik obat baru mis. inj Ranitidin 50 mg" autocomplete="off"><button type="button" class="btn o" id="drqbtn">+ Tambah obat</button></div>
@@ -1219,16 +1238,40 @@ const DZ=[
 {k:'ne',n:'Norepinefrin',c:'Inotropik & vasopresor',reg:[{l:'Infus (via CVC)',r:'IV',t:'inf',d:[0.02,0.2],def:0.05,mgk:w=>0.06*w,ml:50}],x:'Shann: 0,06 mg/kg dalam 50 mL D5% pada 1–10 mL/jam = 0,02–0,2 mcg/kg/menit; untuk 0,1–0,5 mcg/kg/menit pakai 0,15 mg/kg dalam 50 mL.'},
 {k:'epii',n:'Epinefrin (infus)',c:'Inotropik & vasopresor',reg:[{l:'Infus',r:'IV',t:'inf',d:[0.05,0.5],def:0.05,mgk:w=>0.15*w,ml:50}],x:'Shann: 0,15 mg/kg dalam 50 mL pada 1–10 mL/jam = 0,05–0,5 mcg/kg/menit.'}];
 
-const dzR=x=>x>=100?Math.round(x):x>=10?Math.round(x*10)/10:Math.round(x*100)/100;
-const dzV=x=>x>=1?Math.round(x*10)/10:Math.round(x*100)/100;
+const dzR=x=>x>=100?Math.round(x):x>=10?Math.round(x*10)/10:x>=0.1?Math.round(x*100)/100:x>=0.01?Math.round(x*1000)/1000:+x.toPrecision(2);
+const dzV=x=>x>=1?Math.round(x*10)/10:x>=0.1?Math.round(x*100)/100:Math.round(x*1000)/1000;
+// ===== Obat anak tambahan sendiri (dosis per kgBB + sediaan) =====
+const UKK='edsoap.pdrug.v1',DZN=DZ.length,ukT=[],ukFT={};let UK=[];try{UK=JSON.parse(localStorage.getItem(UKK)||'[]')||[]}catch(e){}
+const ukSave=()=>{try{localStorage.setItem(UKK,JSON.stringify(UK));return true}catch(e){return false}};
+const ukNm=s=>String(s||'').toLowerCase().replace(/[^\p{L}\p{N}%]+/gu,' ').trim();
+const ukKey=e=>JSON.stringify([ukNm(e.n),e.r,e.u,e.t,e.d,e.fr||'',e.max||0,e.md||0,(e.f||[]).map(x=>[x.l,x.c||0,x.t||0]),e.x||'']);
+const ukId=e=>{let h=5381,g=52711;for(const c of ukKey(e)){const x=c.codePointAt(0);h=(h*33^x)>>>0;g=(g*31+x)>>>0}return h.toString(36)+g.toString(36)};
+const ukOk=e=>!!(e&&e.n&&e.r&&/^(mg|mcg|IU|mL)$/.test(e.u)&&/^(kg|kgd)$/.test(e.t)&&Array.isArray(e.d)&&e.d.length===2&&e.d.every(x=>x>0));
+// frekuensi → berapa kali per hari [paling jarang, paling sering]
+function ukFreq(s){s=String(s||'').toLowerCase().replace(/(\d),(\d)/g,'$1.$2');let m=s.match(/(?:tiap|per|setiap|\/)\s*(\d+(?:\.\d+)?)(?:\s*(?:-|–|sampai|s\/d)\s*(\d+(?:\.\d+)?))?\s*jam/);
+ if(m){const a=24/+m[1],b=m[2]?24/+m[2]:a;return [Math.min(a,b),Math.max(a,b)]}
+ m=s.match(/(\d+)(?:\s*(?:-|–)\s*(\d+))?\s*(?:×|x|kali|dd\b)/);if(m){const a=+m[1],b=m[2]?+m[2]:a;return a>0?[Math.min(a,b),Math.max(a,b)]:null}
+ return /tunggal|stat\b|sekali/.test(s)?[1,1]:null}
+const ukUn=e=>`${e.u}/kg/${e.t==='kgd'?'hari':'dosis'}`,ukRg=d=>d[0]===d[1]?dc(d[0]):`${dc(d[0])}–${dc(d[1])}`;
+const dq=x=>x>=10000?Math.round(x).toLocaleString('id-ID'):dc(x);
+function ukReg(e,uid,tmp){const m=e.u==='mcg'?1000:1,fq=ukFreq(e.fr);
+ return {uid,e,tmp,l:`★ ${e.r} — ${ukRg(e.d)} ${ukUn(e)}${e.fr?', '+e.fr:''}`,r:e.r,t:e.t,u:e.u==='mg'?undefined:e.u,d:e.d,def:e.d[0],max:e.max||undefined,md:e.md||undefined,div:e.t==='kgd'&&fq?fq[0]:1,fr:e.fr||'',f:(e.f||[]).map(x=>[x.l,(x.c||0)*m,(x.t||0)*m]),x:e.x||''}}
+function dzBuild(){DZ.length=DZN;DZ.forEach(d=>{d.reg=d.reg.filter(r=>!r.uid)});
+ [...UK.filter(ukOk).map(e=>[e,0]),...ukT.map(e=>[e,1])].forEach(([e,tmp])=>{const id=ukId(e),nm=ukNm(e.n);let d=DZ.find(x=>ukNm(x.n)===nm);
+  if(!d){d={k:'u_'+nm.replace(/ /g,'_'),n:e.n,c:'Obat saya',reg:[]};DZ.push(d)}if(!d.reg.some(r=>r.uid===id))d.reg.push(ukReg(e,id,tmp))})}
+dzBuild();
 const q4=x=>Math.round(x*4)/4,frac=x=>{const w=Math.floor(x),r=x-w,s={0:'',0.25:'¼',0.5:'½',0.75:'¾'}[r];return (w?w:'')+(s||'')||'0'};
-$('dzcat').innerHTML=['Semua',...new Set(DZ.map(d=>d.c))].map((c,i)=>`<button type="button" class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
 function dzList(){const q=v('dzq').toLowerCase(),c=($('dzcat').querySelector('.on')||{}).dataset?.c||'Semua';
- $('dzlist').innerHTML=DZ.filter(d=>(c==='Semua'||d.c===c)&&(!q||d.n.toLowerCase().includes(q))).map(d=>`<button type="button" class="chip dzadd" data-k="${d.k}">+ ${d.n}</button>`).join('')||'<span class="hint">Tidak ditemukan.</span>'}
+ const my=d=>d.reg.some(r=>r.uid&&!r.tmp);
+ $('dzlist').innerHTML=DZ.filter(d=>d.reg.some(r=>!r.tmp)&&(c==='Semua'||(c==='Obat saya'?my(d):d.c===c))&&(!q||d.n.toLowerCase().includes(q))).sort((a,b)=>my(b)-my(a)).map(d=>`<button type="button" class="chip dzadd" data-k="${esc(d.k)}">+ ${esc(d.n)}${my(d)?' ★':''}</button>`).join('')||(q?`<span class="hint">Tidak ditemukan.</span> <button type="button" class="chip uknew">+ Tambah “${esc(v('dzq').trim())}” sebagai obat anak</button>`:'<span class="hint">Tidak ditemukan.</span>')}
 const UFK='edsoap.forms.v1';let UF={};try{UF=JSON.parse(localStorage.getItem(UFK)||'{}')||{}}catch(e){}
 const ufSave=()=>{try{localStorage.setItem(UFK,JSON.stringify(UF));return true}catch(e){return false}};
-const dzAllF=(d,R)=>[...(R.f||[]),...(UF[d.k]||[]).filter(x=>x.r===R.r).map(x=>[x.l,x.c||0,x.t,1])];
-function dzParseF(s){s=s.trim().replace(/\s+/g,' ');if(!s)return null;const t=s.replace(/(\d),(\d)/g,'$1.$2');const mul={g:1000,mg:1,mcg:0.001,'µg':0.001};
+const dzAllF=(d,R)=>{const m=R.u==='mcg'?1000:1,iu=R.u==='IU',ok=x=>x.r===R.r&&!!x.u===iu,mp=s=>x=>[x.l,(x.c||0)*m,x.t==null?x.t:x.t*m,s],A=[...(R.f||[]),...(UF[d.k]||[]).filter(ok).map(mp(1))];return [...A,...(ukFT[d.k]||[]).filter(x=>ok(x)&&!A.some(y=>y[0]===x.l)).map(mp(0))]};
+function dzParseF(s,u){s=s.trim().replace(/\s+/g,' ');if(!s)return null;
+ if(u==='IU'){const t=s.replace(/\.(?=\d{3}(?!\d))/g,'').replace(/(\d),(\d)/g,'$1.$2'),N='(\\d+(?:\\.\\d+)?)\\s*(juta|jt)?\\s*(?:iu|ui|unit|u)\\b',val=m=>+m[1]*(m[2]?1e6:1);
+  let m=t.match(new RegExp(N+'\\s*(?:\\/|per|dalam)\\s*(\\d+(?:\\.\\d+)?)?\\s*ml\\b','i'));if(m){const c=val(m)/(m[3]?+m[3]:1);return c>0?{c,u:'IU',txt:`${dq(c)} IU/mL`}:null}
+  m=t.match(new RegExp(N,'i'));if(m){const tb=val(m);return tb>0?{t:tb,u:'IU',txt:`${dq(tb)} IU per tablet/kapsul/bungkus`}:null}return null}
+ const t=s.replace(/(\d),(\d)/g,'$1.$2');const mul={g:1000,mg:1,mcg:0.001,'µg':0.001};
  let m=t.match(/(\d+(?:\.\d+)?)\s*(g|mg|mcg|µg)\s*(?:\/|per|dalam)\s*(\d+(?:\.\d+)?)?\s*ml\b/i);
  if(m){const c=+m[1]*mul[m[2].toLowerCase()]/(m[3]?+m[3]:1);return c>0?{c,txt:`${dc(Math.round(c*1000)/1000)} mg/mL`}:null}
  m=t.match(/(\d+(?:\.\d+)?)\s*(g|mg|mcg|µg)\b/i);
@@ -1240,10 +1283,14 @@ function dzFillF(row,sel){const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.q
  const canAdd=R.t!=='inf'&&R.u!=='mL';row.querySelector('.dzfw').hidden=!L.length&&!canAdd;row.querySelector('.dzfsel').hidden=!L.length;row.querySelector('.dzaddf').hidden=!canAdd;dzDelVis(row)}
 function dzDelVis(row){const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],f=dzAllF(d,R)[+row.querySelector('.dzf').value];row.querySelector('.dzdelf').hidden=!(f&&f[3])}
 function dzForms(row,keepF){dzFillF(row);const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value];
- row.querySelector('.dzkgw').hidden=R.t==='fix';row.querySelector('.dzkgl').textContent=R.t==='inf'?'Dosis (mcg/kg/menit)':R.t==='kgd'?`Dosis (mg/kg/hari, dibagi ${R.div})`:`Dosis (${R.u||'mg'}/kg/dosis)`;
+ row.querySelector('.dzkgw').hidden=R.t==='fix';row.querySelector('.dzkgl').textContent=R.t==='inf'?'Dosis (mcg/kg/menit)':R.t==='kgd'?`Dosis (${R.u||'mg'}/kg/hari, dibagi ${dc(R.div)})`:`Dosis (${R.u||'mg'}/kg/dosis)`;
  row.querySelector('.dzkg').value=R.def??'';row.querySelector('.dzkg').placeholder=R.d?`${dc(R.d[0])}–${dc(R.d[1])}`:'';
  row.querySelector('.dzinfw').hidden=R.t!=='inf';if(R.t==='inf'){const w=n('wt');row.querySelector('.dzmg').value=R.mgk&&w?dzR(R.mgk(w)):(R.mg||'');row.querySelector('.dzml').value=R.mlk&&w?R.mlk(w):R.ml}}
-function dzAdd(k,st){const d=DZ.find(x=>x.k===k);if(!d)return;
+function dzAdd(k,st){let d=DZ.find(x=>x.k===k);
+ if(st&&String(st[1])[0]==='#'){const id=st[1].slice(1);let i=d?d.reg.findIndex(r=>r.uid===id):-1;
+  if(i<0&&ukOk(st[8])){if(!ukT.some(e=>ukId(e)===id))ukT.push(st[8]);dzBuild();d=DZ.find(x=>x.reg.some(r=>r.uid===id));i=d?d.reg.findIndex(r=>r.uid===id):-1}
+  if(i<0)return;k=d.k;st=[k,i,...st.slice(2)]}
+ if(!d)return;
  $('dzl').insertAdjacentHTML('beforeend',`<div class="dzr" data-k="${k}"><div class="dzh"><b>${esc(d.n)}</b><button type="button" class="dzx" aria-label="Hapus">×</button></div>
  <div class="g"><label>Rute / indikasi<select class="dzreg">${d.reg.map((r,i)=>`<option value="${i}">${esc(r.l)}</option>`).join('')}</select></label>
  <div class="dzfw"><label class="dzfsel">Sediaan<select class="dzf"></select></label><div class="dzfb"><button type="button" class="lnk dzaddf">+ Tambah sediaan</button><button type="button" class="lnk dzdelf" hidden>Hapus sediaan ★ ini</button></div>
@@ -1253,13 +1300,13 @@ function dzAdd(k,st){const d=DZ.find(x=>x.k===k);if(!d)return;
  <label class="dzpw" hidden>Puyer (jumlah bungkus)<input class="dzn" type="number" inputmode="numeric" value="10"></label></div>
  <div class="dzo"></div><label class="tog2"><input type="checkbox" class="dzp" checked> Masukkan ke Plan</label></div>`);
  const row=$('dzl').lastElementChild;
- if(st){row.querySelector('.dzreg').value=st[1];dzForms(row);{const o=[...row.querySelectorAll('.dzf option')].find(x=>x.dataset.l===st[2]);if(o)row.querySelector('.dzf').value=o.value;else if(/^\d+$/.test(st[2])&&row.querySelector(`.dzf option[value="${st[2]}"]`))row.querySelector('.dzf').value=st[2]}dzDelVis(row);row.querySelector('.dzkg').value=st[3];row.querySelector('.dzn').value=st[4];row.querySelector('.dzmg').value=st[5];row.querySelector('.dzml').value=st[6];row.querySelector('.dzp').checked=st[7]}
+ if(st){row.querySelector('.dzreg').value=st[1];dzForms(row);if(st[3]==='')st[3]=row.querySelector('.dzkg').value;{const R=d.reg[+st[1]];if(R&&st[2]&&!/^\d+$/.test(st[2])&&!dzAllF(d,R).some(f=>f[0]===st[2])){const x=dzParseF(st[2],R.u);if(x){(ukFT[k]=ukFT[k]||[]).push({l:st[2],r:R.r,c:x.c,t:x.t,u:x.u});dzFillF(row)}}const o=[...row.querySelectorAll('.dzf option')].find(x=>x.dataset.l===st[2]);if(o)row.querySelector('.dzf').value=o.value;else if(/^\d+$/.test(st[2])&&row.querySelector(`.dzf option[value="${st[2]}"]`))row.querySelector('.dzf').value=st[2]}dzDelVis(row);row.querySelector('.dzkg').value=st[3];row.querySelector('.dzn').value=st[4];row.querySelector('.dzmg').value=st[5];row.querySelector('.dzml').value=st[6];row.querySelector('.dzp').checked=st[7]}
  else dzForms(row);return row}
-const dzSnap=()=>[...$('dzl').children].map(r=>{const o=r.querySelector('.dzf').selectedOptions[0];return [r.dataset.k,r.querySelector('.dzreg').value,o?o.dataset.l:'',...['.dzkg','.dzn','.dzmg','.dzml'].map(c=>r.querySelector(c).value),r.querySelector('.dzp').checked]});
+const dzSnap=()=>[...$('dzl').children].map(r=>{const o=r.querySelector('.dzf').selectedOptions[0];const R=DZ.find(x=>x.k===r.dataset.k).reg[+r.querySelector('.dzreg').value],a=[r.dataset.k,R.uid?'#'+R.uid:r.querySelector('.dzreg').value,o?o.dataset.l:'',...['.dzkg','.dzn','.dzmg','.dzml'].map(c=>r.querySelector(c).value),r.querySelector('.dzp').checked];if(R.uid)a.push(R.e);return a});
 function dzCalc(row,age,wt,bsa){
  const d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],F=dzAllF(d,R)[+row.querySelector('.dzf').value];
  const out=row.querySelector('.dzo'),pw=row.querySelector('.dzpw');pw.hidden=true;
- const warn=[R.w?R.w(age,wt):''].filter(Boolean),note=d.x||'';
+ const warn=[R.w?R.w(age,wt):''].filter(Boolean),note=R.uid?['★ Dosis tambahan Anda, bukan dari Shann.',R.x].filter(Boolean).join(' '):d.x||'';
  if(age!=null&&age>=18)warn.unshift('Pasien dewasa: gunakan dosis dewasa.');
  const W=h=>{out.innerHTML=h+(warn.length?`<p class="dzw">⚠ ${warn.map(esc).join(' ')}</p>`:'')+(note?`<p class="hint">${esc(note)}</p>`:'')};
  if(wt==null&&R.t!=='fix'){W('<p class="dzw">Isi BB pasien di bagian Pasien.</p>');return null}
@@ -1273,45 +1320,96 @@ function dzCalc(row,age,wt,bsa){
  let mg,fr=R.fr,basis='',cap=false,day='';
  if(R.t==='fix'){const x=R.fn(age,wt,bsa);if(!x){W(`<p class="dzw">Isi ${R.by||'usia'} pasien.</p>`);return null}if(!x.mg){warn.unshift(x.w);W('');return null}if(x.w)warn.push(x.w);mg=x.mg;fr=x.fr||fr;basis=x.b||('dosis tetap menurut '+(R.by||'usia'))}
  else{if(!kg){W('<p class="dzw">Isi dosis per kg.</p>');return null}
-  if(kg<R.d[0]||kg>R.d[1])warn.push(`Di luar rentang lazim ${dc(R.d[0])}–${dc(R.d[1])} ${R.u||'mg'}/kg.`);
-  if(R.t==='kgd'){let dd=kg*wt;if(R.md&&dd>R.md){dd=R.md;cap=true}mg=dd/R.div;day=`${dc(dzR(dd))} mg/hari`;basis=`${dc(kg)} mg/kg/hari dibagi ${R.div}`}
+  if(kg<R.d[0]||kg>R.d[1])warn.push(R.uid?`Di luar dosis yang Anda simpan (${ukRg(R.d)} ${R.u||'mg'}/kg).`:`Di luar rentang lazim ${dc(R.d[0])}–${dc(R.d[1])} ${R.u||'mg'}/kg.`);
+  if(R.t==='kgd'){let dd=kg*wt;if(R.md&&dd>R.md){dd=R.md;cap=true}mg=dd/R.div;day=`${dq(dzR(dd))} ${R.u||'mg'}/hari`;basis=`${dc(kg)} ${R.u||'mg'}/kg/hari dibagi ${dc(R.div)}`}
   else{mg=kg*wt;basis=`${dc(kg)} ${R.u||'mg'}/kg/dosis`;
-   if(R.mdk||R.md){const dd=Math.min(R.mdk?R.mdk*wt:Infinity,R.md||Infinity);day=`maks ${dc(dzR(dd))} mg/hari`}}
+   if(R.mdk||R.md){const dd=Math.min(R.mdk?R.mdk*wt:Infinity,R.md||Infinity);day=`maks ${dq(dzR(dd))} ${R.u||'mg'}/hari`;const fq=R.uid&&ukFreq(R.fr),one=Math.min(mg,R.max||Infinity);if(fq&&R.md&&one*fq[1]>R.md*1.001)warn.push(`${dq(dzR(one*fq[1]))} ${R.u||'mg'}/hari dengan frekuensi ini melebihi maksimal harian ${dq(R.md)} ${R.u||'mg'}.`)}}
   if(R.min&&mg<R.min){mg=R.min;basis+=`, minimal ${dc(R.min)} mg`}
   if(R.max&&mg>R.max){mg=R.max;cap=true}}
  mg=dzR(mg);const u=R.u||'mg';let pmg=mg;
  let prep='',plan='';
  if(u==='mL'){prep=`${dc(dzV(mg))} mL`;plan=prep}
- else if(F&&F[1]>0){const vol=dzV(mg/F[1]);prep=`${dc(vol)} mL ${F[0].toLowerCase().startsWith('drops')?'drops':''}`.trim();plan=`${dc(vol)} mL`}
+ else if(F&&F[1]>0){const vol=dzV(mg/F[1]);if(vol<0.1)warn.push('Volume < 0,1 mL sulit diukur — encerkan dulu.');prep=`${dc(vol)} mL ${F[0].toLowerCase().startsWith('drops')?'drops':''}`.trim();plan=`${dc(vol)} mL`}
  else if(F&&F[1]===0){const t=mg/F[2],N=Math.max(1,parseInt(row.querySelector('.dzn').value)||10);pw.hidden=false;
   const st_=F[0].replace(/^Tablet |^Kapsul /,''),tot=mg*N/F[2],totR=q4(tot),per=dzR(totR*F[2]/N),whole=q4(t)>=0.25&&Math.abs(q4(t)-t)<0.01;
   if(whole){prep=`${frac(q4(t))} tab ${esc(st_)}`;plan=`${frac(q4(t))} tab ${st_}`}
   else{prep=`puyer ${frac(totR)} tab ${esc(st_)} ÷ ${N} bungkus`;plan=`puyer (${frac(totR)} tab ${st_} dalam ${N} bungkus) 1 bungkus`;pmg=per;
-   if(Math.abs(per-mg)/mg>0.1)warn.push(`Puyer menghasilkan ± ${dc(per)} mg/bungkus (selisih > 10%), ubah jumlah bungkus atau pilih sediaan cair.`)}
-  prep+=`<br><span class="hint">Puyer ${N} bungkus: ${frac(totR)} tab → ± ${dc(per)} mg/bungkus</span>`}
+   if(Math.abs(per-mg)/mg>0.1)warn.push(`Puyer menghasilkan ± ${dc(per)} ${u}/bungkus (selisih > 10%), ubah jumlah bungkus atau pilih sediaan cair.`)}
+  prep+=`<br><span class="hint">Puyer ${N} bungkus: ${frac(totR)} tab → ± ${dc(per)} ${u}/bungkus</span>`}
  else if(F&&F[1]===-1){prep=`${dc(mg)} mg (1 tube)`;plan='1 tube'}
  if(cap)warn.push('Dosis dibatasi maksimal.');
- W(`<p><b>${dc(mg)} ${u}</b>${prep&&u!=='mL'?` = <b>${prep}</b>`:''} — ${esc(fr)}</p><p class="hint">${esc(basis)}${day?` · ${day}`:''}${R.max?` · maks ${dc(R.max)} ${u}/dosis`:''}${F&&F[1]>0?` · ${esc(F[0])}`:''}</p>`);
+ W(`<p><b>${dq(mg)} ${u}</b>${prep&&u!=='mL'?` = <b>${prep}</b>`:''} ${fr?' — '+esc(fr):''}</p><p class="hint">${esc(basis)}${day?` · ${day}`:''}${R.max?` · maks ${dq(R.max)} ${u}/dosis`:''}${F&&F[1]>0?` · ${esc(F[0])}`:''}</p>`);
  const fName=F&&F[1]>0?` ${F[0].replace(/ \(.*\)$/,'').replace(/^./,c=>c.toLowerCase())}`:'';
- return R.r==='IV'||R.r==='IM'?`inj ${d.n} ${dc(mg)} ${u}${plan&&u!=='mL'?` (${plan}${fName?' dari'+fName:''})`:''} ${R.r} ${fr}`.replace(/\s+/g,' ')
-  :`${d.n}${fName} ${plan||dc(mg)+' '+u} (${dc(pmg)} ${u}) ${R.r} ${fr}`.replace(/\s+/g,' ')}
+ return R.r==='IV'||R.r==='IM'||R.r==='SC'?`inj ${d.n} ${dq(mg)} ${u}${plan&&u!=='mL'?` (${plan}${fName?' dari'+fName:''})`:''} ${R.r} ${fr}`.replace(/\s+/g,' ').trim()
+  :`${d.n}${fName} ${u==='mL'||!plan?`${dq(mg)} ${u}${R.uid?'':` (${dq(pmg)} ${u})`}`:`${plan} (${dq(pmg)} ${u})`} ${R.r} ${fr}`.replace(/\s+/g,' ').trim()}
 function dzRun(){const age=n('age'),wt=n('wt'),ht=n('ht'),bsa=wt==null?null:ht?Math.sqrt(ht*wt/3600):(4*wt+7)/(wt+90);$('dzinfo').textContent=wt==null?'Isi BB (dan usia) pasien di bagian Pasien terlebih dahulu.':`Dihitung untuk BB ${dc(wt)} kg${age!=null?`, usia ${dc(age)} th`:''}. Bayi: isi usia desimal (mis. 0,5 = 6 bulan).`;
  return [...$('dzl').children].map(r=>{const l=dzCalc(r,age,wt,bsa);return r.querySelector('.dzp').checked?l:null}).filter(Boolean)}
 $('dzq').addEventListener('input',e=>{e.stopPropagation();dzList()});
 $('dzcat').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;e.stopPropagation();$('dzcat').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));dzList()},true);
 $('dzlist').addEventListener('click',e=>{const b=e.target.closest('.dzadd');if(!b)return;e.stopPropagation();dzAdd(b.dataset.k);gen();if(typeof markDirty==='function')setTimeout(markDirty,0)},true);
 $('dzl').addEventListener('change',e=>{if(e.target.classList.contains('dzreg'))dzForms(e.target.closest('.dzr'));if(e.target.classList.contains('dzf'))dzDelVis(e.target.closest('.dzr'))},true);
-$('dzl').addEventListener('input',e=>{if(!e.target.classList.contains('dzft'))return;e.stopPropagation();const row=e.target.closest('.dzr'),x=dzParseF(e.target.value);row.querySelector('.dzfp').textContent=!e.target.value.trim()?'':x?'Terbaca: '+x.txt:'Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".'},true);
+$('dzl').addEventListener('input',e=>{if(!e.target.classList.contains('dzft'))return;e.stopPropagation();const row=e.target.closest('.dzr'),x=dzParseF(e.target.value,DZ.find(y=>y.k===row.dataset.k).reg[+row.querySelector('.dzreg').value].u);row.querySelector('.dzfp').textContent=!e.target.value.trim()?'':x?'Terbaca: '+x.txt:'Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".'},true);
 $('dzl').addEventListener('keydown',e=>{if(e.target.classList.contains('dzft')&&e.key==='Enter'){e.preventDefault();e.target.closest('.dzr').querySelector('.dzfs').click()}},true);
 $('dzl').addEventListener('click',e=>{const b=e.target.closest('.dzaddf,.dzdelf,.dzfs,.dzfc');if(!b)return;e.stopPropagation();const row=b.closest('.dzr'),d=DZ.find(x=>x.k===row.dataset.k),R=d.reg[+row.querySelector('.dzreg').value],nf=row.querySelector('.dznf');
  if(b.classList.contains('dzaddf')){nf.hidden=false;row.querySelector('.dzft').value='';row.querySelector('.dzfp').textContent='';row.querySelector('.dzft').focus();return}
  if(b.classList.contains('dzfc')){nf.hidden=true;return}
  const refresh=keep=>{$('dzl').querySelectorAll(`.dzr[data-k="${d.k}"]`).forEach(r=>{const o=r.querySelector('.dzf').selectedOptions[0];dzFillF(r,r===row&&keep!==undefined?keep:o?o.dataset.l:null)});gen();if(typeof markDirty==='function')setTimeout(markDirty,0)};
- if(b.classList.contains('dzfs')){const raw=row.querySelector('.dzft').value.trim(),x=dzParseF(raw);if(!x){row.querySelector('.dzfp').textContent='Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".';return}
+ if(b.classList.contains('dzfs')){const raw=row.querySelector('.dzft').value.trim(),x=dzParseF(raw,R.u);if(!x){row.querySelector('.dzfp').textContent='Kekuatan belum terbaca — tulis seperti "160 mg/5 mL" atau "325 mg".';return}
   const lab=raw.replace(/^./,c=>c.toUpperCase());if(dzAllF(d,R).some(f=>f[0].toLowerCase()===lab.toLowerCase())){row.querySelector('.dzfp').textContent='Sediaan ini sudah ada di daftar.';return}
-  (UF[d.k]=UF[d.k]||[]).push({l:lab,r:R.r,c:x.c,t:x.t});if(!ufSave())toast('Gagal menyimpan sediaan di perangkat ini');else toast(`Sediaan disimpan untuk ${d.n}`);nf.hidden=true;refresh(lab);return}
+  (UF[d.k]=UF[d.k]||[]).push({l:lab,r:R.r,c:x.c,t:x.t,...(x.u?{u:x.u}:{})});if(!ufSave())toast('Gagal menyimpan sediaan di perangkat ini');else toast(`Sediaan disimpan untuk ${d.n}`);nf.hidden=true;refresh(lab);return}
  if(b.classList.contains('dzdelf')){const f=dzAllF(d,R)[+row.querySelector('.dzf').value];if(!f||!f[3])return;UF[d.k]=(UF[d.k]||[]).filter(x=>!(x.l===f[0]&&x.r===R.r));if(!UF[d.k].length)delete UF[d.k];ufSave();toast('Sediaan dihapus');refresh(null)}},true);
 $('dzl').addEventListener('click',e=>{const b=e.target.closest('.dzx');if(!b)return;e.stopPropagation();b.closest('.dzr').remove();gen();if(typeof markDirty==='function')setTimeout(markDirty,0)},true);
+// ---- formulir obat anak ----
+const uq=k=>$('ukf').querySelector(`[data-u="${k}"]`);let ukEd=null;
+function dzCats(){const cur=($('dzcat').querySelector('.on')||{}).dataset?.c||'Semua',mine=DZ.some(d=>d.reg.some(r=>r.uid&&!r.tmp)),C=['Semua',...(mine?['Obat saya']:[]),...new Set(DZ.slice(0,DZN).map(d=>d.c))];
+ $('dzcat').innerHTML=C.map(c=>`<button type="button" class="chip${c===(C.includes(cur)?cur:'Semua')?' on':''}" data-c="${c}">${c}</button>`).join('')}
+function ukList(){const b=$('ukl');b.hidden=!UK.length;b.innerHTML=UK.length?'<p class="hint" style="margin:8px 0 2px">Obat anak tersimpan (★ = dosis dari Anda, bukan dari Shann):</p>'+UK.map((e,i)=>`<div class="ukr"><span><b>${esc(e.n)}</b> ${esc(e.r)} ${ukRg(e.d)} ${esc(ukUn(e))}${e.fr?', '+esc(e.fr):''}</span><button type="button" class="lnk uked" data-i="${i}">Ubah</button><button type="button" class="lnk ukdel" data-i="${i}">Hapus</button></div>`).join(''):''}
+function ukApply(map){const S=dzSnap();dzBuild();$('dzl').innerHTML='';S.forEach(s=>{if(map&&s[1]==='#'+map[0]){s[1]='#'+map[1];s[3]='';s[8]=null}dzAdd(s[0],s)});dzCats();dzList();ukList();gen()}
+function ukRead(){const E=[],num=s=>+String(s).replace(',','.'),un=uq('un').value.split('|'),u=un[0],t=un[1],n_=uq('n').value.replace(/\s+/g,' ').trim(),D=(uq('d').value.match(/\d+(?:[.,]\d+)?/g)||[]);
+ const big=s=>{s=s.trim();if(!s)return 0;const x=num(u==='IU'?s.replace(/\.(?=\d{3}(?!\d))/g,''):s);return x>0?x:NaN};
+ if(u==='IU'){const s=uq('d').value.replace(/\.(?=\d{3}(?!\d))/g,'');D.splice(0,D.length,...(s.match(/\d+(?:[.,]\d+)?/g)||[]))}
+ const d=D.map(num);if(!n_)E.push('nama obat');if(!d.length||d.length>2||d.some(x=>!(x>0)))E.push('dosis per kg (angka, mis. 10 atau 10–15)');
+ const e={n:n_.replace(/^./,c=>c.toUpperCase()),r:uq('r').value,u,t,d:d.length===2?[Math.min(...d),Math.max(...d)]:[d[0],d[0]],fr:uq('fr').value.replace(/\s+/g,' ').trim(),max:big(uq('max').value),md:big(uq('md').value),f:[],x:uq('x').value.replace(/\s+/g,' ').trim()};
+ if(Number.isNaN(e.max)||Number.isNaN(e.md))E.push('dosis maksimal (angka saja)');
+ const fq=ukFreq(e.fr);if(t==='kgd'&&(!fq||fq[0]!==fq[1]))E.push('frekuensi pasti (mis. tiap 8 jam) supaya dosis harian bisa dibagi');
+ const fl=[];if(u!=='mL')uq('f').value.split('\n').map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).forEach(l=>{const x=dzParseF(l,u);fl.push([l,x]);if(x)e.f.push({l:l.replace(/^./,c=>c.toUpperCase()),c:x.c||0,t:x.t||0});else E.push(`kekuatan sediaan “${l}”`)});
+ return {e,E,fl,fq}}
+function ukPrev(){const {e,E,fl,fq}=ukRead();$('ukfw').hidden=e.u==='mL';
+ $('ukfp').innerHTML=fl.map(([l,x])=>x?`✓ ${esc(l)} → ${esc(x.txt)}`:`⚠ ${esc(l)} — kekuatan belum terbaca, tulis seperti ${e.u==='IU'?'“100.000 IU/mL”':'“120 mg/5 mL” atau “500 mg”'}`).join('<br>');
+ const o=$('ukp');if(!(e.d[0]>0)){o.innerHTML='';return}
+ const w0=n('wt'),w=w0||10,div=e.t==='kgd'?(fq&&fq[0]===fq[1]?fq[0]:null):1;if(!div){o.innerHTML='<p class="hint">Isi frekuensi untuk melihat contoh hitungan.</p>';return}
+ const one=e.d.map(k=>{let x=k*w;if(e.t==='kgd'){if(e.md)x=Math.min(x,e.md);x/=div}if(e.max)x=Math.min(x,e.max);return dzR(x)}),rg=(a,b)=>a===b?dq(a):`${dq(a)}–${dq(b)}`,m=e.u==='mcg'?1000:1,F=e.f[0];
+ let h=`<p>Contoh ${w0?'pasien ini':'anak'} BB ${dc(w)} kg: <b>${rg(...one)} ${e.u}</b> per kali${e.fr?' '+esc(e.fr):''}`;
+ if(F&&F.c)h+=` = <b>${rg(dzV(one[0]/(F.c*m)),dzV(one[1]/(F.c*m)))} mL</b> ${esc(F.l)}`;else if(F&&F.t)h+=` = ${rg(dzR(one[0]/(F.t*m)),dzR(one[1]/(F.t*m)))} × ${esc(F.l)}`;
+ h+='.</p>';if(fq&&fq[1]!==1||e.t==='kgd'){const a=one[0]*(fq?fq[0]:1),b=one[1]*(fq?fq[1]:1);h+=`<p class="hint">Total sehari: ${rg(dzR(a),dzR(b))} ${e.u} (${rg(dzR(a/w),dzR(b/w))} ${e.u}/kg/hari). Cocokkan dengan sumber Anda.</p>`}
+ const bi=DZ.slice(0,DZN).find(d=>ukNm(d.n)===ukNm(e.n));
+ if(bi){const inj=r=>/^(IV|IM|SC)$/.test(r),S=bi.reg.filter(r=>!r.uid&&r.t==='kg'&&!r.u&&inj(r.r)===inj(e.r)),hi=Math.max(0,...S.map(r=>r.d[1])),k=e.u==='mg'?e.d[1]/div:e.u==='mcg'?e.d[1]/1000/div:0;
+  h+=`<p class="hint">${esc(bi.n)} sudah ada dengan dosis Shann. Dosis Anda ditambahkan sebagai pilihan ★ di kolom Rute / indikasi; dosis Shann tidak berubah.</p>`;
+  if(hi&&k>hi*1.1)h+=`<p class="dzw">⚠ ${dc(dzR(k))} mg/kg/dosis lebih tinggi dari dosis tertinggi Shann untuk rute ini (${dc(hi)} mg/kg/dosis).</p>`}
+ o.innerHTML=h}
+function ukOpen(e,name){ukEd=e?ukId(e):null;const g={n:e?e.n:name||'',r:e?e.r:'PO',d:e?ukRg(e.d):'',un:e?e.u+'|'+e.t:'mg|kg',fr:e?e.fr:'',max:e&&e.max?dc(e.max):'',md:e&&e.md?dc(e.md):'',f:e?(e.f||[]).map(x=>x.l).join('\n'):'',x:e?e.x:''};
+ Object.entries(g).forEach(([k,x])=>uq(k).value=x);$('ukt').textContent=e?`Ubah ${e.n}`:'Obat anak baru';$('ukm').textContent='';$('ukf').hidden=false;ukPrev();$('ukf').scrollIntoView({block:'nearest'});uq(g.n?'d':'n').focus()}
+function ukClose(){$('ukf').hidden=true;ukEd=null}
+function ukGo(){const {e,E}=ukRead();if(E.length){$('ukm').textContent='Lengkapi dulu: '+E.join('; ')+'.';return}
+ const id=ukId(e),dup=UK.findIndex(x=>ukId(x)===id),old=ukEd?UK.findIndex(x=>ukId(x)===ukEd):-1;
+ if(dup>=0&&dup!==old){$('ukm').textContent='Obat dengan rute, dosis, dan sediaan yang sama sudah tersimpan.';return}
+ const oe=ukEd;if(old>=0)UK[old]=e;else UK.push(e);const ok=ukSave();ukClose();$('dzq').value='';ukApply(oe&&old>=0?[oe,id]:null);
+ const d=DZ.find(x=>x.reg.some(r=>r.uid===id));
+ if(d&&![...$('dzl').children].some(r=>r.dataset.k===d.k&&d.reg[+r.querySelector('.dzreg').value].uid===id)){const row=dzAdd(d.k);row.querySelector('.dzreg').value=d.reg.findIndex(r=>r.uid===id);dzForms(row)}
+ gen();if(typeof markDirty==='function')setTimeout(markDirty,0);syAuto();toast(ok?`${e.n} tersimpan di daftar obat anak`:'Gagal menyimpan di perangkat ini')}
+$('ukadd').addEventListener('click',e=>{e.stopPropagation();const q=v('dzq').trim(),hit=q&&DZ.some(d=>d.n.toLowerCase().includes(q.toLowerCase()));ukOpen(null,q&&!hit?q.replace(/^./,c=>c.toUpperCase()):'')});
+['input','change'].forEach(ev=>$('ukf').addEventListener(ev,e=>{e.stopPropagation();
+ if(e.target.dataset.u==='d'&&ev==='input'){const s=e.target.value.toLowerCase(),m=s.match(/(mg|mcg|µg|iu|ml)\s*\/\s*kg/);if(m){const u={mg:'mg',mcg:'mcg','µg':'mcg',iu:'IU',ml:'mL'}[m[1]],x=u+'|'+(/\/\s*(hari|hr|day|24)/.test(s)?'kgd':'kg');if([...uq('un').options].some(o=>o.value===x))uq('un').value=x}}
+ $('ukm').textContent='';ukPrev()}));
+$('ukf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();ukGo()}});
+$('ukf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.id==='uks')ukGo();else if(b.id==='ukc')ukClose();else if(b.dataset.fr){uq('fr').value=b.dataset.fr;ukPrev()}},true);
+$('ukl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();const x=UK[+b.dataset.i];if(!x)return;
+ if(b.classList.contains('uked')){ukOpen(x);return}
+ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='Hapus'}},3000);return}
+ if(ukEd===ukId(x))ukClose();UK.splice(+b.dataset.i,1);const nm=ukNm(x.n),k='u_'+nm.replace(/ /g,'_');if(UF[k]&&!UK.some(y=>ukNm(y.n)===nm)){delete UF[k];ufSave()}ukSave();ukApply();syAuto();toast(`${x.n} dihapus dari daftar obat anak`)},true);
+$('dzlist').addEventListener('click',e=>{if(!e.target.closest('.uknew'))return;e.stopPropagation();$('ukadd').click()},true);
+$('f').addEventListener('reset',()=>{ukClose();setTimeout(()=>{planFilt();dzList();drqRender()},0)});
+dzCats();ukList();
 dzList();
 
 $('ccq').innerHTML=Object.keys(PRE).map(k=>`<button type="button" class="chip pre" data-k="${esc(k)}">${esc(k)}</button>`).join('');
@@ -1342,18 +1440,34 @@ $('r9').innerHTML=R9.map((r,i)=>`<button type="button" class="chip r9" data-s="0
 const PLAN=['Threeway','IV line','O2 nasal kanul 3 lpm','O2 NRM 10 lpm','Monitor TTV/jam','Pasang kateter urin','Pasang NGT','Nebulisasi','Wound toilet & hecting','Bidai','Observasi','Konsul spesialis','Informed consent'];
 const UPK='edsoap.plan.v1';let UP=[];try{UP=JSON.parse(localStorage.getItem(UPK)||'[]')||[]}catch(e){}
 const upSave=()=>{try{localStorage.setItem(UPK,JSON.stringify(UP));return true}catch(e){return false}};
-function planRender(){const sel=new Set([...$('plan').querySelectorAll('.chip[data-s="1"]')].map(b=>b.textContent));
- $('plan').innerHTML=[...PLAN,...UP.filter(t=>!PLAN.includes(t))].map(t=>`<button type="button" class="chip bin${PLAN.includes(t)?'':' upc'}" data-s="${sel.has(t)?1:0}">${esc(t)}</button>`).join('');
+function planRender(){const old=[...$('plan').querySelectorAll('.chip[data-s="1"]')].map(b=>b.textContent),sel=new Set(old),mine=UP.filter(t=>!PLAN.includes(t)).reverse(),L=[...mine,...PLAN];L.push(...old.filter(t=>!L.includes(t)));
+ $('plan').innerHTML=L.map(t=>`<button type="button" class="chip bin${mine.includes(t)?' upc':''}" data-s="${sel.has(t)?1:0}">${esc(t)}</button>`).join('');
  const pc=$('plancust');pc.hidden=!UP.length;pc.innerHTML=UP.length?'Tindakan tersimpan (ketuk × untuk menghapus): '+UP.map(t=>`<button type="button" class="lnk pdel" data-t="${esc(t)}">${esc(t)} ×</button>`).join(' '):''}
 planRender();
 function planAdd(){const t=v('planin').replace(/\s+/g,' ').replace(/^./,c=>c.toUpperCase());if(!t)return;
  const ex=[...$('plan').querySelectorAll('.chip')].find(b=>b.textContent.toLowerCase()===t.toLowerCase());
  if(ex){ex.dataset.s='1';toast('Tindakan sudah ada — dipilih')}else{UP.push(t);if(!upSave())toast('Gagal menyimpan di perangkat ini');else toast('Tindakan disimpan');planRender();[...$('plan').querySelectorAll('.chip')].find(b=>b.textContent===t).dataset.s='1'}
- $('planin').value='';gen();if(typeof markDirty==='function')setTimeout(markDirty,0)}
+ $('planin').value='';planFilt();tdSug();gen();syAuto();if(typeof markDirty==='function')setTimeout(markDirty,0)}
 $('planbtn').addEventListener('click',e=>{e.stopPropagation();planAdd()});
 $('planin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();planAdd()}});
-$('planin').addEventListener('input',e=>e.stopPropagation());
-$('plancust').addEventListener('click',e=>{const b=e.target.closest('.pdel');if(!b)return;e.stopPropagation();UP=UP.filter(t=>t!==b.dataset.t);upSave();planRender();gen();toast('Tindakan dihapus dari daftar')},true);
+$('planin').addEventListener('input',e=>{e.stopPropagation();planFilt()});
+$('plancust').addEventListener('click',e=>{const b=e.target.closest('.pdel');if(!b)return;e.stopPropagation();UP=UP.filter(t=>t!==b.dataset.t);upSave();[...$('plan').querySelectorAll('.chip')].forEach(c=>{if(c.textContent===b.dataset.t)c.remove()});planRender();planFilt();tdSug();gen();syAuto();toast('Tindakan dihapus dari daftar')},true);
+// ---- tindakan: daftar yang diingat ----
+const tdT=b=>b.textContent,tdN=s=>s.toLowerCase().replace(/\s+/g,' ').trim();
+function planFilt(){const q=tdN(v('planin')),C=[...$('plan').querySelectorAll('.chip')];let hit=0;C.forEach(b=>{const m=!q||tdN(tdT(b)).includes(q);if(m)hit++;b.style.display=m||b.dataset.s==='1'?'':'none'});
+ const m=$('planmsg');m.hidden=!q;m.textContent=!q?'':hit?'Ketuk tindakan di atas, atau + Tambah untuk menyimpan yang baru.':'Tindakan baru — otomatis disimpan ke daftar Anda.'}
+// yang diketik tetapi belum ditekan "+ Tambah" tetap disimpan saat kolom ditinggalkan
+let tdSkip=false;
+$('planin').addEventListener('blur',()=>{if(tdSkip||!document.hasFocus())return;const q=tdN(v('planin'));if(q.length<3)return;const C=[...$('plan').querySelectorAll('.chip')].map(b=>tdN(tdT(b)));if(C.includes(q)||!C.some(t=>t.includes(q)))planAdd()});
+$('plan').addEventListener('pointerdown',e=>{if(e.target.closest('.chip')&&v('planin')){tdSkip=true;setTimeout(()=>{tdSkip=false;$('planin').value='';planFilt()},400)}},true);
+// tindakan yang pernah ditulis di catatan (mode ketik & "Terapi lain") ditawarkan untuk disimpan
+const tdNo=/\b(inj|ivfd|inf|infus|drip|p\.?o|syr|sirup|tab|tablet|caps?|kapsul|kaps|amp|ampul|vial|puyer|pulv|supp|salep|cream|krim|tetes|tpm|mg|mcg|gram|gr|g|ml|cc|iu|cek|lab|dl|gds|ro|rontgen|ekg|usg|ct|disposisi|rawat|pulang|terlampir|dr|dokter|terima|mohon|dosis|rl|nacl|asering)\b|…/i;
+function tdSug(){const box=$('plansug');if(!LS.on){box.hidden=true;return}const m=new Map(),have=new Set([...PLAN,...UP].map(tdN));
+ recs().filter(r=>(r.updated||0)>LS.cut&&r.state).forEach(r=>{let L=[];if(r.state.mode==='ketik'){const a=String(r.state.text||'').split('\n'),i=a.findIndex(l=>/^\s*P\s*[\/:]/i.test(l));if(i>=0)L=a.slice(i+1).filter(l=>/^\s*[-•*]/.test(l))}else L=String((r.state.F||{}).tx||'').split('\n');
+  new Set(L.map(l=>l.replace(/^[-•*\s]+/,'').replace(/[\s.,;]+$/,'').replace(/\s+/g,' '))).forEach(t=>{if(t.length<4||t.length>60||tdNo.test(t))return;const k=tdN(t);if(have.has(k))return;const o=m.get(k);if(o)o.c++;else m.set(k,{t,c:1})})});
+ const S=[...m.values()].sort((a,b)=>b.c-a.c).slice(0,8);box.hidden=!S.length;
+ box.innerHTML=S.length?'<p class="hint" style="margin:8px 0 2px">Pernah Anda tulis di catatan — ketuk untuk menyimpan &amp; memilih:</p><div class="chips">'+S.map(x=>`<button type="button" class="chip tds" data-t="${esc(x.t)}">+ ${esc(x.t)}</button>`).join('')+'</div>':''}
+$('plansug').addEventListener('click',e=>{const b=e.target.closest('.tds');if(!b)return;e.stopPropagation();$('planin').value=b.dataset.t;planAdd()},true);
 const DRUG=[['Omeprazole','inj',['40 mg']],['Pantoprazole','inj',['40 mg']],['Ondansetron','inj',['4 mg','8 mg','1 amp']],['Metoclopramide','inj',['10 mg','1 amp']],['Ketorolac','inj',['30 mg','1 amp']],['Metamizole','inj',['1 g','1 amp']],['Tramadol','inj',['50 mg','100 mg']],['Paracetamol','inf',['1 g','500 mg']],['Dexamethasone','inj',['5 mg','1 amp']],['Methylprednisolone','inj',['62,5 mg','125 mg']],['Ceftriaxone','inj',['1 g','2 g']],['Furosemide','inj',['20 mg','40 mg']],['Diphenhydramine','inj',['10 mg','1 amp']],['Diazepam','inj',['5 mg','10 mg']],['Asam traneksamat','inj',['500 mg','1 g']],
 ['RL','IVFD',['20 tpm','500 mL/8 jam']],['NaCl 0,9%','IVFD',['20 tpm','500 mL/8 jam']],['D5%','IVFD',['20 tpm']],['Asering','IVFD',['20 tpm']],['KAEN 3B','IVFD',['20 tpm']]];
 const ROUTES=['inj','inj IM','inf','IVFD','drip','p.o.','nebu','supp'];
@@ -2226,7 +2340,7 @@ let curId=null,dirty=false,loading=false,dt=null;
 const ckey=b=>b.dataset.i??b.textContent;
 function snap(){
   const F={},R={},C={};
-  $('f').querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{if(el.type==='checkbox'){if(el.checked!==el.defaultChecked)F[el.id]=el.checked}else if(el.tagName==='SELECT'){const d=[...el.options].find(o=>o.defaultSelected)||el.options[0];if(!d||el.value!==d.value)F[el.id]=el.value}else if(el.value!==el.defaultValue)F[el.id]=el.value});
+  $('f').querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{if(/^(dzq|planin|drqin)$/.test(el.id))return;if(el.type==='checkbox'){if(el.checked!==el.defaultChecked)F[el.id]=el.checked}else if(el.tagName==='SELECT'){const d=[...el.options].find(o=>o.defaultSelected)||el.options[0];if(!d||el.value!==d.value)F[el.id]=el.value}else if(el.value!==el.defaultValue)F[el.id]=el.value});
   $('f').querySelectorAll('input[type=radio]:checked').forEach(el=>R[el.name]=el.value);
   $('f').querySelectorAll('.chip[data-s]').forEach(b=>{const id=b.parentElement.id;if(b.dataset.s!=='0'&&id)(C[id]=C[id]||[]).push([ckey(b),b.dataset.s])});
   return {v:1,F,R,C,
@@ -2241,7 +2355,7 @@ function restore(S){
   $('f').reset();document.querySelectorAll('.chip[data-s]').forEach(b=>b.dataset.s=0);document.querySelectorAll('#sym .cust').forEach(b=>b.remove());
   $('dxl').innerHTML='';$('rxl').innerHTML='';$('lokl').innerHTML='';$('dzl').innerHTML='';(S.dz||[]).forEach(s=>dzAdd(s[0],s));
   (S.cust||[]).forEach(t=>$('sym').insertAdjacentHTML('beforeend',`<button type="button" class="chip tri cust" data-s="0">${esc(t)}</button>`));
-  Object.entries(S.F||{}).forEach(([id,x])=>{const el=$(id);if(!el||!$('f').contains(el))return;if(el.type==='checkbox')el.checked=!!x;else el.value=x});
+  Object.entries(S.F||{}).forEach(([id,x])=>{const el=$(id);if(!el||/^(dzq|planin|drqin)$/.test(id)||!$('f').contains(el))return;if(el.type==='checkbox')el.checked=!!x;else el.value=x});
   Object.entries(S.R||{}).forEach(([nm,x])=>{document.querySelectorAll(`input[type=radio][name="${nm}"]`).forEach(el=>{if(el.value===x)el.checked=true})});
   ((S.C||{}).plan||[]).forEach(([k])=>{if(![...$('plan').querySelectorAll('.chip')].some(b=>ckey(b)===k))$('plan').insertAdjacentHTML('beforeend',`<button type="button" class="chip bin upc" data-s="0">${esc(k)}</button>`)});
   Object.entries(S.C||{}).forEach(([id,arr])=>{const box=$(id);if(!box)return;arr.forEach(([k,s])=>{const b=[...box.querySelectorAll('.chip[data-s]')].find(x=>ckey(x)===k);if(b)b.dataset.s=s})});
@@ -2304,7 +2418,7 @@ async function shareKeep(title,text,nid){
 }
 $('keep1').addEventListener('click',()=>shareKeep(keepTitle(metaOf()),$('soap').value));
 const B64=u=>{let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)};
-async function packBk(full){const o={app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}};
+async function packBk(full){const o={app:'edsoap',v:1,records:recs(),forms:UF,plan:UP,ktpl:KTPL,ksnip:KSN,drug:UD,pdrug:UK,learn:{cut:LS.cut,sn:LS.sn,acc:LS.acc}};
   if(full)o.img=await Promise.all((await imgEvery()).map(async x=>{const{blob,...m}=x;return {...m,type:blob.type,data:B64(new Uint8Array(await blob.arrayBuffer()))}}));
   const t=JSON.stringify(o);
   if(!('CompressionStream' in window))return t;
@@ -2322,6 +2436,7 @@ function importBk(d,len){
   if(d&&Array.isArray(d.ktpl)&&d.ktpl.length){d.ktpl.forEach(x=>{if(x&&x.n&&typeof x.t==='string'&&!KTPL.some(y=>y.n===x.n&&y.t===x.t))KTPL.push(x)});kSet(KM.tk,KTPL);kRenderTpl()}
   if(d&&Array.isArray(d.ksnip)){d.ksnip.forEach(x=>{if(x&&x.k&&!KSN.some(y=>y.k===x.k))KSN.push(x)});kSet(KM.sk,KSN);kRenderSn()}
   if(d&&Array.isArray(d.drug)){d.drug.forEach(x=>{if(x&&x.n&&!DALL().some(y=>dNorm(y[0])===dNorm(x.n)))UD.push(x)});udSave();drqRender()}
+  if(d&&Array.isArray(d.pdrug)){d.pdrug.forEach(x=>{if(ukOk(x)&&!UK.some(y=>ukId(y)===ukId(x)))UK.push(x)});ukSave();ukApply()}
   if(d&&Array.isArray(d.plan)){d.plan.forEach(t=>{if(typeof t==='string'&&!UP.includes(t))UP.push(t)});upSave();planRender()}
   if(d&&d.learn)lMerge(d.learn);
   if(d&&Array.isArray(d.img)&&d.img.length)imgImport(d.img);
@@ -2371,6 +2486,7 @@ const syErr=e=>e&&e.net?'GitHub tidak bisa dihubungi (offline, atau tampilan ini
 const syDz=()=>$('dzl').querySelectorAll('.dzr').forEach(r=>{const o=r.querySelector('.dzf').selectedOptions[0];dzFillF(r,o?o.dataset.l:null)});
 const SYC={
  plan:{get:()=>UP,set:a=>{UP=a;upSave();planRender()},key:x=>String(x)},
+ pdrug:{get:()=>UK,set:a=>{UK=a.filter(ukOk);ukSave();ukApply()},key:x=>ukKey(x)},
  drug:{get:()=>UD,set:a=>{UD=a;udSave();drqRender()},key:x=>dNorm(x.n)},
  ktpl:{get:()=>KTPL,set:a=>{KTPL=a;kSet(KM.tk,KTPL);kRenderTpl()},key:x=>JSON.stringify([x.n,x.t])},
  ksnip:{get:()=>KSN,set:a=>{KSN=a;kSet(KM.sk,KSN);kRenderSn()},key:x=>JSON.stringify(x)},
@@ -2408,7 +2524,7 @@ async function syOnce(manual,force){
   const B=store.get(SYB)||{},first=!B.rec;
   const R=mRec(recs(),Array.isArray(rem.records)?rem.records:[],B.rec);
   const S={},Sch={};let sdel=0;
-  for(const k in SYC){const cur=SYC[k].get(),m=m3(cur,Array.isArray(rem[k])?rem[k]:[],B[k],SYC[k].key);S[k]=m.out;sdel+=m.del;Sch[k]=JSON.stringify(cur.map(SYC[k].key))!==JSON.stringify(m.out.map(SYC[k].key))}
+  for(const k in SYC){const cur=SYC[k].get(),m=m3(cur,Array.isArray(rem[k])?rem[k]:[],Array.isArray(rem[k])?B[k]:[],SYC[k].key);S[k]=m.out;sdel+=m.del;Sch[k]=JSON.stringify(cur.map(SYC[k].key))!==JSON.stringify(m.out.map(SYC[k].key))}
   const li=await imgEvery(),lm=new Map(li.map(x=>[x.id,x])),rs=new Set(Object.keys(tree).filter(p=>/^img\/[^/]+\.bin$/.test(p)).map(p=>p.slice(4,-4))),bi=new Set(B.img||[]),goneN=new Set(R.gone);
   const up=[],down=[],delL=[],delR=[];
   for(const[id,x]of lm){if(goneN.has(x.note)){delL.push(id);if(rs.has(id))delR.push(id)}else if(rs.has(id))continue;else if(bi.has(id))delL.push(id);else up.push(x)}
@@ -2655,10 +2771,15 @@ function kDoseCheck(t,P,W){if(P.age==null||P.age>=18||!P.wt)return;
  const L=t.split('\n');let pi=L.findIndex(l=>/^\s*P\s*[\/:]/i.test(l));const lines=pi>=0?L.slice(pi+1):L;
  const bsa=P.ht?Math.sqrt(P.ht*P.wt/3600):(4*P.wt+7)/(P.wt+90);
  lines.forEach(raw=>{const l=raw.toLowerCase();if(/salep|krim|cream|zalf|tetes mata|tetes telinga|topikal|gel\b/.test(l))return;
+  const mkr=ivx=>UK.filter(e=>ukOk(e)&&(e.u==='mg'||e.u==='mcg')&&(/^(IV|IM|SC)$/.test(e.r))===ivx).map(e=>{const m=(e.u==='mcg'?0.001:1)/(e.t==='kgd'?ukFreq(e.fr)?.[0]||1:1);return {nm:ukNm(e.n),n:e.n,lo:e.d[0]*m,hi:e.d[1]*m,mx:(e.max||0)*(e.u==='mcg'?0.001:1)}}).filter(x=>(' '+ukNm(l)+' ').includes(' '+x.nm+' '));
+  const uiv=/\binj|\bdrip|\biv\b|\bim\b|\bsc\b|intravena|bolus/.test(l),mine=mkr(uiv);
+  if(mine.length){const mm=l.match(/(\d+(?:[.,]\d+)?)\s*(mg|gram|gr|g|mcg|µg)\b(?!\s*\/)/);if(mm){const ds=+mm[1].replace(',','.')*({mg:1,gram:1000,gr:1000,g:1000,mcg:0.001,'µg':0.001}[mm[2]]),k=ds/P.wt;
+    if(mine.some(x=>k<=x.hi*1.1&&(k>=x.lo*0.75||x.mx&&ds>=x.mx*0.95)&&(!x.mx||ds<=x.mx*1.05)))return;
+    if(!KAL.some(([,re])=>re.test(l))){const x=mine[0],nm=raw.trim().replace(/^-\s*/,'');W.push(`Dosis anak: “${nm}” — ${dc(dzR(k))} mg/kg${x.mx&&ds>x.mx*1.05?`, melebihi maksimal ${dc(x.mx)} mg`:`, di luar`} ${x.mx&&ds>x.mx*1.05?'':ukRg([dzR(x.lo),dzR(x.hi)])+' mg/kg/dosis '}yang Anda simpan untuk ${x.n}.`);return}}}
   const hit=KAL.find(([,re])=>re.test(l));
   if(hit){const d=DZ.find(x=>x.k===hit[0]);const mm=l.slice(l.search(hit[1])).match(/(\d+(?:[.,]\d+)?)\s*(mg|gram|gr|g|mcg|µg)\b/);if(!d||!mm)return;
    const dose=+mm[1].replace(',','.')*({mg:1,gram:1000,gr:1000,g:1000,mcg:0.001,'µg':0.001}[mm[2]]);const iv=/\binj|\bdrip|\biv\b|\bim\b|intravena|bolus/.test(l);
-   const regs=d.reg.filter(R=>R.t!=='inf'&&(iv?['IV','IM'].includes(R.r):!['IV','IM'].includes(R.r)));if(!regs.length)return;
+   const regs=d.reg.filter(R=>!R.uid&&R.t!=='inf'&&(iv?['IV','IM'].includes(R.r):!['IV','IM'].includes(R.r)));if(!regs.length)return;
    const mk=dose/P.wt,nm=raw.trim().replace(/^-\s*/,'');let hi=0,lo=Infinity,mx=0,fx=[];
    regs.forEach(R=>{if(R.t==='fix'){const x=R.fn(P.age,P.wt,bsa);if(x&&x.mg)fx.push(x.mg)}else if(R.d){hi=Math.max(hi,R.d[1]);lo=Math.min(lo,R.d[0]);if(R.max)mx=Math.max(mx,R.max)}});
    if(fx.length&&!hi){const top=Math.max(...fx);if(dose>top*1.1)W.push(`Dosis anak: “${nm}” — ${dc(dose)} mg melebihi dosis Shann untuk BB/usia ini (± ${dc(dzR(top))} mg).`);return}
@@ -2706,15 +2827,16 @@ let kKeep=null;
 function kMode(on){{const r=curId&&recs().find(x=>x.id===curId);if(r&&((r.state&&r.state.mode==='ketik')!==on)){if(!on)kKeep=curId;curId=null}if(on&&!curId&&kKeep&&recs().some(x=>x.id===kKeep))curId=kKeep}document.body.classList.toggle('km',on);$('kmw').hidden=!on;$('msk').classList.toggle('on',on);$('msl').classList.toggle('on',!on);kSet(KM.mk,on?'ketik':'lengkap');if(window.EDIMG)imgRender();if(on){kChanged()}else{clearTimeout(kTimer);loading=false;gen();setCur()}}
 // ---- alat (skor, dosis, cairan) ----
 let kTool=null,kHome=null;
-const KTOOLS={sk:{n:'Skor klinis',i:'Usia, JK, BB, TTV, dan GCS dibaca dari teks Anda. Isi skor yang perlu; yang dicentang “Cantumkan di SOAP” akan disisipkan.'},dz:{n:'Dosis obat anak (Frank Shann 2017)',i:'BB dan usia dibaca dari teks (baris “BB: … kg” dan header). Obat yang dicentang “Masukkan ke Plan” akan disisipkan.'},rs:{n:'Resusitasi cairan',i:'BB dan usia dibaca dari teks. Pilih kondisi; hasil singkat akan disisipkan.'},cair:{n:'Cairan rumatan (Holliday-Segar)',i:'BB dibaca dari teks.'}};
+const KTOOLS={sk:{n:'Skor klinis',i:'Usia, JK, BB, TTV, dan GCS dibaca dari teks Anda. Isi skor yang perlu; yang dicentang “Cantumkan di SOAP” akan disisipkan.'},dz:{n:'Dosis obat anak (Frank Shann 2017)',i:'BB dan usia dibaca dari teks (baris “BB: … kg” dan header). Obat yang dicentang “Masukkan ke Plan” akan disisipkan.'},rs:{n:'Resusitasi cairan',i:'BB dan usia dibaca dari teks. Pilih kondisi; hasil singkat akan disisipkan.'},cair:{n:'Cairan rumatan (Holliday-Segar)',i:'BB dibaca dari teks.'},tdk:{n:'Tindakan',i:'Pilih tindakan yang tersimpan atau ketik yang baru; yang baru otomatis diingat.'}};let kTd=null;
 function kToolTxt(){const k=kTool;try{gen()}catch(e){}
  if(k==='sk'){const s=$('soap').value.split('\n'),i=s.indexOf('Skor klinis:');if(i<0)return '';const o=[];for(let j=i;j<s.length&&s[j]!=='';j++)o.push(s[j]);return o.join('\n')}
  if(k==='dz')return dzRun().map(x=>'-'+x).join('\n');
  if(k==='rs'){const x=resus(scores());if(!x)return '';return [...(x.O||[]),...(x.P||[]).map(p=>'-'+(typeof p==='string'?p:p.t))].join('\n')}
+ if(k==='tdk')return picked('plan').map(x=>'-'+x).join('\n');
  if(k==='cair'){const x=hsCalc();return x?'-IVFD '+x:''}return ''}
 function kToolPrev(){$('ktp').textContent=kToolTxt()||'(belum ada hasil)'}
-function kOpenTool(k){kSync();const sec=$(k);if(!sec)return;kTool=k;kHome={p:sec.parentNode,n:sec.nextSibling};sec.hidden=false;$('ktb').appendChild(sec);$('ktt').textContent=KTOOLS[k].n;$('kti').textContent=KTOOLS[k].i;$('ktool').hidden=false;kToolPrev();if(k==='sk')document.querySelectorAll('.skc').forEach(d=>d.open=false)}
-function kCloseTool(){if(!kTool)return;const sec=$(kTool);kHome.p.insertBefore(sec,kHome.n);kTool=null;$('ktool').hidden=true}
+function kOpenTool(k){kSync();const sec=$(k);if(!sec)return;kTool=k;if(k==='tdk'){kTd=picked('plan');$('plan').querySelectorAll('.chip').forEach(b=>b.dataset.s=0);planFilt();tdSug()}kHome={p:sec.parentNode,n:sec.nextSibling};sec.hidden=false;$('ktb').appendChild(sec);$('ktt').textContent=KTOOLS[k].n;$('kti').textContent=KTOOLS[k].i;$('ktool').hidden=false;kToolPrev();if(k==='sk')document.querySelectorAll('.skc').forEach(d=>d.open=false)}
+function kCloseTool(){if(!kTool)return;const sec=$(kTool);kHome.p.insertBefore(sec,kHome.n);if(kTool==='tdk'&&kTd){$('plan').querySelectorAll('.chip').forEach(b=>b.dataset.s=kTd.includes(b.textContent)?1:0);kTd=null;$('planin').value='';planFilt()}kTool=null;$('ktool').hidden=true}
 ['input','change','click'].forEach(ev=>$('ktb').addEventListener(ev,()=>setTimeout(kToolPrev,30)));
 $('ktb').addEventListener('input',()=>{try{gen()}catch(e){}});$('ktb').addEventListener('change',()=>{try{gen()}catch(e){}});
 $('ktc').addEventListener('click',kCloseTool);$('ktool').addEventListener('click',e=>{if(e.target.id==='ktool')kCloseTool()});
@@ -2890,7 +3012,7 @@ $('lrnon').checked=LS.on;$('lrnon').addEventListener('change',()=>{LS.on=$('lrno
 $('lrnrst').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Ketuk lagi untuk mulai dari nol';setTimeout(()=>{delete b.dataset.arm;b.textContent='Mulai belajar dari nol'},3000);return}
  delete b.dataset.arm;b.textContent='Mulai belajar dari nol';LS={on:LS.on,cut:Date.now(),sn:{},acc:{}};lsSave();LX.sig='';lInfo();kRenderSn();toast('Pembelajaran diulang dari nol — catatan lama tetap tersimpan')});
 $('hopen').addEventListener('click',()=>setTimeout(lInfo,0));
-kRenderSn();chipReorder();
+kRenderSn();chipReorder();tdSug();
 
 imgRender();
 
