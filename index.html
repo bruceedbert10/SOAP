@@ -601,7 +601,7 @@ td.k{font-weight:700}
 .ddc.sK{border-left-color:var(--acc)}.ddc.sS{border-left-color:var(--warn)}.dds{display:block;font-size:13px;font-weight:700;color:var(--mut)}.sK .dds{color:var(--acc)}.sS .dds{color:var(--warn)}
 .ddn{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:700;margin:0 0 8px}.ddn .sK{color:var(--acc)}.ddn .sS{color:var(--warn)}
 .ddz{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin:0 0 8px;overflow-wrap:anywhere}.ddh{font-size:15px;margin:12px 0 6px}
-.phb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.phb .btn{flex:1 1 150px;text-align:center;text-decoration:none}.phb[hidden]{display:none}
+.phb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.phb .btn{flex:1 1 150px;text-align:center;text-decoration:none}.phb #dddc{flex-basis:100%}.phb[hidden]{display:none}
 .phc{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;padding:0 12px}.phc>summary{cursor:pointer;padding:10px 0;min-height:44px}.phc>summary small{display:block;color:var(--mut);font-size:13px}.phc>small{display:block;color:var(--mut);padding:0 0 10px}
 .phc dl{margin:0 0 6px}.phc dt{font-size:13px;color:var(--mut);margin-top:6px}.phc dd{margin:0;font-size:15px;overflow-wrap:anywhere}.phc dd i{color:var(--mut)}
 .ph2{border-top:1px solid var(--line);margin:6px 0}.ph2>summary{cursor:pointer;padding:8px 0;font-size:14px;font-weight:600}
@@ -622,7 +622,8 @@ td.k{font-weight:700}
 <div class="ddl" id="dds"></div>
 <div class="ddl" id="ddl"></div>
 <div id="ddo" aria-live="polite"></div>
-<div class="phb" id="ddb" hidden><a class="btn o" id="ddmed" href="https://reference.medscape.com/drug-interactionchecker" target="_blank" rel="noopener">Salin nama &amp; buka Medscape</a><button type="button" class="btn o" id="ddfda">Cek ulang label FDA</button><button type="button" class="btn o" id="ddclr">Kosongkan tambahan</button></div>
+<div class="phb" id="ddb" hidden><a class="btn r" id="dddc" href="https://www.drugs.com/drug_interactions.html" target="_blank" rel="noopener">Buka Drugs.com</a><button type="button" class="btn o" id="ddfda">Cek ulang label FDA</button><button type="button" class="btn o" id="ddclr">Kosongkan tambahan</button></div>
+<p class="hint" id="dddm" hidden></p>
 <p class="hint"><span id="ddfs" aria-live="polite"></span> <button type="button" class="btn lnk" id="ddauto"></button></p>
 <div id="ddfo" aria-live="polite"></div>
 </section>
@@ -1089,7 +1090,7 @@ const DDR="keto|nsaid|K|Dua NSAID bersamaan: risiko perdarahan GI, gagal ginjal,
 const DDS={K:['Kontraindikasi',0],S:['Serius — cari alternatif',1],P:['Pantau ketat',2],R:['Minor',3]};
 const ddBy=id=>DDV.find(x=>x.id===id);
 const ddScan=t=>DDV.map(x=>{x.re.lastIndex=0;const m=x.re.exec(t);return m?{x,i:m.index,l:m[0].length}:null}).filter(Boolean).sort((a,b)=>a.i-b.i);
-const ddSrc=s=>s.split(';').map(x=>/^P/.test(x)?'Panduan IGD hlm. '+x.replace(/P/g,'').split(',').join(', '):x.startsWith('L:')?x.slice(2):'di luar PDF, farmakologi umum — konfirmasi di Medscape').join(' · ');
+const ddSrc=s=>s.split(';').map(x=>/^P/.test(x)?'Panduan IGD hlm. '+x.replace(/P/g,'').split(',').join(', '):x.startsWith('L:')?x.slice(2):'di luar PDF, farmakologi umum — konfirmasi di Drugs.com').join(' · ');
 const ddPre=(t,i)=>{const a=t.slice(Math.max(0,i-60),i).split(/[.;\n]|\btetapi\b|\btapi\b|\bnamun\b/i).pop().split(',');let k=a.length-1;while(k>0&&!/\b(minum|konsumsi|rutin|diberi(kan)?|mendapat|pakai|memakai|riwayat|alergi|tidak|belum|menyangkal)\b/i.test(a[k]))k--;return a.slice(k).join(',')};
 const ddNeg=(t,i,l)=>{const b=t.slice(i+l,i+l+22);if(/^[^,.;\n]{0,10}\(\+\)/.test(b))return false;return /\b(tidak|belum|tanpa|menyangkal|disangkal|bukan|alergi|jangan|hindari|stop|hentikan|tunda)\b/i.test(ddPre(t,i))||/^[^,.;\n]{0,10}(\(-\)|\bdisangkal\b)/i.test(b)};
 // baca teks catatan → obat pada P (terapi) dan S (riwayat pemakaian); baris alergi dipisah
@@ -1102,7 +1103,7 @@ function ddRead(t){const L=String(t||'').split('\n'),R={p:[],h:[],al:[],unk:[],S
  return R}
 function ddPairs(ids){const O=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){const a=ddBy(ids[i]),b=ddBy(ids[j]);if(!a||!b)continue;
   const M=DDR.filter(r=>a.c.includes(r[0])&&b.c.includes(r[1])||b.c.includes(r[0])&&a.c.includes(r[1])).sort((x,y)=>DDS[x[2]][1]-DDS[y[2]][1]);if(!M.length)continue;
-  const s=new Set([M[0][3]]);O.push({t:a.n+' × '+b.n,s:M[0][2],e:M[0][3],a:M[0][4],r:M[0][5],m:M.slice(1).filter(r=>!s.has(r[3])&&!(/perdarahan/i.test(r[3])&&/perdarahan/i.test(M[0][3]))&&s.add(r[3])).map(r=>r[3]).slice(0,2)})}
+  const s=new Set([M[0][3]]);O.push({ab:[a.id,b.id],t:a.n+' × '+b.n,s:M[0][2],e:M[0][3],a:M[0][4],r:M[0][5],m:M.slice(1).filter(r=>!s.has(r[3])&&!(/perdarahan/i.test(r[3])&&/perdarahan/i.test(M[0][3]))&&s.add(r[3])).map(r=>r[3]).slice(0,2)})}
  return O}
 // kondisi pasien × obat: [uji, kelas, keparahan, efek, saran, sumber, label]
 function ddHost(R){const age=n('age'),d=(()=>{const x=ageD();return x?x.d:null})(),S=R.S,all=R.S+R.D;
@@ -1145,6 +1146,9 @@ function ddHostRun(R,ids){const O=[],used=new Set();ddHost(R).filter(h=>h[0]).fo
   if(!R.p.includes(id)&&!DDM.includes(id))return;if(same||grp)O.push({t:`${x.n} + riwayat alergi ${A.n}`,s:'K',e:same?'Obat ini tercatat sebagai alergi pasien.':'Satu golongan dengan obat yang tercatat sebagai alergi.',a:'Jangan diberikan; pilih golongan lain.',r:'L:catatan alergi pasien',m:[],h:1});
   else if(bl)O.push({t:`${x.n} + riwayat alergi ${A.n}`,s:'P',e:'Reaksi silang β-laktam jarang, tetapi mungkin.',a:'Tanyakan jenis reaksi; hindari bila anafilaksis.',r:'L',m:[],h:1})})});
  return O}
+// nomor obat Drugs.com — hanya untuk menyusun tautan ke halaman hasil; isinya tidak diambil
+const DCI=Object.fromEntries('aspirin:243 ketorolac:1415 diclofenac:869 haloperidol:1230 ondansetron:1752 metoclopramide:1612 ceftriaxone:557 metronidazole:1617 furosemide:1146 levofloxacin:1457 captopril:493 spironolactone:2105 morphine:1656 diazepam:862 omeprazole:1750 warfarin:2311 pantoprazole:1790 metformin:1573 prednisolone:1933 prednisone:1936 dexamethasone:810 insulin:1340 methylprednisolone:1607 glimepiride:1176 azithromycin:300 simvastatin:2067 erythromycin:1009 clopidogrel:705 salbutamol:109 apixaban:3438 metoprolol:1615 esomeprazole:1015 escitalopram:1013 paracetamol:11 alprazolam:133 sertraline:2057 cetirizine:569 levothyroxine:1463 clarithromycin:685 atorvastatin:276 amlodipine:172 nifedipine:1717 verapamil:2297 diltiazem:890 digoxin:883 amiodarone:167 ticagrelor:3336 rivaroxaban:3332 dabigatran:3266 phenytoin:1863 carbamazepine:497 valproate:2286 tramadol:2221 fentanyl:1074 codeine:718 midazolam:1628 theophylline:2177 aminophylline:161 ciprofloxacin:672 moxifloxacin:1659 ofloxacin:1741 fluconazole:1096 ketoconazole:1412 itraconazole:1406 rifampicin:2012 ritonavir:2021 sildenafil:2061 tadalafil:2144 colchicine:728 cyclosporine:763 tacrolimus:2142 ergotamine:1006 famotidine:1066 lansoprazole:1433 chlorpromazine:639 risperidone:2019 olanzapine:1744 quetiapine:1979 fluoxetine:1115 fluvoxamine:1128 venlafaxine:2296 amitriptyline:168 lithium:1477 hydrocortisone:2379 budesonide:431 glibenclamide:1185 chloroquine:1298 loratadine:1486 ibuprofen:1310 mefenamic:1545 meloxicam:1549 piroxicam:1881 naproxen:1690 ketoprofen:1414 celecoxib:560 enoxaparin:978 heparin:1235 fondaparinux:1134 alteplase:135 streptokinase:2112 candesartan:487 valsartan:2288 losartan:1489 irbesartan:1383 telmisartan:2152 lisinopril:1476 ramipril:1989 enalapril:972 perindopril:1830 bisoprolol:393 atenolol:273 carvedilol:531 propranolol:1956 labetalol:1420 hct:1257 indapamide:1327 kcl:1912 methotrexate:1590 probenecid:1941 pentoxifylline:1826 gentamicin:1168 amikacin:153 streptomycin:2113 vancomycin:2289 cilostazol:668 alcohol:1034 epinephrine:989 dobutamine:919 amoxicillin:187 cefixime:545 doxycycline:940'.split(' ').map(x=>x.split(':')));
+const dcUrl=(ids,p='interactions-check.php')=>`https://www.drugs.com/${p}?drug_list=${ids.map(i=>DCI[i]+'-0').join(',')}`+(p.startsWith('int')&&p.endsWith('php')?'&professional=1':'');
 const ddSort=a=>a.sort((x,y)=>DDS[x.s][1]-DDS[y.s][1]);
 // peringatan ringkas untuk panel konsistensi (hanya kontraindikasi & serius, minimal satu obat dari P)
 function ddWarn(t){try{const R=ddRead(t);if(!R.p.length)return [];const ids=[...new Set([...R.p,...R.h])],P=[];
@@ -1156,16 +1160,18 @@ let DDM=[],DDX=[],DDU=[],DDF=null;
 const ddTxt=()=>document.body.classList.contains('km')?KT().value:$('soap').value;
 const ddClr=()=>{DDM=[];DDX=[];DDU=[];DDF=null;if($('ddq'))$('ddq').value='';ddRun()};
 function ddCur(){const R=ddRead(ddTxt()),A=[];R.p.forEach(i=>A.push([i,'terapi']));R.h.forEach(i=>A.some(a=>a[0]===i)||A.push([i,'riwayat']));DDM.forEach(i=>A.some(a=>a[0]===i)||A.push([i,'manual']));return {R,A,ids:A.map(a=>a[0]).filter(i=>!DDX.includes(i))}}
-const ddCard=x=>`<div class="ddc s${x.s}"><b>${esc(x.t)}</b><span class="dds">${DDS[x.s][0]}</span><p>${esc(x.e)}</p>${x.m.length?`<p>Juga: ${esc(x.m.join(' '))}</p>`:''}<p><b>Saran:</b> ${esc(x.a)}</p><small>Sumber: ${esc(ddSrc(x.r))}</small></div>`;
+const ddCard=x=>`<div class="ddc s${x.s}"><b>${esc(x.t)}</b><span class="dds">${DDS[x.s][0]}</span><p>${esc(x.e)}</p>${x.m.length?`<p>Juga: ${esc(x.m.join(' '))}</p>`:''}<p><b>Saran:</b> ${esc(x.a)}</p><small>Sumber: ${esc(ddSrc(x.r))}${x.ab&&x.ab.every(i=>DCI[i])?` · <a href="${dcUrl(x.ab)}" target="_blank" rel="noopener">bandingkan di Drugs.com</a>`:''}</small></div>`;
 function ddRun(){const o=$('ddo');if(!o)return;const {R,A,ids}=ddCur();
  $('ddl').innerHTML=A.map(([i,k])=>`<button type="button" class="ddp${DDX.includes(i)?' off':''}" data-id="${i}" title="Ketuk untuk ${DDX.includes(i)?'memasukkan':'mengecualikan'}">${esc(ddBy(i).n)} <small>${k}</small></button>`).join('')+DDU.map((u,i)=>`<button type="button" class="ddp unk" data-u="${i}">${esc(u)} <small>tidak dikenal ×</small></button>`).join('')||'<p class="hint">Belum ada obat terbaca. Tulis terapi di catatan atau tambahkan di atas.</p>';
  const X=ddSort([...ddPairs(ids),...ddHostRun(R,ids)]),c=k=>X.filter(x=>x.s===k).length;
  const unk=[...R.unk,...DDU];
- o.innerHTML=(X.length?`<div class="ddn">${Object.keys(DDS).filter(c).map(k=>`<span class="s${k}">${c(k)} ${DDS[k][0].split(' —')[0].toLowerCase()}</span>`).join('')}</div>`+X.map(ddCard).join(''):ids.length>1?'<p class="ddz">Tidak ditemukan interaksi di daftar alat ini. Ini tidak berarti pasti aman — konfirmasi di Medscape untuk obat yang jarang Anda gabungkan.</p>':ids.length?'<p class="ddz">Tambahkan minimal satu obat lagi untuk memeriksa interaksi.</p>':'')
+ o.innerHTML=(X.length?`<div class="ddn">${Object.keys(DDS).filter(c).map(k=>`<span class="s${k}">${c(k)} ${DDS[k][0].split(' —')[0].toLowerCase()}</span>`).join('')}</div>`+X.map(ddCard).join(''):ids.length>1?'<p class="ddz">Tidak ditemukan interaksi di daftar alat ini. Ini tidak berarti pasti aman — bandingkan di Drugs.com untuk obat yang jarang Anda gabungkan.</p>':ids.length?'<p class="ddz">Tambahkan minimal satu obat lagi untuk memeriksa interaksi.</p>':'')
   +(unk.length?`<p class="ddz"><b>Belum diperiksa</b> karena namanya tidak dikenal alat ini: ${esc(unk.join('; '))}</p>`:'');
- $('ddb').hidden=ids.length+DDU.length<1;fdAuto(ids);$('ddfo').innerHTML=DDF||''}
+ $('ddb').hidden=ids.length+DDU.length<1;
+ {const ok=ids.filter(i=>DCI[i]),mis=[...ids.filter(i=>!DCI[i]).map(i=>ddBy(i).n),...DDU],a=$('dddc'),q=$('dddm');a.href=ok.length>1?dcUrl(ok):'https://www.drugs.com/drug_interactions.html';a.textContent=ok.length>1?`Buka hasil ${ok.length} obat di Drugs.com`:'Buka Drugs.com';
+  q.hidden=!mis.length;q.innerHTML=mis.length?`Belum ikut di tautan: <b>${esc(mis.join(', '))}</b>. <a id="ddadd" href="${ok.length?dcUrl(ok,'interaction/list/'):'https://www.drugs.com/drug_interactions.html'}" target="_blank" rel="noopener">Salin nama &amp; tambahkan di Drugs.com</a>`:''}fdAuto(ids);$('ddfo').innerHTML=DDF||''}
 function ddSug(){const q=v('ddq').toLowerCase(),box=$('dds');if(q.length<2){box.innerHTML='';return}const hit=ddScan(q).map(o=>o.x),S=[...hit,...DDV.filter(x=>!hit.includes(x)&&(x.n.toLowerCase().includes(q)||x.id.includes(q)))].slice(0,8);
- box.innerHTML=S.map(x=>`<button type="button" class="ddp" data-add="${x.id}">+ ${esc(x.n)}</button>`).join('')||`<button type="button" class="ddp unk" data-raw="1">+ ${esc(v('ddq'))} (tidak dikenal, hanya untuk Medscape)</button>`}
+ box.innerHTML=S.map(x=>`<button type="button" class="ddp" data-add="${x.id}">+ ${esc(x.n)}</button>`).join('')||`<button type="button" class="ddp unk" data-raw="1">+ ${esc(v('ddq'))} (tidak dikenal, hanya untuk Drugs.com)</button>`}
 function ddAdd(id){DDX=DDX.filter(x=>x!==id);if(!DDM.includes(id))DDM.push(id);$('ddq').value='';ddSug();ddRun()}
 function ddEnter(){const q=v('ddq');if(!q)return;const b=$('dds').querySelector('[data-add]');if(b)ddAdd(b.dataset.add);else{DDU.push(q.slice(0,40));$('ddq').value='';ddSug();ddRun()}}
 $('ddi').addEventListener('input',e=>{e.stopPropagation();ddSug()});
@@ -1176,7 +1182,7 @@ $('ddi').addEventListener('click',e=>{const b=e.target.closest('.ddp,.btn');if(!
  else if(b.dataset.u){DDU.splice(+b.dataset.u,1);ddRun()}
  else if(b.dataset.id){const i=b.dataset.id;if(DDM.includes(i)&&!ddRead(ddTxt()).p.includes(i)&&!ddRead(ddTxt()).h.includes(i))DDM=DDM.filter(x=>x!==i);else DDX=DDX.includes(i)?DDX.filter(x=>x!==i):[...DDX,i];DDF=null;ddRun()}
  else if(b.id==='ddfda')ddFda(true);else if(b.id==='ddauto'){FDon=!FDon;FDoff=false;try{localStorage.setItem(FDK,FDon?'1':'0')}catch(e){}fdStat();ddRun()}else if(b.id==='ddclr')ddClr()});
-$('ddmed').addEventListener('click',()=>{const t=[...ddCur().ids.map(i=>ddBy(i).n),...DDU].join('\n');try{navigator.clipboard.writeText(t).then(()=>toast('Nama obat disalin — tempel satu per satu di Medscape'),()=>{})}catch(e){}});
+$('dddm').addEventListener('click',e=>{if(!e.target.closest('#ddadd'))return;const t=[...ddCur().ids.filter(i=>!DCI[i]).map(i=>ddBy(i).n),...DDU].join(', ');try{navigator.clipboard.writeText(t).then(()=>toast('Disalin: '+t),()=>{})}catch(e){}});
 // ---- label resmi FDA (openFDA): hanya nama obat yang dikirim ----
 const FDC={},FDF=[['contraindications','Contraindications',1],['boxed_warning','Boxed Warning',2],['drug_interactions','Drug Interactions',3],['warnings_and_cautions','Warnings and Precautions',4],['warnings','Warnings',4],['precautions','Precautions',4]];
 // label sering hanya menyebut golongan, jadi golongan pasangan ikut dicari
